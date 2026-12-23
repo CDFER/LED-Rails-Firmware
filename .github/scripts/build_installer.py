@@ -20,7 +20,7 @@ ENVIRONMENTS = [
     {"id": "SYD_V1_0_1", "name": "Sydney V1.0.1", "chipFamily": "ESP32-C3"},
 ]
 NAME = "LED-Rails"
-VERSION = "1.5.0"
+VERSION = "1.5.1"
 WEB_INSTALLER_SRC = "Web Installer"
 SITE_DIR = "_site"
 BUILD_DIR = ".pio/build"

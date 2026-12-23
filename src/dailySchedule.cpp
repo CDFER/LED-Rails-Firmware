@@ -4,6 +4,25 @@
 
 DailyScheduleManager dailyScheduleManager;
 
+namespace {
+constexpr size_t TIMEZONE_MAX_LENGTH = 63;
+
+// newlib's setenv leaks the old value whenever the new one is longer, so TZ is given
+// a full-length buffer once and then overwritten in place.
+void applyTimezone(const char* timezone) {
+	static char* value = nullptr;
+	if (value == nullptr) {
+		char placeholder[TIMEZONE_MAX_LENGTH + 1];
+		memset(placeholder, 'X', TIMEZONE_MAX_LENGTH);
+		placeholder[TIMEZONE_MAX_LENGTH] = '\0';
+		setenv("TZ", placeholder, 1);
+		value = getenv("TZ");
+	}
+	strlcpy(value, timezone, TIMEZONE_MAX_LENGTH + 1);
+	tzset();
+}
+}  // namespace
+
 void DailyScheduleManager::begin() {
 	std::lock_guard<std::mutex> lock(scheduleMutex);
 	Preferences localPreferences;
@@ -50,7 +69,7 @@ String DailyScheduleManager::getTimezone() const {
 }
 
 bool DailyScheduleManager::isValidTimezone(const String& timezone) {
-	if (timezone.length() > 63) {
+	if (timezone.length() > TIMEZONE_MAX_LENGTH) {
 		return false;
 	}
 	for (size_t index = 0; index < timezone.length(); index++) {
@@ -94,11 +113,9 @@ void DailyScheduleManager::update(time_t epoch) {
 	if (scheduleTimezone.isEmpty()) {
 		converted = localtime_r(&epoch, &localTime) != nullptr;
 	} else {
-		setenv("TZ", scheduleTimezone.c_str(), 1);
-		tzset();
+		applyTimezone(scheduleTimezone.c_str());
 		converted = localtime_r(&epoch, &localTime) != nullptr;
-		setenv("TZ", TIMEZONE, 1);
-		tzset();
+		applyTimezone(TIMEZONE);
 	}
 	if (!converted) {
 		return;

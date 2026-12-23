@@ -297,7 +297,7 @@ function customizeNoPortPickedDialog(dialog: CustomDialog): () => void {
 		<div>If your train map did not appear in the port list, try these steps:</div>
 		<ol>
 			<li>Make sure your train map is connected to this computer (the same one running this setup page).</li>
-			<li>If you have a Melbourne or Auckland train map, make sure it is connected to the left USB port. (Down from Werribee or near Henderson respectively)</li>
+			<li>Melbourne and Auckland maps use the left USB connector. Sydney maps use the right USB connector.</li>
 			<li>Use the supplied USB cable, or another USB data cable (some cables are power-only and will not show a serial port).</li>
 			<li>Try a different USB port on your computer, then click Try Again.</li>
 			<li>Unplug and reconnect the map, wait a few seconds, and reopen the port picker.</li>

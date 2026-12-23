@@ -2,21 +2,38 @@
   import { onMount } from "svelte";
   import { initDialogCustomizations } from "./ewt-customizations";
 
-  type VersionId = "AKL_V1_0_0" | "AKL_V1_1_0" | "WLG_V1_0_0" | "MEL_V1_0_0";
+  type VersionId = "AKL_V1_0_0" | "AKL_V1_1_0" | "WLG_V1_0_0" | "MEL_V1_0_0" | "SYD_V1_0_0" | "SYD_V1_0_1";
 
   type VersionOption = {
     id: VersionId;
     label: string;
+    note?: string;
   };
 
   const versions: VersionOption[] = [
-    { id: "AKL_V1_0_0", label: "Auckland V1.0" },
-    { id: "AKL_V1_1_0", label: "Auckland V1.1" },
+    { id: "AKL_V1_1_0", label: "Auckland" },
     { id: "WLG_V1_0_0", label: "Wellington" },
     { id: "MEL_V1_0_0", label: "Melbourne" },
+    { id: "SYD_V1_0_1", label: "Sydney" },
   ];
 
+  const prototypeVersions: VersionOption[] = [
+    { id: "AKL_V1_0_0", label: "Auckland V1.0", note: "Only 3 were sold" },
+    { id: "SYD_V1_0_0", label: "Sydney V1.0", note: "Prototypes, none have been sold" },
+  ];
+
+  // Wellington has a single USB port, so it has no hint.
+  const usbPorts: Record<VersionId, "left" | "right" | null> = {
+    AKL_V1_1_0: "left",
+    AKL_V1_0_0: "left",
+    WLG_V1_0_0: null,
+    MEL_V1_0_0: "left",
+    SYD_V1_0_1: "right",
+    SYD_V1_0_0: "right",
+  };
+
   let selectedVersion: VersionId = "AKL_V1_1_0";
+  let prototypesOpen = prototypeVersions.some((version) => version.id === selectedVersion);
   let manifestPath = getManifestPath(selectedVersion);
   let installer: HTMLElement | undefined;
   let supported = true;
@@ -56,171 +73,169 @@
 </script>
 
 <svelte:head>
-  <title>Kea Studios Setup</title>
+  <title>Train Map Setup</title>
 </svelte:head>
 
+{#snippet versionOption(version: VersionOption)}
+  <button
+    type="button"
+    class="option"
+    aria-pressed={selectedVersion === version.id}
+    onclick={() => selectVersion(version.id)}
+  >
+    <span class="option-text">
+      <span>{version.label}</span>
+      {#if version.note}
+        <small>{version.note}</small>
+      {/if}
+    </span>
+  </button>
+{/snippet}
+
 <div class="content">
-  <header>
-    <p class="eyebrow">Kea Studios / LED Rails</p>
-    <h1>Setup your train map</h1>
-    <p>Wi-Fi setup and firmware updates for your Live Train Map.</p>
+  <header class="header">
+    <p class="eyebrow">Kea Studios</p>
+    <h1>Train Map Setup</h1>
+    <p class="lede">Wi-Fi setup and firmware updates for your Live Train Map.</p>
   </header>
 
   <main>
-    <div class="installer-panel">
+    <div class="setup">
       {#if supported}
-        <ol class="instructions">
+        <ol class="steps">
           <li>
-            <strong>Connect your map</strong>
-            <span
-              >Plug your map into your computer with the supplied USB cable.</span
-            >
-            <strong
-              >Use the left USB port on Auckland and Melbourne maps.</strong
-            >
-            <small>Once setup you can power it from any of the USB ports.</small
-            >
+            <span class="step-index">1</span>
+            <div class="step-body">
+              <h3>Choose your map</h3>
+              <p>Select the city you have.</p>
+            </div>
           </li>
           <li>
-            <strong>Choose your map</strong>
-            <span
-              >Select the city and version printed on the back of your map.</span
-            >
+            <span class="step-index">2</span>
+            <div class="step-body">
+              <h3>Plug in your map</h3>
+              <p>Connect it to this computer with the supplied USB cable.</p>
+            </div>
           </li>
           <li>
-            <strong>Connect to the map</strong>
-            <span
-              >Click Connect and select the correct COM port. Look for the port
-              labelled:</span
-            >
-            <strong>USB JTAG/serial debug unit</strong>
+            <span class="step-index">3</span>
+            <div class="step-body">
+              <h3>Select the serial port</h3>
+              <p>Click Connect and select <strong>USB JTAG/serial debug unit</strong> from the port list.</p>
+            </div>
           </li>
           <li>
-            <strong>Enter your Wi-Fi</strong>
-            <span>Select Connect to Wi-Fi and follow the prompts.</span>
-            <small
-              >From the pop-up you can also install the latest firmware.</small
-            >
+            <span class="step-index">4</span>
+            <div class="step-body">
+              <h3>Connect</h3>
+              <p>
+                Select Connect to Wi-Fi and follow the prompts. If an update is available, you can also install it from
+                the pop-up.
+              </p>
+            </div>
           </li>
         </ol>
 
-        <div class="controls">
-          <div class="version-heading">
-            <span class="section-label">Select your city</span>
-            <span class="selected-version"
-              >{versions.find((version) => version.id === selectedVersion)
-                ?.label}</span
-            >
-          </div>
-          <div class="version-btn-group" aria-label="Select hardware version">
-            {#each versions as version}
-              <button
-                type="button"
-                class:selected={selectedVersion === version.id}
-                class="version-btn"
-                onclick={() => selectVersion(version.id)}
-              >
-                {version.label}
-              </button>
+        <div class="panel install">
+          <div class="options" role="group" aria-label="Select your city">
+            {#each versions as version (version.id)}
+              {@render versionOption(version)}
             {/each}
           </div>
+          <div class="port-slot" aria-live="polite">
+            {#if usbPorts[selectedVersion]}
+              <p class="port-hint">
+                <span>Use the <strong>{usbPorts[selectedVersion]}</strong> USB port</span>
+              </p>
+            {/if}
+          </div>
+          <details class="drawer" bind:open={prototypesOpen}>
+            <summary>Prototypes and pre-production runs</summary>
+            <div class="options" role="group" aria-label="Prototypes and pre-production runs">
+              {#each prototypeVersions as version (version.id)}
+                {@render versionOption(version)}
+              {/each}
+            </div>
+          </details>
 
-          <esp-web-install-button
-            bind:this={installer}
-            id="inst"
-            manifest={manifestPath}
-            improv-wifi
-          >
-            <button class="connect-btn" type="button" slot="activate"
-              >Connect</button
-            >
-            <span slot="unsupported"
-              >Sorry, your browser does not support Web Serial. Please use
-              Firefox, Chrome, or Edge.</span
-            >
-            <span slot="not-allowed"
-              >This tool requires HTTPS. Please use a secure connection.</span
-            >
+          <esp-web-install-button bind:this={installer} id="inst" manifest={manifestPath} improv-wifi>
+            <button class="connect-btn" type="button" slot="activate">Connect</button>
+            <span slot="unsupported">
+              Sorry, your browser does not support Web Serial. Please use Firefox, Chrome, or Edge.
+            </span>
+            <span slot="not-allowed">This tool requires HTTPS. Please use a secure connection.</span>
           </esp-web-install-button>
         </div>
       {:else}
-        <div class="unsupported-state">
-          <span class="status-mark" aria-hidden="true">!</span>
+        <div class="panel unsupported">
           <h2>Web Serial is unavailable</h2>
           <p>Please open this installer in Firefox, Chrome, or Edge.</p>
         </div>
       {/if}
+
+      <p class="help">
+        Need help? Quick start guides:
+        <a href="https://keastudios.co.nz/akl-ltm-quick-start/" target="_blank" rel="noreferrer">Auckland</a>,
+        <a href="https://keastudios.co.nz/wlg-ltm-quick-start/" target="_blank" rel="noreferrer">Wellington</a>,
+        <a href="https://keastudios.co.nz/mel-ltm-quick-start/" target="_blank" rel="noreferrer">Melbourne</a>,
+        <a href="https://keastudios.co.nz/syd-ltm-quick-start/" target="_blank" rel="noreferrer">Sydney</a>.
+      </p>
     </div>
 
-    <p class="help-copy">
-      Need help? Quick start guides are available for
-      <a
-        href="https://keastudios.co.nz/akl-ltm-quick-start/"
-        target="_blank"
-        rel="noreferrer">Auckland</a
-      >,
-      <a
-        href="https://keastudios.co.nz/wlg-ltm-quick-start/"
-        target="_blank"
-        rel="noreferrer">Wellington</a
-      >, and
-      <a
-        href="https://keastudios.co.nz/mel-ltm-quick-start/"
-        target="_blank"
-        rel="noreferrer">Melbourne</a
-      >.
-    </p>
-
-    <section class="features" aria-labelledby="features-heading">
-      <div class="section-intro">
-        <span class="section-label">What's new</span>
-        <h2 id="features-heading">Firmware Updates</h2>
-      </div>
-      <div class="feature-list">
-        <article class="feature-item">
-          <span class="feature-version">V1.4.1 September 2026</span>
-          <h3>Updated Timetables</h3>
-          <p>
-            All citties get an update to the timetables used for the offline
-            modes. That means the new CRL timetable for Auckland, the pink Bayside
-            line for Melbourne and the shorterned Melling line for Wellington
-          </p>
-        </article>
-        <article class="feature-item">
-          <span class="feature-version">V1.4.0 August 2026</span>
-          <h3>Smooth and configurable</h3>
-          <p>
-            Fade transistions, and fine grained control on the new device page.
-            Press <strong>Visit Device</strong> from the pop-up. This page lets you
-            set a time for you map to turn off and maunally control the ambinent
-            light curve.
-          </p>
-        </article>
-        <article class="feature-item">
-          <span class="feature-version">V1.3.0</span>
-          <h3>Melbourne maps are here</h3>
-          <p>
-            Realtime train tracking across the Metro network, with the ESP32-S3
-            chip.
-          </p>
-        </article>
-        <article class="feature-item">
-          <span class="feature-version">V1.2.2</span>
-          <h3>Auckland has a fourth mode</h3>
-          <p>
-            Show realtime trains while hiding purple out-of-service trains. Long
-            press the power button to cycle modes.
-          </p>
-        </article>
-      </div>
+    <section class="updates">
+      <details class="updates-toggle">
+        <summary>
+          <h2>Update Changes</h2>
+        </summary>
+        <div class="cards">
+          <article class="card card-featured">
+            <span class="caption">V1.5.1 December 2026</span>
+            <h3>Sydney is here</h3>
+            <p>Sydney maps are now available, and every city's timetable is updated to 23/12/2026.</p>
+            <ul>
+              <li>
+                Fixes a niche daylight saving bug for maps set up in a different time zone, e.g. a Melbourne map in New
+                Zealand.
+              </li>
+              <li>Lays the groundwork for modular maps that connect to Sydney.</li>
+              <li>Improvements to the Visit Device page.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="caption">V1.4.1 September 2026</span>
+            <h3>Updated timetables</h3>
+            <p>
+              All cities get updated timetables for offline mode: the new CRL timetable for Auckland, the pink Bayside
+              line for Melbourne, and the shortened Melling line for Wellington.
+            </p>
+          </article>
+          <article class="card">
+            <span class="caption">V1.4.0 August 2026</span>
+            <h3>Smooth and configurable</h3>
+            <p>
+              Fade transitions and fine-grained control on the new device page. Press <strong>Visit Device</strong> from the
+              pop-up. This page lets you set a time for your map to turn off and manually control the ambient light curve.
+            </p>
+          </article>
+          <article class="card">
+            <span class="caption">V1.3.0</span>
+            <h3>Melbourne maps are here</h3>
+            <p>Realtime train tracking across the Metro network, with the ESP32-S3 chip.</p>
+          </article>
+          <article class="card">
+            <span class="caption">V1.2.2</span>
+            <h3>Auckland has a fourth mode</h3>
+            <p>
+              Show realtime trains while hiding purple out-of-service trains. Long press the power button to cycle
+              modes.
+            </p>
+          </article>
+        </div>
+      </details>
     </section>
   </main>
 
   <footer>
-    Powered by <a
-      href="https://esphome.github.io/esp-web-tools/"
-      target="_blank"
-      rel="noreferrer">ESP Web Tools</a
-    >
+    Powered by <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noreferrer">ESP Web Tools</a>
   </footer>
 </div>

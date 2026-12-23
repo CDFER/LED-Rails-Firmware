@@ -7,6 +7,7 @@
 
 #include <Arduino.h>
 #include <atomic>
+#include <freertos/queue.h>
 #include <time.h>
 #include "network.h"
 
@@ -53,7 +54,7 @@ class ModeManager {
 	void requestNextMode();
 	/** @brief Request that the main application loop resets the active mode timer. */
 	void requestTimerReset();
-	/** @brief Apply one pending mode request from the main application loop. */
+	/** @brief Apply pending mode requests from the main application loop. */
 	void processPendingModeRequest();
 
 	/**
@@ -75,16 +76,35 @@ class ModeManager {
 	Mode getCurrentMode() const {
 		return static_cast<Mode>(reportedMode.load());
 	}
+#if defined(MODULE_TX)
+	/** @brief Mode timer used by the root when publishing its timetable phase. */
+	uint32_t getModeStartTime() const {
+		return modeStartTime;
+	}
+#if defined(TIMETABLE_SPEED)
+	void getFastForwardBounds(uint32_t& first, uint32_t& period);
+	void followFastForward(uint32_t elapsedMs, uint32_t first, uint32_t period, uint32_t receivedMs);
+	void stopFollowingFastForward();
+#endif
+#endif
 	/** @brief Return the display label for a compiled-in mode. */
 	static const char* getModeName(Mode mode);
 
   private:
+	void queueRequest(int request);
 	Mode currentMode = REALTIME_MODE;                ///< Mode selected for the next render.
 	std::atomic<int> reportedMode{ REALTIME_MODE };  ///< Latest mode available to other tasks.
-	std::atomic<int> pendingModeRequest{ -1 };       ///< Requested mode or a next-mode command.
+	QueueHandle_t modeRequests = nullptr;            ///< Ordered mode requests from other tasks.
+	TaskHandle_t loopTask = nullptr;
 	std::atomic<bool> timerResetRequested{ false };  ///< Requests a main-loop mode timer reset.
 	unsigned long lastMapDrawTime = 0;               ///< Timestamp of the last accepted render request.
 	uint32_t modeStartTime = 0;                      ///< millis() timestamp when the current mode started.
+#if defined(MODULE_TX) && defined(TIMETABLE_SPEED)
+	bool followingFastForward = false;
+	uint32_t parentModeStartTime = 0;
+	uint32_t parentTimetableFirst = 0;
+	uint32_t parentTimetablePeriod = 0;
+#endif
 	static constexpr unsigned long MapRedrawIntervalMilliseconds = 25;  ///< Minimum interval between map redraws.
 };
 

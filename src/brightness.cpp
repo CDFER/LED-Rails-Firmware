@@ -11,19 +11,31 @@ BrightnessManager brightnessManager;
 extern TaskHandle_t ledTaskHandle;
 
 // --- COMMON THREAD-SAFE FRONTEND METHODS ---
-// These execute extremely fast in any task (like the Button Task) and never touch FastLED or EEPROM.
-// They use lock-free task notifications to tell the backend LED loop what to do.
+// These run outside the LED task and never touch FastLED or EEPROM.
 
-void BrightnessManager::increase() {
-	if (ledTaskHandle) {
-		xTaskNotify(ledTaskHandle, EVT_INCREASE, eSetBits);
+void BrightnessManager::beginAdjustments() {
+	adjustments = xQueueCreate(32, sizeof(int8_t));
+	if (adjustments == nullptr) {
+		Serial.println("Error creating brightness adjustment queue");
 	}
 }
 
-void BrightnessManager::decrease() {
-	if (ledTaskHandle) {
-		xTaskNotify(ledTaskHandle, EVT_DECREASE, eSetBits);
+void BrightnessManager::queueAdjustment(int8_t direction) {
+	if (adjustments == nullptr) {
+		Serial.println("Brightness adjustment queue unavailable");
+		return;
 	}
+	if (xQueueSend(adjustments, &direction, portMAX_DELAY) != pdTRUE) {
+		Serial.println("Failed to queue brightness adjustment");
+	}
+}
+
+void BrightnessManager::increase() {
+	queueAdjustment(1);
+}
+
+void BrightnessManager::decrease() {
+	queueAdjustment(-1);
 }
 
 void BrightnessManager::toggle() {
@@ -53,11 +65,17 @@ uint8_t BrightnessManager::getBrightness() const {
 #if defined(LIGHT_SENSOR)
 	const uint8_t outputBrightness = brightnessValue * 100.0f;  // Convert to 0-100 scale for output
 #else
+	// Float maths: Arduino map() truncates to long and would read back one percent low
 	const uint8_t outputBrightness = static_cast<uint8_t>(
-	    map(brightnessValue, MIN_BRIGHTNESS, MAX_BRIGHTNESS, 0.0f, 100.0f));  // Convert to 0-100 scale for output
+	    roundf((brightnessValue - MIN_BRIGHTNESS) * 100.0f
+	           / (MAX_BRIGHTNESS - MIN_BRIGHTNESS)));  // Convert to 0-100 scale for output
 #endif
 	xSemaphoreGive(fastLEDPreferencesMutex);
 	return outputBrightness;
+}
+
+void BrightnessManager::setFollowingParent(bool following) {
+	followingParent = following;
 }
 
 // --- SENSOR-SPECIFIC IMPLEMENTATION ---
@@ -117,6 +135,13 @@ float BrightnessManager::getAmbientBrightness() const {
 	return brightnessValue * 100.0f;
 }
 
+void BrightnessManager::setBrightnessPercent(uint8_t percent) {
+	brightnessValue = constrain(float(percent) / 100.0f, 0.0f, 1.0f);
+	if (ledTaskHandle) {
+		xTaskNotify(ledTaskHandle, EVT_UPDATE_BRIGHTNESS, eSetBits);
+	}
+}
+
 bool BrightnessManager::getBrightnessCurve(BrightnessCurve& curve) const {
 	std::lock_guard<std::mutex> lock(curveMutex);
 	for (int bucketNumber = 0; bucketNumber < numBuckets; bucketNumber++) {
@@ -168,6 +193,7 @@ bool BrightnessManager::requestBrightnessCurve(const BrightnessCurve& curve) {
 }
 
 void BrightnessManager::begin() {
+	beginAdjustments();
 	load();
 	FastLED.setBrightness(gammaCorrectedBrightness(brightnessValue));  // Start with LEDs at default brightness
 	initializeLightSensor();
@@ -264,19 +290,15 @@ void BrightnessManager::update() {
 		if (pendingEvents & EVT_UPDATE_CURVE) {
 			applyPendingCurve();
 		}
-		if (pendingEvents & EVT_INCREASE) {
-			adjustBuckets(BRIGHTNESS_STEP / 255.0f);
-			savePending = true;
-			buttonPressed = true;
-		}
-		if (pendingEvents & EVT_DECREASE) {
-			adjustBuckets(-BRIGHTNESS_STEP / 255.0f);
-			savePending = true;
-			buttonPressed = true;
-		}
 		if (pendingEvents & EVT_UPDATE_BRIGHTNESS) {
 			setBrightness();
 		}
+	}
+	int8_t adjustment;
+	while (adjustments != nullptr && xQueueReceive(adjustments, &adjustment, 0) == pdTRUE) {
+		buttonPressed = true;
+		adjustBuckets(adjustment * BRIGHTNESS_STEP / 255.0f);
+		savePending = true;
 	}
 
 	// 2. Perform background Lux checks at interval
@@ -308,7 +330,9 @@ void BrightnessManager::update() {
 					    float(measuredLux) * luxDownSmoothingFactor + ambientLux * (1.0f - luxDownSmoothingFactor);
 				}
 				bucketIndex = getAmbientBucketIndex(ambientLux);
-				brightnessValue = calculateBrightnessForAmbient(ambientLux, bucketIndex);
+				if (!followingParent) {
+					brightnessValue = calculateBrightnessForAmbient(ambientLux, bucketIndex);
+				}
 			}
 		} else if (currentTick - lightSensorLastValidReadTick >= LightSensorNoDataTimeout) {
 			Serial.println("LTR303 stopped responding; will retry initialization");
@@ -365,6 +389,11 @@ void BrightnessManager::printBuckets() {
 	}
 }
 
+// Interpolating in cube-root lux matches how brightness is perceived, so the curve looks even to the eye.
+static float perceivedLightLevel(float lux) {
+	return lux > 0.0f ? std::cbrt(lux) : 0.0f;
+}
+
 void BrightnessManager::adjustBuckets(float delta) {
 	std::lock_guard<std::mutex> lock(curveMutex);
 	float luxMin = getLuxForBucket(bucketIndex - 1);
@@ -372,7 +401,10 @@ void BrightnessManager::adjustBuckets(float delta) {
 
 	float interpolationRatio = 0.0f;
 	if (luxMax > luxMin) {
-		interpolationRatio = constrain((ambientLux - luxMin) / (luxMax - luxMin), 0.0f, 1.0f);
+		float perceivedMin = perceivedLightLevel(luxMin);
+		float perceivedMax = perceivedLightLevel(luxMax);
+		interpolationRatio =
+		    constrain((perceivedLightLevel(ambientLux) - perceivedMin) / (perceivedMax - perceivedMin), 0.0f, 1.0f);
 	}
 
 	float upperDelta = delta * interpolationRatio;
@@ -437,7 +469,12 @@ float BrightnessManager::calculateBrightnessForAmbient(float lux, int bucketInde
 	float brightnessMax = getBrightnessForBucket(bucketIndex);
 
 	lux = constrain(lux, luxMin, luxMax);
-	float newBrightness = mapFloat(lux, luxMin, luxMax, brightnessMin, brightnessMax);
+	float newBrightness = mapFloat(
+	    perceivedLightLevel(lux),
+	    perceivedLightLevel(luxMin),
+	    perceivedLightLevel(luxMax),
+	    brightnessMin,
+	    brightnessMax);
 	return constrain(newBrightness, 0.0f, 1.0f);
 }
 
@@ -446,30 +483,48 @@ float BrightnessManager::calculateBrightnessForAmbient(float lux, int bucketInde
 
 BrightnessManager::BrightnessManager() : brightnessValue(MIN_BRIGHTNESS + BRIGHTNESS_STEP), powerEnabled(true) {}
 
+void BrightnessManager::setBrightnessPercent(uint8_t percent) {
+	brightnessValue =
+	    MIN_BRIGHTNESS + constrain(float(percent), 0.0f, 100.0f) * (MAX_BRIGHTNESS - MIN_BRIGHTNESS) / 100.0f;
+	if (ledTaskHandle) {
+		xTaskNotify(ledTaskHandle, EVT_UPDATE_BRIGHTNESS, eSetBits);
+	}
+}
+
+void BrightnessManager::requestBrightnessPercent(uint8_t percent) {
+	requestedPercent = static_cast<int8_t>(constrain(int(percent), 0, 100));
+	if (ledTaskHandle) {
+		xTaskNotify(ledTaskHandle, EVT_UPDATE_BRIGHTNESS, eSetBits);
+	}
+}
+
 void BrightnessManager::begin() {
+	beginAdjustments();
 	load();
 	setBrightness();
 }
 
 void BrightnessManager::update() {
+	// 0. Apply a web-UI brightness request before the notification handling below redraws the output
+	const int8_t requested = requestedPercent.exchange(-1);
+	if (requested >= 0) {
+		brightnessValue = MIN_BRIGHTNESS + requested * (MAX_BRIGHTNESS - MIN_BRIGHTNESS) / 100.0f;
+		savePending = true;
+	}
+
 	// 1. Process instant task notifications
 	uint32_t pendingEvents = 0;
 	if (xTaskNotifyWait(0x00, ULONG_MAX, &pendingEvents, 0) == pdTRUE) {
-		if (pendingEvents & EVT_INCREASE) {
-			brightnessValue += BRIGHTNESS_STEP;
-			brightnessValue = constrain(brightnessValue, MIN_BRIGHTNESS, MAX_BRIGHTNESS);
-			setBrightness();
-			savePending = true;
-		}
-		if (pendingEvents & EVT_DECREASE) {
-			brightnessValue -= BRIGHTNESS_STEP;
-			brightnessValue = constrain(brightnessValue, MIN_BRIGHTNESS, MAX_BRIGHTNESS);
-			setBrightness();
-			savePending = true;
-		}
 		if (pendingEvents & EVT_UPDATE_BRIGHTNESS) {
 			setBrightness();
 		}
+	}
+	int8_t adjustment;
+	while (adjustments != nullptr && xQueueReceive(adjustments, &adjustment, 0) == pdTRUE) {
+		brightnessValue += adjustment * BRIGHTNESS_STEP;
+		brightnessValue = constrain(brightnessValue, MIN_BRIGHTNESS, MAX_BRIGHTNESS);
+		setBrightness();
+		savePending = true;
 	}
 
 	// 2. Perform background rate-limited EEPROM saves

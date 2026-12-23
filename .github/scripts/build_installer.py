@@ -16,9 +16,11 @@ ENVIRONMENTS = [
     {"id": "AKL_V1_1_0", "name": "Auckland V1.1", "chipFamily": "ESP32-C3"},
     {"id": "WLG_V1_0_0", "name": "Wellington V1.0", "chipFamily": "ESP32-C3"},
     {"id": "MEL_V1_0_0", "name": "Melbourne V1.0", "chipFamily": "ESP32-S3"},
+    {"id": "SYD_V1_0_0", "name": "Sydney V1.0", "chipFamily": "ESP32-C3"},
+    {"id": "SYD_V1_0_1", "name": "Sydney V1.0.1", "chipFamily": "ESP32-C3"},
 ]
 NAME = "LED-Rails"
-VERSION = "1.4.2"
+VERSION = "1.5.0"
 WEB_INSTALLER_SRC = "Web Installer"
 SITE_DIR = "_site"
 BUILD_DIR = ".pio/build"
@@ -43,16 +45,12 @@ def build_environments() -> None:
     """Build all configured environments with mergebin target"""
     for env in ENVIRONMENTS:
         print(f"Building environment: {env['id']}")
-        run_command(
-            ["pio", "run", "--environment", env["id"], "--target", "mergebin_seperate_bootloader"]
-        )
+        run_command(["pio", "run", "--environment", env["id"], "--target", "mergebin_seperate_bootloader"])
 
 
 def build_web_installer() -> None:
     """Install frontend dependencies and build the Svelte installer."""
-    run_command(
-        [NPM_COMMAND, "install", "--no-audit", "--no-fund"], cwd=WEB_INSTALLER_SRC
-    )
+    run_command([NPM_COMMAND, "install", "--no-audit", "--no-fund"], cwd=WEB_INSTALLER_SRC)
     run_command([NPM_COMMAND, "run", "build"], cwd=WEB_INSTALLER_SRC)
 
 

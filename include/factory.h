@@ -149,7 +149,7 @@ inline bool factoryTestMode() {
 #endif
 
 		while (!factoryTestPassed.load()) {
-			// Ramp up to full brightnessManager for the current test color
+			// Ramp up to full brightness for the current test color
 			factorySetColor(testColors[colorIndex]);
 			waitForPowerButton(colorTimeMs);
 			colorIndex = (colorIndex + 1) % (sizeof(testColors) / sizeof(testColors[0]));

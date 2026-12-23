@@ -15,7 +15,7 @@ class E_W_Stop_Pattern_1 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			18210, 19110, 20010, 20910, 21810, 22710, 23610, 24510, 25410, 26310, 27210, 28110, 29010, 29910, 30810, 31710, 32610, 33510, 34410, 35310, 36210, 37110, 38010, 38910, 39810, 40710, 41610, 42510, 43410, 44310, 45210, 46110, 47010, 47910, 48810, 49710, 50610, 51510, 52410, 53310, 54210, 55110, 56010, 56910, 57810, 58710, 59610, 60510, 61410, 62310, 63210, 64110, 65010, 65910, 66810, 67710, 68610, 69510, 71310, 73110, 74910, 76710, 78510, 80310
+			18210, 19110, 20010, 20910, 21810, 22710, 23610, 24510, 25410, 26310, 27210, 28110, 29010, 29910, 30810, 31710, 32610, 33510, 34410, 35310, 36210, 37110, 38010, 38910, 39810, 40710, 41610, 42510, 43410, 44310, 45210, 46110, 47010, 47910, 48810, 49710, 50610, 51510, 52410, 53310, 54210, 55110, 56010, 56910, 57810, 58710, 59610, 60510, 61410, 62310, 63210, 64110, 65010, 65910, 66810, 67710, 68610, 69510, 71310, 73110, 74910, 76710, 78510
 		};
 		return startTimes;
 	}
@@ -23,20 +23,20 @@ class E_W_Stop_Pattern_1 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 100 }, // Swanson
-		{ 313, 101 },
-		{ 327, 102 },
-		{ 374, 103 },
-		{ 420, 104 }, // Rānui
-		{ 493, 105 },
-		{ 600, 106 }, // Sturges Rd
-		{ 666, 107 },
-		{ 720, 108 }, // Henderson (+109)
-		{ 802, 110 },
+		{ 306, 101 },
+		{ 314, 102 },
+		{ 337, 103 },
+		{ 360, 104 }, // Rānui
+		{ 433, 105 },
+		{ 540, 106 }, // Sturges Rd
+		{ 617, 107 },
+		{ 780, 108 }, // Henderson (+109)
+		{ 851, 110 },
 		{ 900, 112 }, // Sunnyvale
-		{ 965, 113 },
-		{ 1025, 114 },
-		{ 1080, 115 }, // Glen Eden
-		{ 1161, 116 },
+		{ 967, 113 },
+		{ 1057, 114 },
+		{ 1140, 115 }, // Glen Eden
+		{ 1210, 116 },
 		{ 1260, 117 }, // Fruitvale Rd
 		{ 1328, 118 },
 		{ 1440, 119 }, // New Lynn
@@ -61,9 +61,10 @@ class E_W_Stop_Pattern_1 : public TrainRoute {
 		{ 2953, 312 },
 		{ 3015, 313 },
 		{ 3060, 314 }, // Waitematā (+316)
-		{ 3138, 317 }, // 318 (+317)
+		{ 3138, 316 },
+		{ 3158, 317 },
 		{ 3175, 318 },
-		{ 3183, 320 }, // Quay Park Triangle East:West
+		{ 3191, 320 }, // Quay Park Triangle East:West
 		{ 3218, 321 },
 		{ 3263, 323 },
 		{ 3312, 324 },
@@ -82,8 +83,8 @@ class E_W_Stop_Pattern_1 : public TrainRoute {
 		{ 4159, 337 },
 		{ 4194, 338 }, // Sylvia Park
 		{ 4267, 339 },
-		{ 4371, 340 },
-		{ 4426, 158 },
+		{ 4334, 340 },
+		{ 4407, 158 },
 		{ 4486, 159 },
 		{ 4553, 161 }, // Otahuhu (+161)
 		{ 4629, 162 },
@@ -113,7 +114,7 @@ class E_W_Stop_Pattern_2 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			18810, 19710, 20610, 21510, 22410, 23310, 24210, 25110, 26010, 27810, 29610, 31410, 33210, 35010, 35910, 36810, 37710, 38610, 39510, 40410, 41310, 42210, 43110, 44010, 44910, 45810, 46710, 47610, 48510, 49410, 50310, 51210, 52110, 53010, 53910, 54810, 55710, 56610, 57510, 58410, 60210, 62010, 63810, 65610, 67410, 70110, 71910, 73710, 75510, 77310, 79110
+			18810, 19710, 20610, 21510, 22410, 23310, 24210, 25110, 26010, 27810, 29610, 31410, 33210, 35010, 35910, 36810, 37710, 38610, 39510, 40410, 41310, 42210, 43110, 44010, 44910, 45810, 46710, 47610, 48510, 49410, 50310, 51210, 52110, 53010, 53910, 54810, 55710, 56610, 57510, 58410, 60210, 62010, 63810, 65610, 67410, 70110, 71910, 73710, 75510
 		};
 		return startTimes;
 	}
@@ -134,9 +135,8 @@ class E_W_Stop_Pattern_2 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -156,7 +156,8 @@ class E_W_Stop_Pattern_2 : public TrainRoute {
 		{ 2374, 321 },
 		{ 2441, 320 }, // Quay Park Triangle East:West
 		{ 2479, 318 },
-		{ 2501, 316 }, // 318 (+317)
+		{ 2501, 317 },
+		{ 2524, 316 },
 		{ 2558, 314 }, // Waitematā (+316)
 		{ 2568, 313 },
 		{ 2676, 312 },
@@ -180,16 +181,16 @@ class E_W_Stop_Pattern_2 : public TrainRoute {
 		{ 4160, 120 },
 		{ 4239, 119 }, // New Lynn
 		{ 4260, 118 },
-		{ 4432, 117 }, // Fruitvale Rd
-		{ 4440, 116 },
-		{ 4553, 115 }, // Glen Eden
-		{ 4560, 114 },
-		{ 4679, 113 },
-		{ 4732, 112 }, // Sunnyvale
+		{ 4376, 117 }, // Fruitvale Rd
+		{ 4380, 116 },
+		{ 4493, 115 }, // Glen Eden
+		{ 4500, 114 },
+		{ 4649, 113 },
+		{ 4727, 112 }, // Sunnyvale
 		{ 4740, 110 },
-		{ 4900, 108 }, // Henderson (+109)
-		{ 4920, 107 },
-		{ 5089, 106 }, // Sturges Rd
+		{ 4950, 108 }, // Henderson (+109)
+		{ 4980, 107 },
+		{ 5095, 106 }, // Sturges Rd
 		{ 5100, 105 },
 		{ 5271, 104 }, // Rānui
 		{ 5280, 103 },
@@ -221,20 +222,20 @@ class E_W_Stop_Pattern_3 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 100 }, // Swanson
-		{ 310, 101 },
-		{ 326, 102 },
-		{ 368, 103 },
-		{ 420, 104 }, // Rānui
-		{ 497, 105 },
-		{ 666, 106 }, // Sturges Rd
-		{ 672, 107 },
-		{ 792, 108 }, // Henderson (+109)
-		{ 813, 110 },
-		{ 965, 112 }, // Sunnyvale
-		{ 969, 113 },
-		{ 1027, 114 },
-		{ 1080, 115 }, // Glen Eden
-		{ 1162, 116 },
+		{ 305, 101 },
+		{ 313, 102 },
+		{ 334, 103 },
+		{ 360, 104 }, // Rānui
+		{ 437, 105 },
+		{ 618, 106 }, // Sturges Rd
+		{ 635, 107 },
+		{ 852, 108 }, // Henderson (+109)
+		{ 873, 110 },
+		{ 1025, 112 }, // Sunnyvale
+		{ 1029, 113 },
+		{ 1087, 114 },
+		{ 1140, 115 }, // Glen Eden
+		{ 1211, 116 },
 		{ 1332, 117 }, // Fruitvale Rd
 		{ 1344, 118 },
 		{ 1574, 119 }, // New Lynn
@@ -259,9 +260,10 @@ class E_W_Stop_Pattern_3 : public TrainRoute {
 		{ 3027, 312 },
 		{ 3089, 313 },
 		{ 3188, 314 }, // Waitematā (+316)
-		{ 3205, 317 }, // 318 (+317)
+		{ 3205, 316 },
+		{ 3226, 317 },
 		{ 3243, 318 },
-		{ 3251, 320 }, // Quay Park Triangle East:West
+		{ 3259, 320 }, // Quay Park Triangle East:West
 		{ 3285, 321 },
 		{ 3330, 323 },
 		{ 3379, 324 },
@@ -280,8 +282,8 @@ class E_W_Stop_Pattern_3 : public TrainRoute {
 		{ 4388, 337 },
 		{ 4440, 338 }, // Sylvia Park
 		{ 4514, 339 },
-		{ 4618, 340 },
-		{ 4673, 158 },
+		{ 4581, 340 },
+		{ 4654, 158 },
 		{ 4733, 159 },
 		{ 4800, 161 }, // Otahuhu (+161)
 		{ 4872, 162 },
@@ -300,6 +302,158 @@ class E_W_Stop_Pattern_3 : public TrainRoute {
 
 
 class E_W_Stop_Pattern_4 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(0, 255, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			23010, 24810, 26610, 28410, 30210, 57210, 59010, 60810, 62610, 64410, 66210
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 338 }, // Sylvia Park
+		{ 306, 337 },
+		{ 340, 336 },
+		{ 414, 335 }, // Panmure
+		{ 485, 334 },
+		{ 537, 333 },
+		{ 589, 332 }, // Glen Innes
+		{ 600, 331 },
+		{ 707, 330 },
+		{ 774, 329 },
+		{ 891, 328 }, // Meadowbank
+		{ 900, 327 },
+		{ 1009, 326 }, // Ōrākei
+		{ 1020, 325 },
+		{ 1148, 324 },
+		{ 1206, 323 },
+		{ 1264, 321 },
+		{ 1320, 320 }, // Quay Park Triangle East:West
+		{ 1353, 318 },
+		{ 1372, 317 },
+		{ 1392, 316 },
+		{ 1421, 314 }, // Waitematā (+316)
+		{ 1430, 313 },
+		{ 1536, 312 },
+		{ 1596, 311 }, // Te Waihorotiu
+		{ 1620, 310 },
+		{ 1777, 309 }, // Karanga-a-Hape
+		{ 1800, 308 },
+		{ 2007, 307 }, // Maungawhau Platform 1:2
+		{ 2024, 133 },
+		{ 2262, 132 }, // Kingsland
+		{ 2280, 131 },
+		{ 2390, 129 }, // Morningside
+		{ 2400, 128 },
+		{ 2486, 127 },
+		{ 2515, 126 }, // Baldwin Ave
+		{ 2520, 125 },
+		{ 2684, 124 }, // Mt Albert
+		{ 2700, 123 },
+		{ 2870, 122 }, // Avondale
+		{ 2880, 121 },
+		{ 3020, 120 },
+		{ 3099, 119 }, // New Lynn
+		{ 3120, 118 },
+		{ 3236, 117 }, // Fruitvale Rd
+		{ 3240, 116 },
+		{ 3353, 115 }, // Glen Eden
+		{ 3360, 114 },
+		{ 3509, 113 },
+		{ 3587, 112 }, // Sunnyvale
+		{ 3600, 110 },
+		{ 3720, 108 }, // Henderson (+109)
+		{ 4020, 0 },
+	};
+};
+
+
+class E_W_Stop_Pattern_5 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(0, 255, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			23670, 25470, 27270, 29070, 56070, 57870, 59670, 61470, 63270, 65070, 66870
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 109 }, // Henderson (+109)
+		{ 307, 110 },
+		{ 360, 112 }, // Sunnyvale
+		{ 425, 113 },
+		{ 485, 114 },
+		{ 540, 115 }, // Glen Eden
+		{ 621, 116 },
+		{ 720, 117 }, // Fruitvale Rd
+		{ 785, 118 },
+		{ 914, 119 }, // New Lynn
+		{ 927, 120 },
+		{ 1000, 121 },
+		{ 1080, 122 }, // Avondale
+		{ 1149, 123 },
+		{ 1320, 124 }, // Mt Albert
+		{ 1391, 125 },
+		{ 1440, 126 }, // Baldwin Ave
+		{ 1507, 127 },
+		{ 1534, 128 },
+		{ 1560, 129 }, // Morningside
+		{ 1634, 131 },
+		{ 1740, 132 }, // Kingsland
+		{ 1810, 133 },
+		{ 1920, 307 }, // Maungawhau Platform 1:2
+		{ 1992, 308 },
+		{ 2100, 309 }, // Karanga-a-Hape
+		{ 2177, 310 },
+		{ 2269, 311 }, // Te Waihorotiu
+		{ 2353, 312 },
+		{ 2415, 313 },
+		{ 2460, 314 }, // Waitematā (+316)
+		{ 2538, 316 },
+		{ 2558, 317 },
+		{ 2575, 318 },
+		{ 2591, 320 }, // Quay Park Triangle East:West
+		{ 2618, 321 },
+		{ 2663, 323 },
+		{ 2712, 324 },
+		{ 2760, 325 },
+		{ 2820, 326 }, // Ōrākei
+		{ 2900, 327 },
+		{ 3000, 328 }, // Meadowbank
+		{ 3067, 329 },
+		{ 3180, 330 },
+		{ 3251, 331 },
+		{ 3300, 332 }, // Glen Innes
+		{ 3366, 333 },
+		{ 3393, 334 },
+		{ 3417, 335 }, // Panmure
+		{ 3487, 336 },
+		{ 3563, 337 },
+		{ 3600, 338 }, // Sylvia Park
+		{ 3900, 0 },
+	};
+};
+
+
+class E_W_Stop_Pattern_6 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -332,9 +486,8 @@ class E_W_Stop_Pattern_4 : public TrainRoute {
 		{ 1010, 160 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -354,7 +507,8 @@ class E_W_Stop_Pattern_4 : public TrainRoute {
 		{ 2374, 321 },
 		{ 2441, 320 }, // Quay Park Triangle East:West
 		{ 2479, 318 },
-		{ 2501, 316 }, // 318 (+317)
+		{ 2501, 317 },
+		{ 2524, 316 },
 		{ 2558, 314 }, // Waitematā (+316)
 		{ 2568, 313 },
 		{ 2676, 312 },
@@ -378,16 +532,16 @@ class E_W_Stop_Pattern_4 : public TrainRoute {
 		{ 4160, 120 },
 		{ 4239, 119 }, // New Lynn
 		{ 4260, 118 },
-		{ 4432, 117 }, // Fruitvale Rd
-		{ 4440, 116 },
-		{ 4553, 115 }, // Glen Eden
-		{ 4560, 114 },
-		{ 4679, 113 },
-		{ 4732, 112 }, // Sunnyvale
+		{ 4376, 117 }, // Fruitvale Rd
+		{ 4380, 116 },
+		{ 4493, 115 }, // Glen Eden
+		{ 4500, 114 },
+		{ 4649, 113 },
+		{ 4727, 112 }, // Sunnyvale
 		{ 4740, 110 },
-		{ 4900, 108 }, // Henderson (+109)
-		{ 4920, 107 },
-		{ 5089, 106 }, // Sturges Rd
+		{ 4950, 108 }, // Henderson (+109)
+		{ 4980, 107 },
+		{ 5095, 106 }, // Sturges Rd
 		{ 5100, 105 },
 		{ 5271, 104 }, // Rānui
 		{ 5280, 103 },
@@ -399,7 +553,7 @@ class E_W_Stop_Pattern_4 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_5 : public TrainRoute {
+class E_W_Stop_Pattern_7 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -432,9 +586,8 @@ class E_W_Stop_Pattern_5 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -454,7 +607,8 @@ class E_W_Stop_Pattern_5 : public TrainRoute {
 		{ 2344, 321 },
 		{ 2400, 320 }, // Quay Park Triangle East:West
 		{ 2433, 318 },
-		{ 2452, 317 }, // 318 (+317)
+		{ 2452, 317 },
+		{ 2472, 316 },
 		{ 2501, 315 }, // Waitematā (+316)
 		{ 2510, 313 },
 		{ 2616, 312 },
@@ -478,16 +632,16 @@ class E_W_Stop_Pattern_5 : public TrainRoute {
 		{ 4100, 120 },
 		{ 4179, 119 }, // New Lynn
 		{ 4200, 118 },
-		{ 4372, 117 }, // Fruitvale Rd
-		{ 4380, 116 },
-		{ 4493, 115 }, // Glen Eden
-		{ 4500, 114 },
-		{ 4619, 113 },
-		{ 4672, 112 }, // Sunnyvale
+		{ 4316, 117 }, // Fruitvale Rd
+		{ 4320, 116 },
+		{ 4433, 115 }, // Glen Eden
+		{ 4440, 114 },
+		{ 4589, 113 },
+		{ 4667, 112 }, // Sunnyvale
 		{ 4680, 110 },
-		{ 4840, 108 }, // Henderson (+109)
-		{ 4860, 107 },
-		{ 5029, 106 }, // Sturges Rd
+		{ 4890, 108 }, // Henderson (+109)
+		{ 4920, 107 },
+		{ 5035, 106 }, // Sturges Rd
 		{ 5040, 105 },
 		{ 5211, 104 }, // Rānui
 		{ 5220, 103 },
@@ -495,114 +649,6 @@ class E_W_Stop_Pattern_5 : public TrainRoute {
 		{ 5383, 101 },
 		{ 5400, 100 }, // Swanson
 		{ 5700, 0 },
-	};
-};
-
-
-class E_W_Stop_Pattern_6 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(0, 255, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			24810, 26610, 28410, 30210, 57210, 59010, 60810, 62610, 64410, 66210
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 338 }, // Sylvia Park
-		{ 306, 337 },
-		{ 340, 336 },
-		{ 414, 335 }, // Panmure
-		{ 485, 334 },
-		{ 537, 333 },
-		{ 589, 332 }, // Glen Innes
-		{ 600, 331 },
-		{ 707, 330 },
-		{ 774, 329 },
-		{ 891, 328 }, // Meadowbank
-		{ 900, 327 },
-		{ 1009, 326 }, // Ōrākei
-		{ 1020, 325 },
-		{ 1148, 324 },
-		{ 1206, 323 },
-		{ 1264, 321 },
-		{ 1320, 320 }, // Quay Park Triangle East:West
-		{ 1353, 318 },
-		{ 1372, 317 }, // 318 (+317)
-		{ 1421, 314 }, // Waitematā (+316)
-		{ 1430, 313 },
-		{ 1536, 312 },
-		{ 1596, 311 }, // Te Waihorotiu
-		{ 1620, 310 },
-		{ 1777, 309 }, // Karanga-a-Hape
-		{ 1800, 308 },
-		{ 2007, 307 }, // Maungawhau Platform 1:2
-		{ 2024, 133 },
-		{ 2220, 132 }, // Kingsland
-		{ 2520, 0 },
-	};
-};
-
-
-class E_W_Stop_Pattern_7 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(0, 255, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			25170, 26970, 28770, 30570, 57570, 59370, 61170, 62970, 64770, 66570
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 132 }, // Kingsland
-		{ 310, 133 },
-		{ 420, 307 }, // Maungawhau Platform 1:2
-		{ 492, 308 },
-		{ 600, 309 }, // Karanga-a-Hape
-		{ 677, 310 },
-		{ 769, 311 }, // Te Waihorotiu
-		{ 853, 312 },
-		{ 915, 313 },
-		{ 960, 314 }, // Waitematā (+316)
-		{ 1038, 316 }, // 318 (+317)
-		{ 1075, 318 },
-		{ 1083, 320 }, // Quay Park Triangle East:West
-		{ 1118, 321 },
-		{ 1163, 323 },
-		{ 1212, 324 },
-		{ 1260, 325 },
-		{ 1320, 326 }, // Ōrākei
-		{ 1400, 327 },
-		{ 1500, 328 }, // Meadowbank
-		{ 1567, 329 },
-		{ 1680, 330 },
-		{ 1751, 331 },
-		{ 1800, 332 }, // Glen Innes
-		{ 1866, 333 },
-		{ 1893, 334 },
-		{ 1917, 335 }, // Panmure
-		{ 1987, 336 },
-		{ 2063, 337 },
-		{ 2100, 338 }, // Sylvia Park
-		{ 2400, 0 },
 	};
 };
 
@@ -712,9 +758,8 @@ class E_W_Stop_Pattern_10 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -734,7 +779,8 @@ class E_W_Stop_Pattern_10 : public TrainRoute {
 		{ 2344, 321 },
 		{ 2400, 320 }, // Quay Park Triangle East:West
 		{ 2433, 318 },
-		{ 2452, 317 }, // 318 (+317)
+		{ 2452, 317 },
+		{ 2472, 316 },
 		{ 2501, 314 }, // Waitematā (+316)
 		{ 2510, 313 },
 		{ 2616, 312 },
@@ -758,16 +804,16 @@ class E_W_Stop_Pattern_10 : public TrainRoute {
 		{ 4100, 120 },
 		{ 4179, 119 }, // New Lynn
 		{ 4200, 118 },
-		{ 4372, 117 }, // Fruitvale Rd
-		{ 4380, 116 },
-		{ 4493, 115 }, // Glen Eden
-		{ 4500, 114 },
-		{ 4619, 113 },
-		{ 4672, 112 }, // Sunnyvale
+		{ 4316, 117 }, // Fruitvale Rd
+		{ 4320, 116 },
+		{ 4433, 115 }, // Glen Eden
+		{ 4440, 114 },
+		{ 4589, 113 },
+		{ 4667, 112 }, // Sunnyvale
 		{ 4680, 110 },
-		{ 4840, 108 }, // Henderson (+109)
-		{ 4860, 107 },
-		{ 5029, 106 }, // Sturges Rd
+		{ 4890, 108 }, // Henderson (+109)
+		{ 4920, 107 },
+		{ 5035, 106 }, // Sturges Rd
 		{ 5040, 105 },
 		{ 5211, 104 }, // Rānui
 		{ 5220, 103 },
@@ -791,7 +837,69 @@ class E_W_Stop_Pattern_11 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			17790
+			80910, 82710
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 343 }, // Manukau
+		{ 337, 342 },
+		{ 437, 341 }, // Manukau North:East
+		{ 464, 170 },
+		{ 523, 169 }, // Puhinui (+169)
+		{ 540, 167 },
+		{ 660, 166 }, // Papatoetoe
+		{ 732, 165 },
+		{ 840, 164 }, // Middlemore
+		{ 909, 163 },
+		{ 944, 162 },
+		{ 1010, 161 }, // Otahuhu (+161)
+		{ 1093, 159 },
+		{ 1157, 158 },
+		{ 1239, 340 },
+		{ 1308, 339 },
+		{ 1380, 338 }, // Sylvia Park
+		{ 1446, 337 },
+		{ 1480, 336 },
+		{ 1554, 335 }, // Panmure
+		{ 1623, 334 },
+		{ 1649, 333 },
+		{ 1675, 332 }, // Glen Innes
+		{ 1680, 331 },
+		{ 1787, 330 },
+		{ 1854, 329 },
+		{ 1971, 328 }, // Meadowbank
+		{ 1980, 327 },
+		{ 2092, 326 }, // Ōrākei
+		{ 2100, 325 },
+		{ 2230, 324 },
+		{ 2299, 323 },
+		{ 2355, 321 },
+		{ 2423, 320 }, // Quay Park Triangle East:West
+		{ 2455, 318 },
+		{ 2472, 317 },
+		{ 2497, 316 },
+		{ 2520, 314 }, // Waitematā (+316)
+		{ 2820, 0 },
+	};
+};
+
+
+class E_W_Stop_Pattern_12 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(0, 255, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			17850
 		};
 		return startTimes;
 	}
@@ -799,77 +907,78 @@ class E_W_Stop_Pattern_11 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 108 }, // Henderson (+109)
-		{ 319, 110 },
-		{ 420, 112 }, // Sunnyvale
-		{ 485, 113 },
-		{ 545, 114 },
+		{ 310, 110 },
+		{ 360, 112 }, // Sunnyvale
+		{ 427, 113 },
+		{ 517, 114 },
 		{ 600, 115 }, // Glen Eden
-		{ 681, 116 },
-		{ 780, 117 }, // Fruitvale Rd
-		{ 849, 118 },
-		{ 1034, 119 }, // New Lynn
-		{ 1047, 120 },
-		{ 1120, 121 },
-		{ 1200, 122 }, // Avondale
-		{ 1266, 123 },
-		{ 1380, 124 }, // Mt Albert
-		{ 1451, 125 },
-		{ 1500, 126 }, // Baldwin Ave
-		{ 1575, 127 },
-		{ 1629, 128 },
-		{ 1680, 129 }, // Morningside
-		{ 1754, 131 },
-		{ 1860, 132 }, // Kingsland
-		{ 1930, 133 },
-		{ 2040, 307 }, // Maungawhau Platform 1:2
-		{ 2112, 308 },
-		{ 2220, 309 }, // Karanga-a-Hape
-		{ 2297, 310 },
-		{ 2389, 311 }, // Te Waihorotiu
-		{ 2473, 312 },
-		{ 2535, 313 },
-		{ 2580, 314 }, // Waitematā (+316)
-		{ 2658, 317 }, // 318 (+317)
-		{ 2695, 318 },
-		{ 2703, 320 }, // Quay Park Triangle East:West
-		{ 2738, 321 },
-		{ 2783, 323 },
-		{ 2832, 324 },
-		{ 2880, 325 },
-		{ 2940, 326 }, // Ōrākei
-		{ 3020, 327 },
-		{ 3120, 328 }, // Meadowbank
-		{ 3187, 329 },
-		{ 3300, 330 },
-		{ 3371, 331 },
-		{ 3420, 332 }, // Glen Innes
-		{ 3486, 333 },
-		{ 3513, 334 },
-		{ 3537, 335 }, // Panmure
-		{ 3606, 336 },
-		{ 3679, 337 },
-		{ 3714, 338 }, // Sylvia Park
-		{ 3787, 339 },
-		{ 3891, 340 },
-		{ 3946, 158 },
-		{ 4006, 159 },
-		{ 4073, 161 }, // Otahuhu (+161)
-		{ 4149, 162 },
-		{ 4178, 163 },
-		{ 4194, 164 }, // Middlemore
-		{ 4200, 165 },
-		{ 4380, 167 },
-		{ 4496, 169 }, // Puhinui (+169)
-		{ 4500, 170 },
-		{ 4717, 341 }, // Manukau North:East
-		{ 4784, 342 },
-		{ 5004, 343 }, // Manukau
-		{ 5340, 0 },
+		{ 670, 116 },
+		{ 720, 117 }, // Fruitvale Rd
+		{ 789, 118 },
+		{ 974, 119 }, // New Lynn
+		{ 987, 120 },
+		{ 1060, 121 },
+		{ 1140, 122 }, // Avondale
+		{ 1206, 123 },
+		{ 1320, 124 }, // Mt Albert
+		{ 1391, 125 },
+		{ 1440, 126 }, // Baldwin Ave
+		{ 1515, 127 },
+		{ 1569, 128 },
+		{ 1620, 129 }, // Morningside
+		{ 1694, 131 },
+		{ 1800, 132 }, // Kingsland
+		{ 1870, 133 },
+		{ 1980, 307 }, // Maungawhau Platform 1:2
+		{ 2052, 308 },
+		{ 2160, 309 }, // Karanga-a-Hape
+		{ 2237, 310 },
+		{ 2329, 311 }, // Te Waihorotiu
+		{ 2413, 312 },
+		{ 2475, 313 },
+		{ 2520, 314 }, // Waitematā (+316)
+		{ 2598, 316 },
+		{ 2618, 317 },
+		{ 2635, 318 },
+		{ 2651, 320 }, // Quay Park Triangle East:West
+		{ 2678, 321 },
+		{ 2723, 323 },
+		{ 2772, 324 },
+		{ 2820, 325 },
+		{ 2880, 326 }, // Ōrākei
+		{ 2960, 327 },
+		{ 3060, 328 }, // Meadowbank
+		{ 3127, 329 },
+		{ 3240, 330 },
+		{ 3311, 331 },
+		{ 3360, 332 }, // Glen Innes
+		{ 3426, 333 },
+		{ 3453, 334 },
+		{ 3477, 335 }, // Panmure
+		{ 3546, 336 },
+		{ 3619, 337 },
+		{ 3654, 338 }, // Sylvia Park
+		{ 3727, 339 },
+		{ 3794, 340 },
+		{ 3867, 158 },
+		{ 3946, 159 },
+		{ 4013, 161 }, // Otahuhu (+161)
+		{ 4089, 162 },
+		{ 4118, 163 },
+		{ 4134, 164 }, // Middlemore
+		{ 4140, 165 },
+		{ 4320, 167 },
+		{ 4436, 169 }, // Puhinui (+169)
+		{ 4440, 170 },
+		{ 4657, 341 }, // Manukau North:East
+		{ 4724, 342 },
+		{ 4944, 343 }, // Manukau
+		{ 5280, 0 },
 	};
 };
 
 
-class E_W_Stop_Pattern_12 : public TrainRoute {
+class E_W_Stop_Pattern_13 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -898,9 +1007,8 @@ class E_W_Stop_Pattern_12 : public TrainRoute {
 		{ 710, 161 }, // Otahuhu (+161)
 		{ 793, 159 },
 		{ 857, 158 },
-		{ 916, 157 },
-		{ 928, 340 },
-		{ 978, 339 },
+		{ 939, 340 },
+		{ 1008, 339 },
 		{ 1080, 338 }, // Sylvia Park
 		{ 1146, 337 },
 		{ 1180, 336 },
@@ -920,7 +1028,8 @@ class E_W_Stop_Pattern_12 : public TrainRoute {
 		{ 2074, 321 },
 		{ 2141, 320 }, // Quay Park Triangle East:West
 		{ 2179, 318 },
-		{ 2201, 316 }, // 318 (+317)
+		{ 2201, 317 },
+		{ 2224, 316 },
 		{ 2258, 314 }, // Waitematā (+316)
 		{ 2268, 313 },
 		{ 2376, 312 },
@@ -944,16 +1053,16 @@ class E_W_Stop_Pattern_12 : public TrainRoute {
 		{ 3860, 120 },
 		{ 3939, 119 }, // New Lynn
 		{ 3960, 118 },
-		{ 4132, 117 }, // Fruitvale Rd
-		{ 4140, 116 },
-		{ 4253, 115 }, // Glen Eden
-		{ 4260, 114 },
-		{ 4379, 113 },
-		{ 4432, 112 }, // Sunnyvale
+		{ 4076, 117 }, // Fruitvale Rd
+		{ 4080, 116 },
+		{ 4193, 115 }, // Glen Eden
+		{ 4200, 114 },
+		{ 4349, 113 },
+		{ 4427, 112 }, // Sunnyvale
 		{ 4440, 110 },
-		{ 4600, 108 }, // Henderson (+109)
-		{ 4620, 107 },
-		{ 4789, 106 }, // Sturges Rd
+		{ 4650, 108 }, // Henderson (+109)
+		{ 4680, 107 },
+		{ 4795, 106 }, // Sturges Rd
 		{ 4800, 105 },
 		{ 4971, 104 }, // Rānui
 		{ 4980, 103 },
@@ -965,7 +1074,7 @@ class E_W_Stop_Pattern_12 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_13 : public TrainRoute {
+class E_W_Stop_Pattern_14 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -985,7 +1094,8 @@ class E_W_Stop_Pattern_13 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 315 }, // Waitematā (+316)
-		{ 317, 317 }, // 318 (+317)
+		{ 317, 316 },
+		{ 333, 317 },
 		{ 351, 318 },
 		{ 367, 320 }, // Quay Park Triangle East:West
 		{ 398, 321 },
@@ -1006,8 +1116,8 @@ class E_W_Stop_Pattern_13 : public TrainRoute {
 		{ 1339, 337 },
 		{ 1374, 338 }, // Sylvia Park
 		{ 1447, 339 },
-		{ 1551, 340 },
-		{ 1606, 158 },
+		{ 1514, 340 },
+		{ 1587, 158 },
 		{ 1666, 159 },
 		{ 1733, 160 }, // Otahuhu (+161)
 		{ 1809, 162 },
@@ -1025,7 +1135,7 @@ class E_W_Stop_Pattern_13 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_14 : public TrainRoute {
+class E_W_Stop_Pattern_15 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1066,16 +1176,16 @@ class E_W_Stop_Pattern_14 : public TrainRoute {
 		{ 1753, 121 },
 		{ 1833, 120 },
 		{ 1912, 119 }, // New Lynn
-		{ 1993, 118 },
-		{ 2100, 117 }, // Fruitvale Rd
-		{ 2165, 116 },
-		{ 2220, 115 }, // Glen Eden
-		{ 2287, 114 },
-		{ 2347, 113 },
+		{ 1986, 118 },
+		{ 2040, 117 }, // Fruitvale Rd
+		{ 2105, 116 },
+		{ 2160, 115 }, // Glen Eden
+		{ 2230, 114 },
+		{ 2320, 113 },
 		{ 2400, 112 }, // Sunnyvale
-		{ 2472, 110 },
-		{ 2569, 108 }, // Henderson (+109)
-		{ 2651, 107 },
+		{ 2478, 110 },
+		{ 2623, 108 }, // Henderson (+109)
+		{ 2706, 107 },
 		{ 2760, 106 }, // Sturges Rd
 		{ 2828, 105 },
 		{ 2940, 104 }, // Rānui
@@ -1087,7 +1197,7 @@ class E_W_Stop_Pattern_14 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_15 : public TrainRoute {
+class E_W_Stop_Pattern_16 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1120,9 +1230,8 @@ class E_W_Stop_Pattern_15 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -1142,14 +1251,15 @@ class E_W_Stop_Pattern_15 : public TrainRoute {
 		{ 2323, 321 },
 		{ 2379, 320 }, // Quay Park Triangle East:West
 		{ 2405, 318 },
-		{ 2420, 317 }, // 318 (+317)
+		{ 2420, 317 },
+		{ 2441, 316 },
 		{ 2460, 315 }, // Waitematā (+316)
 		{ 2760, 0 },
 	};
 };
 
 
-class E_W_Stop_Pattern_16 : public TrainRoute {
+class E_W_Stop_Pattern_17 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1169,7 +1279,8 @@ class E_W_Stop_Pattern_16 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 314 }, // Waitematā (+316)
-		{ 317, 317 }, // 318 (+317)
+		{ 317, 316 },
+		{ 333, 317 },
 		{ 351, 318 },
 		{ 367, 320 }, // Quay Park Triangle East:West
 		{ 398, 321 },
@@ -1190,8 +1301,8 @@ class E_W_Stop_Pattern_16 : public TrainRoute {
 		{ 1499, 337 },
 		{ 1551, 338 }, // Sylvia Park
 		{ 1627, 339 },
-		{ 1731, 340 },
-		{ 1786, 158 },
+		{ 1694, 340 },
+		{ 1767, 158 },
 		{ 1846, 159 },
 		{ 1913, 161 }, // Otahuhu (+161)
 		{ 1989, 162 },
@@ -1209,7 +1320,7 @@ class E_W_Stop_Pattern_16 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_17 : public TrainRoute {
+class E_W_Stop_Pattern_18 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1242,9 +1353,8 @@ class E_W_Stop_Pattern_17 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -1264,7 +1374,8 @@ class E_W_Stop_Pattern_17 : public TrainRoute {
 		{ 2374, 321 },
 		{ 2441, 320 }, // Quay Park Triangle East:West
 		{ 2479, 318 },
-		{ 2501, 316 }, // 318 (+317)
+		{ 2501, 317 },
+		{ 2524, 316 },
 		{ 2558, 314 }, // Waitematā (+316)
 		{ 2568, 313 },
 		{ 2676, 312 },
@@ -1309,7 +1420,7 @@ class E_W_Stop_Pattern_17 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_18 : public TrainRoute {
+class E_W_Stop_Pattern_19 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1329,85 +1440,86 @@ class E_W_Stop_Pattern_18 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 100 }, // Swanson
-		{ 312, 101 },
-		{ 329, 102 },
-		{ 376, 103 },
-		{ 435, 104 }, // Rānui
-		{ 510, 105 },
-		{ 668, 106 }, // Sturges Rd
-		{ 677, 107 },
-		{ 816, 108 }, // Henderson (+109)
-		{ 835, 110 },
-		{ 980, 112 }, // Sunnyvale
-		{ 986, 113 },
-		{ 1053, 114 },
-		{ 1115, 115 }, // Glen Eden
-		{ 1193, 116 },
-		{ 1338, 117 }, // Fruitvale Rd
-		{ 1347, 118 },
-		{ 1528, 119 }, // New Lynn
-		{ 1540, 120 },
-		{ 1607, 121 },
+		{ 305, 101 },
+		{ 313, 102 },
+		{ 334, 103 },
+		{ 360, 104 }, // Rānui
+		{ 437, 105 },
+		{ 618, 106 }, // Sturges Rd
+		{ 635, 107 },
+		{ 846, 108 }, // Henderson (+109)
+		{ 857, 110 },
+		{ 967, 112 }, // Sunnyvale
+		{ 974, 113 },
+		{ 1061, 114 },
+		{ 1140, 115 }, // Glen Eden
+		{ 1211, 116 },
+		{ 1328, 117 }, // Fruitvale Rd
+		{ 1336, 118 },
+		{ 1514, 119 }, // New Lynn
+		{ 1527, 120 },
+		{ 1600, 121 },
 		{ 1680, 122 }, // Avondale
-		{ 1747, 123 },
-		{ 1880, 124 }, // Mt Albert
-		{ 1956, 125 },
-		{ 2089, 126 }, // Baldwin Ave
-		{ 2102, 127 },
-		{ 2153, 128 },
-		{ 2266, 129 }, // Morningside
-		{ 2278, 131 },
-		{ 2426, 132 }, // Kingsland
-		{ 2440, 133 },
-		{ 2650, 307 }, // Maungawhau Platform 1:2
-		{ 2660, 308 },
-		{ 2755, 309 }, // Karanga-a-Hape
-		{ 2833, 310 },
-		{ 2930, 311 }, // Te Waihorotiu
-		{ 3013, 312 },
-		{ 3068, 313 },
-		{ 3163, 314 }, // Waitematā (+316)
-		{ 3182, 317 }, // 318 (+317)
-		{ 3222, 318 },
-		{ 3230, 320 }, // Quay Park Triangle East:West
-		{ 3267, 321 },
-		{ 3315, 323 },
-		{ 3368, 324 },
-		{ 3419, 325 },
-		{ 3541, 326 }, // Ōrākei
-		{ 3552, 327 },
+		{ 1746, 123 },
+		{ 1860, 124 }, // Mt Albert
+		{ 1932, 125 },
+		{ 2050, 126 }, // Baldwin Ave
+		{ 2065, 127 },
+		{ 2120, 128 },
+		{ 2239, 129 }, // Morningside
+		{ 2253, 131 },
+		{ 2411, 132 }, // Kingsland
+		{ 2422, 133 },
+		{ 2595, 307 }, // Maungawhau Platform 1:2
+		{ 2605, 308 },
+		{ 2700, 309 }, // Karanga-a-Hape
+		{ 2779, 310 },
+		{ 2880, 311 }, // Te Waihorotiu
+		{ 2967, 312 },
+		{ 3029, 313 },
+		{ 3128, 314 }, // Waitematā (+316)
+		{ 3145, 316 },
+		{ 3166, 317 },
+		{ 3183, 318 },
+		{ 3199, 320 }, // Quay Park Triangle East:West
+		{ 3225, 321 },
+		{ 3270, 323 },
+		{ 3319, 324 },
+		{ 3367, 325 },
+		{ 3491, 326 }, // Ōrākei
+		{ 3511, 327 },
 		{ 3668, 328 }, // Meadowbank
 		{ 3674, 329 },
 		{ 3784, 330 },
 		{ 3853, 331 },
 		{ 3900, 332 }, // Glen Innes
-		{ 3971, 333 },
-		{ 4026, 334 },
-		{ 4075, 335 }, // Panmure
-		{ 4147, 336 },
-		{ 4217, 337 },
-		{ 4250, 338 }, // Sylvia Park
-		{ 4322, 339 },
-		{ 4412, 340 },
-		{ 4460, 158 },
-		{ 4512, 159 },
-		{ 4570, 161 }, // Otahuhu (+161)
-		{ 4650, 162 },
-		{ 4695, 163 },
-		{ 4720, 164 }, // Middlemore
-		{ 4730, 165 },
-		{ 4880, 167 },
-		{ 5025, 169 }, // Puhinui (+169)
-		{ 5105, 170 },
-		{ 5257, 341 }, // Manukau North:East
-		{ 5322, 342 },
-		{ 5535, 343 }, // Manukau
-		{ 5870, 0 },
+		{ 3966, 333 },
+		{ 3994, 334 },
+		{ 4020, 335 }, // Panmure
+		{ 4092, 336 },
+		{ 4165, 337 },
+		{ 4200, 338 }, // Sylvia Park
+		{ 4274, 339 },
+		{ 4341, 340 },
+		{ 4414, 158 },
+		{ 4493, 159 },
+		{ 4560, 161 }, // Otahuhu (+161)
+		{ 4632, 162 },
+		{ 4659, 163 },
+		{ 4674, 164 }, // Middlemore
+		{ 4680, 165 },
+		{ 4860, 167 },
+		{ 4980, 169 }, // Puhinui (+169)
+		{ 5060, 170 },
+		{ 5211, 341 }, // Manukau North:East
+		{ 5275, 342 },
+		{ 5486, 343 }, // Manukau
+		{ 5820, 0 },
 	};
 };
 
 
-class E_W_Stop_Pattern_19 : public TrainRoute {
+class E_W_Stop_Pattern_20 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1443,7 +1555,7 @@ class E_W_Stop_Pattern_19 : public TrainRoute {
 };
 
 
-class E_W_Stop_Pattern_20 : public TrainRoute {
+class E_W_Stop_Pattern_21 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1463,75 +1575,76 @@ class E_W_Stop_Pattern_20 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 100 }, // Swanson
-		{ 310, 101 },
-		{ 326, 102 },
-		{ 368, 103 },
-		{ 420, 104 }, // Rānui
-		{ 497, 105 },
-		{ 666, 106 }, // Sturges Rd
-		{ 672, 107 },
-		{ 792, 108 }, // Henderson (+109)
-		{ 813, 110 },
-		{ 965, 112 }, // Sunnyvale
-		{ 969, 113 },
-		{ 1027, 114 },
-		{ 1080, 115 }, // Glen Eden
-		{ 1162, 116 },
-		{ 1332, 117 }, // Fruitvale Rd
-		{ 1344, 118 },
-		{ 1574, 119 }, // New Lynn
-		{ 1587, 120 },
-		{ 1660, 121 },
-		{ 1740, 122 }, // Avondale
-		{ 1806, 123 },
-		{ 1920, 124 }, // Mt Albert
-		{ 1992, 125 },
-		{ 2110, 126 }, // Baldwin Ave
-		{ 2125, 127 },
-		{ 2180, 128 },
-		{ 2299, 129 }, // Morningside
-		{ 2313, 131 },
-		{ 2471, 132 }, // Kingsland
-		{ 2482, 133 },
-		{ 2655, 307 }, // Maungawhau Platform 1:2
-		{ 2665, 308 },
-		{ 2760, 309 }, // Karanga-a-Hape
-		{ 2839, 310 },
-		{ 2940, 311 }, // Te Waihorotiu
-		{ 3027, 312 },
-		{ 3089, 313 },
-		{ 3188, 314 }, // Waitematā (+316)
-		{ 3205, 317 }, // 318 (+317)
-		{ 3243, 318 },
-		{ 3251, 320 }, // Quay Park Triangle East:West
-		{ 3285, 321 },
-		{ 3330, 323 },
-		{ 3379, 324 },
-		{ 3427, 325 },
-		{ 3551, 326 }, // Ōrākei
-		{ 3571, 327 },
-		{ 3729, 328 }, // Meadowbank
-		{ 3738, 329 },
-		{ 3875, 330 },
-		{ 3961, 331 },
-		{ 4020, 332 }, // Glen Innes
-		{ 4092, 333 },
-		{ 4149, 334 },
-		{ 4200, 335 }, // Panmure
-		{ 4279, 336 },
-		{ 4388, 337 },
-		{ 4440, 338 }, // Sylvia Park
-		{ 4525, 339 },
-		{ 4645, 340 },
-		{ 4707, 158 },
-		{ 4775, 159 },
-		{ 4860, 161 }, // Otahuhu (+161)
-		{ 5160, 0 },
+		{ 305, 101 },
+		{ 313, 102 },
+		{ 334, 103 },
+		{ 360, 104 }, // Rānui
+		{ 437, 105 },
+		{ 618, 106 }, // Sturges Rd
+		{ 635, 107 },
+		{ 846, 108 }, // Henderson (+109)
+		{ 857, 110 },
+		{ 967, 112 }, // Sunnyvale
+		{ 974, 113 },
+		{ 1061, 114 },
+		{ 1140, 115 }, // Glen Eden
+		{ 1211, 116 },
+		{ 1328, 117 }, // Fruitvale Rd
+		{ 1336, 118 },
+		{ 1514, 119 }, // New Lynn
+		{ 1527, 120 },
+		{ 1600, 121 },
+		{ 1680, 122 }, // Avondale
+		{ 1746, 123 },
+		{ 1860, 124 }, // Mt Albert
+		{ 1932, 125 },
+		{ 2050, 126 }, // Baldwin Ave
+		{ 2065, 127 },
+		{ 2120, 128 },
+		{ 2239, 129 }, // Morningside
+		{ 2253, 131 },
+		{ 2411, 132 }, // Kingsland
+		{ 2422, 133 },
+		{ 2595, 307 }, // Maungawhau Platform 1:2
+		{ 2605, 308 },
+		{ 2700, 309 }, // Karanga-a-Hape
+		{ 2779, 310 },
+		{ 2880, 311 }, // Te Waihorotiu
+		{ 2967, 312 },
+		{ 3029, 313 },
+		{ 3128, 314 }, // Waitematā (+316)
+		{ 3145, 316 },
+		{ 3166, 317 },
+		{ 3183, 318 },
+		{ 3199, 320 }, // Quay Park Triangle East:West
+		{ 3225, 321 },
+		{ 3270, 323 },
+		{ 3319, 324 },
+		{ 3367, 325 },
+		{ 3491, 326 }, // Ōrākei
+		{ 3511, 327 },
+		{ 3668, 328 }, // Meadowbank
+		{ 3674, 329 },
+		{ 3784, 330 },
+		{ 3853, 331 },
+		{ 3900, 332 }, // Glen Innes
+		{ 3966, 333 },
+		{ 3994, 334 },
+		{ 4020, 335 }, // Panmure
+		{ 4092, 336 },
+		{ 4165, 337 },
+		{ 4200, 338 }, // Sylvia Park
+		{ 4276, 339 },
+		{ 4329, 340 },
+		{ 4387, 158 },
+		{ 4443, 159 },
+		{ 4500, 161 }, // Otahuhu (+161)
+		{ 4800, 0 },
 	};
 };
 
 
-class E_W_Stop_Pattern_21 : public TrainRoute {
+class E_W_Stop_Pattern_22 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1543,7 +1656,7 @@ class E_W_Stop_Pattern_21 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			80910
+			77310
 		};
 		return startTimes;
 	}
@@ -1564,9 +1677,8 @@ class E_W_Stop_Pattern_21 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -1586,7 +1698,8 @@ class E_W_Stop_Pattern_21 : public TrainRoute {
 		{ 2374, 321 },
 		{ 2441, 320 }, // Quay Park Triangle East:West
 		{ 2479, 318 },
-		{ 2501, 316 }, // 318 (+317)
+		{ 2501, 317 },
+		{ 2524, 316 },
 		{ 2558, 314 }, // Waitematā (+316)
 		{ 2568, 313 },
 		{ 2676, 312 },
@@ -1596,13 +1709,34 @@ class E_W_Stop_Pattern_21 : public TrainRoute {
 		{ 2940, 308 },
 		{ 3147, 307 }, // Maungawhau Platform 1:2
 		{ 3164, 133 },
-		{ 3360, 132 }, // Kingsland
-		{ 3660, 0 },
+		{ 3402, 132 }, // Kingsland
+		{ 3420, 131 },
+		{ 3530, 129 }, // Morningside
+		{ 3540, 128 },
+		{ 3626, 127 },
+		{ 3655, 126 }, // Baldwin Ave
+		{ 3660, 125 },
+		{ 3824, 124 }, // Mt Albert
+		{ 3840, 123 },
+		{ 4010, 122 }, // Avondale
+		{ 4020, 121 },
+		{ 4160, 120 },
+		{ 4239, 119 }, // New Lynn
+		{ 4260, 118 },
+		{ 4376, 117 }, // Fruitvale Rd
+		{ 4380, 116 },
+		{ 4493, 115 }, // Glen Eden
+		{ 4500, 114 },
+		{ 4649, 113 },
+		{ 4727, 112 }, // Sunnyvale
+		{ 4740, 110 },
+		{ 4800, 108 }, // Henderson (+109)
+		{ 5100, 0 },
 	};
 };
 
 
-class E_W_Stop_Pattern_22 : public TrainRoute {
+class E_W_Stop_Pattern_23 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -1614,7 +1748,7 @@ class E_W_Stop_Pattern_22 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			82710
+			79110
 		};
 		return startTimes;
 	}
@@ -1635,9 +1769,8 @@ class E_W_Stop_Pattern_22 : public TrainRoute {
 		{ 1010, 161 }, // Otahuhu (+161)
 		{ 1093, 159 },
 		{ 1157, 158 },
-		{ 1216, 157 },
-		{ 1228, 340 },
-		{ 1278, 339 },
+		{ 1239, 340 },
+		{ 1308, 339 },
 		{ 1380, 338 }, // Sylvia Park
 		{ 1446, 337 },
 		{ 1480, 336 },
@@ -1650,16 +1783,92 @@ class E_W_Stop_Pattern_22 : public TrainRoute {
 		{ 1854, 329 },
 		{ 1971, 328 }, // Meadowbank
 		{ 1980, 327 },
-		{ 2092, 326 }, // Ōrākei
+		{ 2089, 326 }, // Ōrākei
 		{ 2100, 325 },
-		{ 2230, 324 },
-		{ 2299, 323 },
-		{ 2355, 321 },
-		{ 2423, 320 }, // Quay Park Triangle East:West
-		{ 2455, 318 },
-		{ 2472, 317 }, // 318 (+317)
-		{ 2520, 314 }, // Waitematā (+316)
-		{ 2820, 0 },
+		{ 2239, 324 },
+		{ 2307, 323 },
+		{ 2374, 321 },
+		{ 2441, 320 }, // Quay Park Triangle East:West
+		{ 2479, 318 },
+		{ 2501, 317 },
+		{ 2524, 316 },
+		{ 2558, 314 }, // Waitematā (+316)
+		{ 2568, 313 },
+		{ 2676, 312 },
+		{ 2736, 311 }, // Te Waihorotiu
+		{ 2760, 310 },
+		{ 2917, 309 }, // Karanga-a-Hape
+		{ 2940, 308 },
+		{ 3120, 307 }, // Maungawhau Platform 1:2
+		{ 3420, 0 },
+	};
+};
+
+
+class E_W_Stop_Pattern_24 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(0, 255, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			82590
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 307 }, // Maungawhau Platform 1:2
+		{ 311, 308 },
+		{ 420, 309 }, // Karanga-a-Hape
+		{ 508, 310 },
+		{ 600, 311 }, // Te Waihorotiu
+		{ 676, 312 },
+		{ 735, 313 },
+		{ 780, 315 }, // Waitematā (+316)
+		{ 862, 316 },
+		{ 874, 317 },
+		{ 894, 318 },
+		{ 912, 320 }, // Quay Park Triangle East:West
+		{ 934, 321 },
+		{ 983, 323 },
+		{ 1032, 324 },
+		{ 1084, 325 },
+		{ 1140, 326 }, // Ōrākei
+		{ 1220, 327 },
+		{ 1320, 328 }, // Meadowbank
+		{ 1387, 329 },
+		{ 1500, 330 },
+		{ 1571, 331 },
+		{ 1620, 332 }, // Glen Innes
+		{ 1686, 333 },
+		{ 1713, 334 },
+		{ 1737, 335 }, // Panmure
+		{ 1806, 336 },
+		{ 1879, 337 },
+		{ 1914, 338 }, // Sylvia Park
+		{ 1987, 339 },
+		{ 2054, 340 },
+		{ 2127, 158 },
+		{ 2206, 159 },
+		{ 2273, 161 }, // Otahuhu (+161)
+		{ 2349, 162 },
+		{ 2378, 163 },
+		{ 2394, 164 }, // Middlemore
+		{ 2400, 165 },
+		{ 2580, 167 },
+		{ 2696, 169 }, // Puhinui (+169)
+		{ 2700, 170 },
+		{ 2917, 341 }, // Manukau North:East
+		{ 2984, 342 },
+		{ 3204, 343 }, // Manukau
+		{ 3540, 0 },
 	};
 };
 
@@ -1676,7 +1885,7 @@ class O_W_Stop_Pattern_1 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			32550, 34350, 36150, 37950, 39750, 41550, 43350, 45150, 46950, 48750, 50550, 52350, 54150, 68550, 70350, 72150, 73950, 75750, 77550, 79350, 81150
+			32550, 34350, 36150, 37950, 39750, 41550, 43350, 45150, 46950, 48750, 50550, 52350, 54150, 68550, 70350, 72150, 73950, 75750, 77550
 		};
 		return startTimes;
 	}
@@ -1699,7 +1908,7 @@ class O_W_Stop_Pattern_1 : public TrainRoute {
 		{ 1200, 141 },
 		{ 1251, 139 }, // Newmarket (+141)
 		{ 1364, 138 }, // Newmarket Triangle South:West
-		{ 1375, 137 },
+		{ 1386, 137 },
 		{ 1418, 137 },
 		{ 1440, 136 }, // Grafton
 		{ 1537, 135 },
@@ -1718,15 +1927,15 @@ class O_W_Stop_Pattern_1 : public TrainRoute {
 		{ 2541, 121 },
 		{ 2622, 120 },
 		{ 2700, 119 }, // New Lynn
-		{ 2781, 118 },
-		{ 2947, 117 }, // Fruitvale Rd
-		{ 2952, 116 },
-		{ 3074, 115 }, // Glen Eden
-		{ 3084, 114 },
-		{ 3174, 113 },
-		{ 3307, 112 }, // Sunnyvale
-		{ 3313, 110 },
-		{ 3660, 0 },
+		{ 2771, 118 },
+		{ 2894, 117 }, // Fruitvale Rd
+		{ 2904, 116 },
+		{ 3069, 115 }, // Glen Eden
+		{ 3076, 114 },
+		{ 3136, 113 },
+		{ 3247, 112 }, // Sunnyvale
+		{ 3253, 110 },
+		{ 3600, 0 },
 	};
 };
 
@@ -1755,7 +1964,7 @@ class O_W_Stop_Pattern_2 : public TrainRoute {
 		{ 360, 136 }, // Grafton
 		{ 440, 137 },
 		{ 460, 137 },
-		{ 500, 138 }, // Newmarket Triangle South:West
+		{ 490, 138 }, // Newmarket Triangle South:West
 		{ 520, 140 }, // Newmarket (+141)
 		{ 609, 141 },
 		{ 637, 142 },
@@ -1788,7 +1997,7 @@ class O_W_Stop_Pattern_3 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			32730, 34530, 36330, 38130, 39930, 41730, 43530, 45330, 47130, 48930, 50730, 52530, 54330, 68730, 70530
+			32790, 34590, 36390, 38190, 39990, 41790, 43590, 45390, 47190, 48990, 50790, 52590, 54390, 68790, 70590
 		};
 		return startTimes;
 	}
@@ -1803,43 +2012,43 @@ class O_W_Stop_Pattern_3 : public TrainRoute {
 		{ 600, 115 }, // Glen Eden
 		{ 670, 116 },
 		{ 720, 117 }, // Fruitvale Rd
-		{ 789, 118 },
-		{ 974, 119 }, // New Lynn
-		{ 987, 120 },
-		{ 1060, 121 },
-		{ 1140, 122 }, // Avondale
-		{ 1209, 123 },
-		{ 1380, 124 }, // Mt Albert
-		{ 1451, 125 },
-		{ 1500, 126 }, // Baldwin Ave
-		{ 1567, 127 },
-		{ 1594, 128 },
-		{ 1620, 129 }, // Morningside
-		{ 1694, 131 },
-		{ 1800, 132 }, // Kingsland
-		{ 1869, 133 },
-		{ 1971, 134 }, // Maungawhau Platform 3:4
-		{ 2060, 135 },
-		{ 2100, 136 }, // Grafton
-		{ 2182, 137 },
-		{ 2203, 137 },
-		{ 2247, 138 }, // Newmarket Triangle South:West
-		{ 2269, 140 }, // Newmarket (+141)
-		{ 2366, 141 },
-		{ 2417, 142 },
-		{ 2524, 143 }, // Remuera
-		{ 2528, 144 },
-		{ 2654, 145 }, // Greenlane
-		{ 2668, 146 },
-		{ 2830, 147 }, // Ellerslie
-		{ 2844, 148 },
-		{ 3010, 150 }, // Penrose Platform 3
-		{ 3036, 151 },
-		{ 3093, 152 },
-		{ 3244, 153 }, // Te Papapa
-		{ 3250, 154 },
-		{ 3300, 155 }, // Onehunga
-		{ 3600, 0 },
+		{ 785, 118 },
+		{ 914, 119 }, // New Lynn
+		{ 927, 120 },
+		{ 1000, 121 },
+		{ 1080, 122 }, // Avondale
+		{ 1149, 123 },
+		{ 1320, 124 }, // Mt Albert
+		{ 1391, 125 },
+		{ 1440, 126 }, // Baldwin Ave
+		{ 1507, 127 },
+		{ 1534, 128 },
+		{ 1560, 129 }, // Morningside
+		{ 1634, 131 },
+		{ 1740, 132 }, // Kingsland
+		{ 1809, 133 },
+		{ 1911, 134 }, // Maungawhau Platform 3:4
+		{ 2000, 135 },
+		{ 2040, 136 }, // Grafton
+		{ 2122, 137 },
+		{ 2143, 137 },
+		{ 2176, 138 }, // Newmarket Triangle South:West
+		{ 2209, 140 }, // Newmarket (+141)
+		{ 2306, 141 },
+		{ 2357, 142 },
+		{ 2464, 143 }, // Remuera
+		{ 2468, 144 },
+		{ 2594, 145 }, // Greenlane
+		{ 2608, 146 },
+		{ 2770, 147 }, // Ellerslie
+		{ 2784, 148 },
+		{ 2950, 150 }, // Penrose Platform 3
+		{ 2976, 151 },
+		{ 3033, 152 },
+		{ 3184, 153 }, // Te Papapa
+		{ 3190, 154 },
+		{ 3240, 155 }, // Onehunga
+		{ 3540, 0 },
 	};
 };
 
@@ -1879,7 +2088,7 @@ class O_W_Stop_Pattern_4 : public TrainRoute {
 		{ 1200, 141 },
 		{ 1251, 139 }, // Newmarket (+141)
 		{ 1364, 138 }, // Newmarket Triangle South:West
-		{ 1375, 137 },
+		{ 1386, 137 },
 		{ 1418, 137 },
 		{ 1440, 136 }, // Grafton
 		{ 1525, 135 },
@@ -1901,7 +2110,7 @@ class O_W_Stop_Pattern_5 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			72330, 74130, 75930, 77730, 79530
+			72390, 74190, 75990, 77790, 79590
 		};
 		return startTimes;
 	}
@@ -1916,43 +2125,43 @@ class O_W_Stop_Pattern_5 : public TrainRoute {
 		{ 600, 115 }, // Glen Eden
 		{ 670, 116 },
 		{ 720, 117 }, // Fruitvale Rd
-		{ 789, 118 },
-		{ 974, 119 }, // New Lynn
-		{ 987, 120 },
-		{ 1060, 121 },
-		{ 1140, 122 }, // Avondale
-		{ 1209, 123 },
-		{ 1380, 124 }, // Mt Albert
-		{ 1451, 125 },
-		{ 1500, 126 }, // Baldwin Ave
-		{ 1567, 127 },
-		{ 1594, 128 },
-		{ 1620, 129 }, // Morningside
-		{ 1694, 131 },
-		{ 1800, 132 }, // Kingsland
-		{ 1869, 133 },
-		{ 1971, 134 }, // Maungawhau Platform 3:4
-		{ 2060, 135 },
-		{ 2100, 136 }, // Grafton
-		{ 2182, 137 },
-		{ 2203, 137 },
-		{ 2247, 138 }, // Newmarket Triangle South:West
-		{ 2269, 139 }, // Newmarket (+141)
-		{ 2366, 141 },
-		{ 2417, 142 },
-		{ 2524, 143 }, // Remuera
-		{ 2528, 144 },
-		{ 2654, 145 }, // Greenlane
-		{ 2668, 146 },
-		{ 2830, 147 }, // Ellerslie
-		{ 2844, 148 },
-		{ 3010, 150 }, // Penrose Platform 3
-		{ 3036, 151 },
-		{ 3093, 152 },
-		{ 3244, 153 }, // Te Papapa
-		{ 3250, 154 },
-		{ 3300, 155 }, // Onehunga
-		{ 3600, 0 },
+		{ 785, 118 },
+		{ 914, 119 }, // New Lynn
+		{ 927, 120 },
+		{ 1000, 121 },
+		{ 1080, 122 }, // Avondale
+		{ 1149, 123 },
+		{ 1320, 124 }, // Mt Albert
+		{ 1391, 125 },
+		{ 1440, 126 }, // Baldwin Ave
+		{ 1507, 127 },
+		{ 1534, 128 },
+		{ 1560, 129 }, // Morningside
+		{ 1634, 131 },
+		{ 1740, 132 }, // Kingsland
+		{ 1809, 133 },
+		{ 1911, 134 }, // Maungawhau Platform 3:4
+		{ 2000, 135 },
+		{ 2040, 136 }, // Grafton
+		{ 2122, 137 },
+		{ 2143, 137 },
+		{ 2176, 138 }, // Newmarket Triangle South:West
+		{ 2209, 139 }, // Newmarket (+141)
+		{ 2306, 141 },
+		{ 2357, 142 },
+		{ 2464, 143 }, // Remuera
+		{ 2468, 144 },
+		{ 2594, 145 }, // Greenlane
+		{ 2608, 146 },
+		{ 2770, 147 }, // Ellerslie
+		{ 2784, 148 },
+		{ 2950, 150 }, // Penrose Platform 3
+		{ 2976, 151 },
+		{ 3033, 152 },
+		{ 3184, 153 }, // Te Papapa
+		{ 3190, 154 },
+		{ 3240, 155 }, // Onehunga
+		{ 3540, 0 },
 	};
 };
 
@@ -1969,100 +2178,7 @@ class O_W_Stop_Pattern_6 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			18570
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 140 }, // Newmarket (+141)
-		{ 328, 141 },
-		{ 374, 142 },
-		{ 484, 143 }, // Remuera
-		{ 490, 144 },
-		{ 614, 145 }, // Greenlane
-		{ 628, 146 },
-		{ 790, 147 }, // Ellerslie
-		{ 802, 148 },
-		{ 900, 150 }, // Penrose Platform 3
-		{ 987, 151 },
-		{ 1047, 152 },
-		{ 1204, 153 }, // Te Papapa
-		{ 1210, 154 },
-		{ 1260, 155 }, // Onehunga
-		{ 1560, 0 },
-	};
-};
-
-
-class O_W_Stop_Pattern_7 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(0, 255, 255);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			81330
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 108 }, // Henderson (+109)
-		{ 307, 110 },
-		{ 360, 112 }, // Sunnyvale
-		{ 427, 113 },
-		{ 517, 114 },
-		{ 600, 115 }, // Glen Eden
-		{ 670, 116 },
-		{ 720, 117 }, // Fruitvale Rd
-		{ 789, 118 },
-		{ 974, 119 }, // New Lynn
-		{ 987, 120 },
-		{ 1060, 121 },
-		{ 1140, 122 }, // Avondale
-		{ 1209, 123 },
-		{ 1380, 124 }, // Mt Albert
-		{ 1451, 125 },
-		{ 1500, 126 }, // Baldwin Ave
-		{ 1567, 127 },
-		{ 1594, 128 },
-		{ 1620, 129 }, // Morningside
-		{ 1694, 131 },
-		{ 1800, 132 }, // Kingsland
-		{ 1869, 133 },
-		{ 1971, 134 }, // Maungawhau Platform 3:4
-		{ 2060, 135 },
-		{ 2100, 136 }, // Grafton
-		{ 2171, 137 },
-		{ 2182, 137 },
-		{ 2204, 138 }, // Newmarket Triangle South:West
-		{ 2214, 139 }, // Newmarket (+141)
-		{ 2520, 0 },
-	};
-};
-
-
-class O_W_Stop_Pattern_8 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(0, 255, 255);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			82950
+			79350, 81150, 82950
 		};
 		return startTimes;
 	}
@@ -2083,7 +2199,7 @@ class O_W_Stop_Pattern_8 : public TrainRoute {
 		{ 1080, 143 }, // Remuera
 		{ 1144, 142 },
 		{ 1170, 141 },
-		{ 1196, 140 }, // Newmarket (+141)
+		{ 1196, 139 }, // Newmarket (+141)
 		{ 1500, 0 },
 	};
 };
@@ -2101,7 +2217,7 @@ class S_C_Stop_Pattern_1 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			20190, 21090, 21990, 22890, 24690, 26490, 28290, 30090, 31890, 33690, 35490, 37290, 39090, 40890, 42690, 44490, 46290, 48090, 49890, 50790, 51690, 52590, 53490, 54390, 55290, 56190, 57090, 57990, 58890, 60690, 62490, 64290, 66090, 67890, 68790, 70590
+			20190, 21090, 21990, 22890, 23790, 25590, 26490, 27390, 28290, 29190, 30090, 31890, 32790, 33690, 34590, 35490, 37290, 39990, 40890, 42690, 44490, 46290, 48090, 49890, 50790, 51690, 52590, 53490, 54390, 55290, 56190, 57090, 57990, 58890, 59790, 60690, 61590, 62490, 64290, 66090, 67890, 69690
 		};
 		return startTimes;
 	}
@@ -2116,7 +2232,8 @@ class S_C_Stop_Pattern_1 : public TrainRoute {
 		{ 628, 301 },
 		{ 813, 319 }, // Quay Park Triangle South:West
 		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
+		{ 871, 317 },
+		{ 931, 316 },
 		{ 1020, 315 }, // Waitematā (+316)
 		{ 1094, 313 },
 		{ 1144, 312 },
@@ -2129,7 +2246,7 @@ class S_C_Stop_Pattern_1 : public TrainRoute {
 		{ 1620, 136 }, // Grafton
 		{ 1700, 137 },
 		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
+		{ 1750, 138 }, // Newmarket Triangle South:West
 		{ 1780, 140 }, // Newmarket (+141)
 		{ 1878, 141 },
 		{ 1934, 142 },
@@ -2142,7 +2259,7 @@ class S_C_Stop_Pattern_1 : public TrainRoute {
 		{ 2485, 149 }, // Penrose
 		{ 2494, 156 },
 		{ 2571, 157 },
-		{ 2698, 158 },
+		{ 2681, 158 },
 		{ 2777, 159 },
 		{ 2905, 161 }, // Otahuhu (+161)
 		{ 2924, 162 },
@@ -2160,12 +2277,12 @@ class S_C_Stop_Pattern_1 : public TrainRoute {
 		{ 3818, 177 },
 		{ 3924, 178 }, // Manurewa
 		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
 		{ 4462, 187 }, // Papakura (+189)
 		{ 4483, 189 },
 		{ 4552, 190 },
@@ -2173,10 +2290,10 @@ class S_C_Stop_Pattern_1 : public TrainRoute {
 		{ 4640, 192 },
 		{ 4769, 193 }, // Drury
 		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
 		{ 5146, 199 },
 		{ 5302, 200 }, // Paerātā
 		{ 5314, 201 },
@@ -2201,7 +2318,7 @@ class S_C_Stop_Pattern_2 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			22590, 23490, 24390, 25290, 26190, 27090, 27990, 28890, 39690, 41490, 43290, 45090, 46890, 48690, 50490, 52290, 54090, 55890, 56790, 57690, 58590, 60390, 61290, 62190
+			22590, 23490, 24390, 25290, 26190, 27090, 27990, 33390, 35190, 38790, 39690, 40590, 41490, 43290, 45990, 46890, 48690, 50490, 52290, 54090, 55890, 56790, 57690, 58590, 60390, 61290, 62190, 63990, 73890
 		};
 		return startTimes;
 	}
@@ -2216,10 +2333,10 @@ class S_C_Stop_Pattern_2 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 609, 199 },
 		{ 698, 198 },
-		{ 804, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 777, 197 },
+		{ 826, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -2250,7 +2367,7 @@ class S_C_Stop_Pattern_2 : public TrainRoute {
 		{ 2870, 160 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -2263,7 +2380,7 @@ class S_C_Stop_Pattern_2 : public TrainRoute {
 		{ 3794, 141 },
 		{ 3911, 139 }, // Newmarket (+141)
 		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
+		{ 3987, 137 },
 		{ 4020, 137 },
 		{ 4097, 136 }, // Grafton
 		{ 4120, 135 },
@@ -2275,10 +2392,11 @@ class S_C_Stop_Pattern_2 : public TrainRoute {
 		{ 4553, 312 },
 		{ 4608, 313 },
 		{ 4727, 314 }, // Waitematā (+316)
-		{ 4773, 317 }, // 318 (+317)
+		{ 4773, 316 },
+		{ 4823, 317 },
 		{ 4885, 318 },
-		{ 4906, 319 }, // Quay Park Triangle South:West
-		{ 4948, 301 },
+		{ 4926, 319 }, // Quay Park Triangle South:West
+		{ 4996, 301 },
 		{ 5127, 302 }, // Parnell
 		{ 5146, 303 },
 		{ 5221, 303 },
@@ -2301,7 +2419,7 @@ class S_C_Stop_Pattern_3 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			23790, 25590, 27390, 29190, 30990, 32790, 34590, 36390, 38190, 39990, 41790, 43590, 45390, 47190, 48990, 59790, 61590
+			30990, 36390, 38190, 39090, 41790, 43590, 45390, 47190, 48990, 68790, 70590
 		};
 		return startTimes;
 	}
@@ -2316,7 +2434,8 @@ class S_C_Stop_Pattern_3 : public TrainRoute {
 		{ 628, 301 },
 		{ 813, 319 }, // Quay Park Triangle South:West
 		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
+		{ 871, 317 },
+		{ 931, 316 },
 		{ 1020, 315 }, // Waitematā (+316)
 		{ 1094, 313 },
 		{ 1144, 312 },
@@ -2329,7 +2448,7 @@ class S_C_Stop_Pattern_3 : public TrainRoute {
 		{ 1620, 136 }, // Grafton
 		{ 1700, 137 },
 		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
+		{ 1750, 138 }, // Newmarket Triangle South:West
 		{ 1780, 140 }, // Newmarket (+141)
 		{ 1878, 141 },
 		{ 1934, 142 },
@@ -2342,7 +2461,7 @@ class S_C_Stop_Pattern_3 : public TrainRoute {
 		{ 2485, 149 }, // Penrose
 		{ 2494, 156 },
 		{ 2571, 157 },
-		{ 2698, 158 },
+		{ 2681, 158 },
 		{ 2777, 159 },
 		{ 2905, 161 }, // Otahuhu (+161)
 		{ 2924, 162 },
@@ -2360,12 +2479,12 @@ class S_C_Stop_Pattern_3 : public TrainRoute {
 		{ 3818, 177 },
 		{ 3924, 178 }, // Manurewa
 		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
 		{ 4462, 187 }, // Papakura (+189)
 		{ 4483, 189 },
 		{ 4552, 190 },
@@ -2373,10 +2492,10 @@ class S_C_Stop_Pattern_3 : public TrainRoute {
 		{ 4640, 192 },
 		{ 4769, 193 }, // Drury
 		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
 		{ 5146, 199 },
 		{ 5303, 200 }, // Paerātā
 		{ 5315, 201 },
@@ -2401,107 +2520,7 @@ class S_C_Stop_Pattern_4 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			33390, 35190, 36990, 38790, 40590, 42390, 44190, 45990, 47790, 49590, 51390, 53190, 54990, 65790, 67590
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 206 }, // Pukekohe (+206)
-		{ 331, 204 },
-		{ 390, 203 },
-		{ 437, 202 },
-		{ 457, 201 },
-		{ 540, 200 }, // Paerātā
-		{ 610, 199 },
-		{ 699, 198 },
-		{ 805, 197 },
-		{ 845, 196 },
-		{ 883, 195 }, // Ngākōroa
-		{ 890, 194 },
-		{ 1020, 193 }, // Drury
-		{ 1086, 192 },
-		{ 1149, 191 },
-		{ 1196, 190 },
-		{ 1241, 189 },
-		{ 1312, 187 }, // Papakura (+189)
-		{ 1386, 185 },
-		{ 1460, 184 },
-		{ 1502, 183 },
-		{ 1560, 182 }, // Takaanini
-		{ 1627, 181 },
-		{ 1680, 180 }, // Te Mahia
-		{ 1757, 179 },
-		{ 1860, 178 }, // Manurewa
-		{ 1926, 177 },
-		{ 1972, 176 },
-		{ 2040, 175 }, // Homai
-		{ 2119, 173 },
-		{ 2264, 171 }, // Wiri Depot Platform
-		{ 2332, 170 },
-		{ 2400, 169 }, // Puhinui (+169)
-		{ 2466, 167 },
-		{ 2520, 166 }, // Papatoetoe
-		{ 2592, 165 },
-		{ 2700, 164 }, // Middlemore
-		{ 2769, 163 },
-		{ 2804, 162 },
-		{ 2870, 160 }, // Otahuhu (+161)
-		{ 2949, 159 },
-		{ 2996, 158 },
-		{ 3042, 157 },
-		{ 3126, 156 },
-		{ 3180, 149 }, // Penrose
-		{ 3254, 148 },
-		{ 3487, 147 }, // Ellerslie
-		{ 3492, 146 },
-		{ 3607, 145 }, // Greenlane
-		{ 3612, 144 },
-		{ 3729, 143 }, // Remuera
-		{ 3739, 142 },
-		{ 3794, 141 },
-		{ 3911, 139 }, // Newmarket (+141)
-		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
-		{ 4020, 137 },
-		{ 4097, 136 }, // Grafton
-		{ 4120, 135 },
-		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4195, 308 },
-		{ 4349, 309 }, // Karanga-a-Hape
-		{ 4370, 310 },
-		{ 4529, 311 }, // Te Waihorotiu
-		{ 4553, 312 },
-		{ 4608, 313 },
-		{ 4727, 314 }, // Waitematā (+316)
-		{ 4773, 317 }, // 318 (+317)
-		{ 4885, 318 },
-		{ 4906, 319 }, // Quay Park Triangle South:West
-		{ 4948, 301 },
-		{ 5127, 302 }, // Parnell
-		{ 5146, 303 },
-		{ 5221, 303 },
-		{ 5267, 304 }, // Newmarket Triangle North:South
-		{ 5280, 139 }, // Newmarket (+141)
-		{ 5580, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_5 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			25830, 29430, 31230, 33030, 60030, 61830, 63630, 65430, 67230
+			25830, 27630, 29430, 31230, 33030, 60030, 61830, 63630, 67230
 		};
 		return startTimes;
 	}
@@ -2520,7 +2539,7 @@ class S_C_Stop_Pattern_5 : public TrainRoute {
 		{ 840, 136 }, // Grafton
 		{ 920, 137 },
 		{ 940, 137 },
-		{ 980, 138 }, // Newmarket Triangle South:West
+		{ 970, 138 }, // Newmarket Triangle South:West
 		{ 1000, 139 }, // Newmarket (+141)
 		{ 1098, 141 },
 		{ 1154, 142 },
@@ -2533,7 +2552,7 @@ class S_C_Stop_Pattern_5 : public TrainRoute {
 		{ 1705, 149 }, // Penrose
 		{ 1714, 156 },
 		{ 1791, 157 },
-		{ 1918, 158 },
+		{ 1901, 158 },
 		{ 1997, 159 },
 		{ 2125, 161 }, // Otahuhu (+161)
 		{ 2144, 162 },
@@ -2551,12 +2570,12 @@ class S_C_Stop_Pattern_5 : public TrainRoute {
 		{ 3038, 177 },
 		{ 3144, 178 }, // Manurewa
 		{ 3153, 179 },
-		{ 3268, 180 }, // Te Mahia
-		{ 3281, 181 },
-		{ 3439, 182 }, // Takaanini
-		{ 3445, 183 },
-		{ 3506, 184 },
-		{ 3554, 185 },
+		{ 3270, 180 }, // Te Mahia
+		{ 3285, 181 },
+		{ 3444, 182 }, // Takaanini
+		{ 3450, 183 },
+		{ 3509, 184 },
+		{ 3556, 185 },
 		{ 3682, 187 }, // Papakura (+189)
 		{ 3703, 189 },
 		{ 3772, 190 },
@@ -2564,23 +2583,23 @@ class S_C_Stop_Pattern_5 : public TrainRoute {
 		{ 3860, 192 },
 		{ 3989, 193 }, // Drury
 		{ 3998, 194 },
-		{ 4144, 195 }, // Ngākōroa
-		{ 4153, 196 },
-		{ 4202, 197 },
-		{ 4243, 198 },
+		{ 4119, 195 }, // Ngākōroa
+		{ 4162, 196 },
+		{ 4219, 197 },
+		{ 4278, 198 },
 		{ 4366, 199 },
 		{ 4523, 200 }, // Paerātā
-		{ 4535, 201 },
-		{ 4662, 202 },
-		{ 4697, 203 },
-		{ 4765, 204 },
-		{ 4854, 206 }, // Pukekohe (+206)
+		{ 4532, 201 },
+		{ 4661, 202 },
+		{ 4695, 203 },
+		{ 4771, 204 },
+		{ 4853, 206 }, // Pukekohe (+206)
 		{ 5160, 0 },
 	};
 };
 
 
-class S_C_Stop_Pattern_6 : public TrainRoute {
+class S_C_Stop_Pattern_5 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -2592,25 +2611,25 @@ class S_C_Stop_Pattern_6 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			34290, 36090, 37890, 59490, 66690, 68490, 70290, 72090
+			36990, 42390, 44190, 45090, 47790, 49590, 51390, 53190, 54990
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 205 }, // Pukekohe (+206)
-		{ 329, 204 },
+		{ 0, 206 }, // Pukekohe (+206)
+		{ 331, 204 },
 		{ 390, 203 },
-		{ 433, 202 },
-		{ 454, 201 },
+		{ 437, 202 },
+		{ 457, 201 },
 		{ 540, 200 }, // Paerātā
-		{ 609, 199 },
-		{ 698, 198 },
-		{ 804, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 610, 199 },
+		{ 699, 198 },
+		{ 778, 197 },
+		{ 827, 196 },
+		{ 875, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -2641,7 +2660,7 @@ class S_C_Stop_Pattern_6 : public TrainRoute {
 		{ 2870, 160 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -2654,7 +2673,7 @@ class S_C_Stop_Pattern_6 : public TrainRoute {
 		{ 3794, 141 },
 		{ 3911, 139 }, // Newmarket (+141)
 		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
+		{ 3987, 137 },
 		{ 4020, 137 },
 		{ 4097, 136 }, // Grafton
 		{ 4120, 135 },
@@ -2666,16 +2685,107 @@ class S_C_Stop_Pattern_6 : public TrainRoute {
 		{ 4553, 312 },
 		{ 4608, 313 },
 		{ 4727, 314 }, // Waitematā (+316)
-		{ 4773, 317 }, // 318 (+317)
+		{ 4773, 316 },
+		{ 4823, 317 },
 		{ 4885, 318 },
-		{ 4906, 319 }, // Quay Park Triangle South:West
-		{ 4948, 301 },
+		{ 4926, 319 }, // Quay Park Triangle South:West
+		{ 4996, 301 },
 		{ 5127, 302 }, // Parnell
 		{ 5146, 303 },
 		{ 5221, 303 },
 		{ 5267, 304 }, // Newmarket Triangle North:South
 		{ 5280, 139 }, // Newmarket (+141)
 		{ 5580, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_6 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			20190, 21990, 23790, 25590, 56190, 57990, 61590, 63390
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 205 }, // Pukekohe (+206)
+		{ 329, 204 },
+		{ 387, 203 },
+		{ 435, 202 },
+		{ 453, 201 },
+		{ 540, 200 }, // Paerātā
+		{ 608, 199 },
+		{ 698, 198 },
+		{ 777, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
+		{ 1020, 193 }, // Drury
+		{ 1086, 192 },
+		{ 1149, 191 },
+		{ 1196, 190 },
+		{ 1241, 189 },
+		{ 1312, 187 }, // Papakura (+189)
+		{ 1386, 185 },
+		{ 1460, 184 },
+		{ 1502, 183 },
+		{ 1560, 182 }, // Takaanini
+		{ 1627, 181 },
+		{ 1680, 180 }, // Te Mahia
+		{ 1757, 179 },
+		{ 1860, 178 }, // Manurewa
+		{ 1926, 177 },
+		{ 1972, 176 },
+		{ 2040, 175 }, // Homai
+		{ 2127, 173 },
+		{ 2330, 171 }, // Wiri Depot Platform
+		{ 2425, 170 },
+		{ 2520, 169 }, // Puhinui (+169)
+		{ 2586, 167 },
+		{ 2640, 166 }, // Papatoetoe
+		{ 2712, 165 },
+		{ 2820, 164 }, // Middlemore
+		{ 2889, 163 },
+		{ 2924, 162 },
+		{ 2990, 161 }, // Otahuhu (+161)
+		{ 3074, 159 },
+		{ 3144, 158 },
+		{ 3237, 157 },
+		{ 3339, 156 },
+		{ 3420, 149 }, // Penrose
+		{ 3494, 148 },
+		{ 3727, 147 }, // Ellerslie
+		{ 3732, 146 },
+		{ 3847, 145 }, // Greenlane
+		{ 3852, 144 },
+		{ 3969, 143 }, // Remuera
+		{ 3979, 142 },
+		{ 4034, 141 },
+		{ 4151, 140 }, // Newmarket (+141)
+		{ 4205, 138 }, // Newmarket Triangle South:West
+		{ 4227, 137 },
+		{ 4260, 137 },
+		{ 4337, 136 }, // Grafton
+		{ 4360, 135 },
+		{ 4417, 306 }, // 307 Maungawhau Triangle North:East
+		{ 4435, 308 },
+		{ 4589, 309 }, // Karanga-a-Hape
+		{ 4610, 310 },
+		{ 4756, 311 }, // Te Waihorotiu
+		{ 4769, 312 },
+		{ 4800, 313 },
+		{ 5100, 0 },
 	};
 };
 
@@ -2692,7 +2802,7 @@ class S_C_Stop_Pattern_7 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			21990, 23790, 25590, 27390, 59790
+			34290, 36090, 37890, 59490, 63090, 70290, 72090
 		};
 		return startTimes;
 	}
@@ -2700,17 +2810,17 @@ class S_C_Stop_Pattern_7 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 205 }, // Pukekohe (+206)
-		{ 331, 204 },
+		{ 329, 204 },
 		{ 390, 203 },
-		{ 437, 202 },
-		{ 457, 201 },
+		{ 433, 202 },
+		{ 454, 201 },
 		{ 540, 200 }, // Paerātā
-		{ 610, 199 },
-		{ 699, 198 },
-		{ 805, 197 },
-		{ 845, 196 },
-		{ 883, 195 }, // Ngākōroa
-		{ 890, 194 },
+		{ 609, 199 },
+		{ 698, 198 },
+		{ 777, 197 },
+		{ 826, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -2728,44 +2838,55 @@ class S_C_Stop_Pattern_7 : public TrainRoute {
 		{ 1926, 177 },
 		{ 1972, 176 },
 		{ 2040, 175 }, // Homai
-		{ 2127, 173 },
-		{ 2330, 171 }, // Wiri Depot Platform
-		{ 2425, 170 },
-		{ 2520, 169 }, // Puhinui (+169)
-		{ 2586, 167 },
-		{ 2640, 166 }, // Papatoetoe
-		{ 2712, 165 },
-		{ 2820, 164 }, // Middlemore
-		{ 2889, 163 },
-		{ 2924, 162 },
-		{ 2990, 161 }, // Otahuhu (+161)
-		{ 3074, 159 },
-		{ 3144, 158 },
-		{ 3213, 157 },
-		{ 3339, 156 },
-		{ 3420, 149 }, // Penrose
-		{ 3494, 148 },
-		{ 3727, 147 }, // Ellerslie
-		{ 3732, 146 },
-		{ 3847, 145 }, // Greenlane
-		{ 3852, 144 },
-		{ 3969, 143 }, // Remuera
-		{ 3979, 142 },
-		{ 4034, 141 },
-		{ 4151, 140 }, // Newmarket (+141)
-		{ 4205, 138 }, // Newmarket Triangle South:West
-		{ 4216, 137 },
-		{ 4260, 137 },
-		{ 4337, 136 }, // Grafton
-		{ 4360, 135 },
-		{ 4417, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4435, 308 },
-		{ 4589, 309 }, // Karanga-a-Hape
-		{ 4610, 310 },
-		{ 4754, 311 }, // Te Waihorotiu
-		{ 4766, 312 },
-		{ 4794, 313 },
-		{ 5100, 0 },
+		{ 2119, 173 },
+		{ 2264, 171 }, // Wiri Depot Platform
+		{ 2332, 170 },
+		{ 2400, 169 }, // Puhinui (+169)
+		{ 2466, 167 },
+		{ 2520, 166 }, // Papatoetoe
+		{ 2592, 165 },
+		{ 2700, 164 }, // Middlemore
+		{ 2769, 163 },
+		{ 2804, 162 },
+		{ 2870, 160 }, // Otahuhu (+161)
+		{ 2949, 159 },
+		{ 2996, 158 },
+		{ 3058, 157 },
+		{ 3126, 156 },
+		{ 3180, 149 }, // Penrose
+		{ 3254, 148 },
+		{ 3487, 147 }, // Ellerslie
+		{ 3492, 146 },
+		{ 3607, 145 }, // Greenlane
+		{ 3612, 144 },
+		{ 3729, 143 }, // Remuera
+		{ 3739, 142 },
+		{ 3794, 141 },
+		{ 3911, 139 }, // Newmarket (+141)
+		{ 3965, 138 }, // Newmarket Triangle South:West
+		{ 3987, 137 },
+		{ 4020, 137 },
+		{ 4097, 136 }, // Grafton
+		{ 4120, 135 },
+		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
+		{ 4195, 308 },
+		{ 4349, 309 }, // Karanga-a-Hape
+		{ 4370, 310 },
+		{ 4529, 311 }, // Te Waihorotiu
+		{ 4553, 312 },
+		{ 4608, 313 },
+		{ 4727, 314 }, // Waitematā (+316)
+		{ 4773, 316 },
+		{ 4823, 317 },
+		{ 4885, 318 },
+		{ 4926, 319 }, // Quay Park Triangle South:West
+		{ 4996, 301 },
+		{ 5127, 302 }, // Parnell
+		{ 5146, 303 },
+		{ 5221, 303 },
+		{ 5267, 304 }, // Newmarket Triangle North:South
+		{ 5280, 139 }, // Newmarket (+141)
+		{ 5580, 0 },
 	};
 };
 
@@ -2782,104 +2903,14 @@ class S_C_Stop_Pattern_8 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			20190, 56190, 57990, 61590
+			28890, 29790, 31590, 65790, 67590
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 205 }, // Pukekohe (+206)
-		{ 329, 204 },
-		{ 387, 203 },
-		{ 435, 202 },
-		{ 453, 201 },
-		{ 540, 200 }, // Paerātā
-		{ 608, 199 },
-		{ 698, 198 },
-		{ 803, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
-		{ 1020, 193 }, // Drury
-		{ 1086, 192 },
-		{ 1149, 191 },
-		{ 1196, 190 },
-		{ 1241, 189 },
-		{ 1312, 187 }, // Papakura (+189)
-		{ 1386, 185 },
-		{ 1460, 184 },
-		{ 1502, 183 },
-		{ 1560, 182 }, // Takaanini
-		{ 1627, 181 },
-		{ 1680, 180 }, // Te Mahia
-		{ 1757, 179 },
-		{ 1860, 178 }, // Manurewa
-		{ 1926, 177 },
-		{ 1972, 176 },
-		{ 2040, 175 }, // Homai
-		{ 2127, 173 },
-		{ 2330, 171 }, // Wiri Depot Platform
-		{ 2425, 170 },
-		{ 2520, 169 }, // Puhinui (+169)
-		{ 2586, 167 },
-		{ 2640, 166 }, // Papatoetoe
-		{ 2712, 165 },
-		{ 2820, 164 }, // Middlemore
-		{ 2889, 163 },
-		{ 2924, 162 },
-		{ 2990, 161 }, // Otahuhu (+161)
-		{ 3074, 159 },
-		{ 3144, 158 },
-		{ 3213, 157 },
-		{ 3339, 156 },
-		{ 3420, 149 }, // Penrose
-		{ 3494, 148 },
-		{ 3727, 147 }, // Ellerslie
-		{ 3732, 146 },
-		{ 3847, 145 }, // Greenlane
-		{ 3852, 144 },
-		{ 3969, 143 }, // Remuera
-		{ 3979, 142 },
-		{ 4034, 141 },
-		{ 4151, 140 }, // Newmarket (+141)
-		{ 4205, 138 }, // Newmarket Triangle South:West
-		{ 4216, 137 },
-		{ 4260, 137 },
-		{ 4337, 136 }, // Grafton
-		{ 4360, 135 },
-		{ 4417, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4435, 308 },
-		{ 4589, 309 }, // Karanga-a-Hape
-		{ 4610, 310 },
-		{ 4756, 311 }, // Te Waihorotiu
-		{ 4769, 312 },
-		{ 4800, 313 },
-		{ 5100, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_9 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			30690, 32490, 63090, 64890
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 205 }, // Pukekohe (+206)
+		{ 0, 206 }, // Pukekohe (+206)
 		{ 329, 204 },
 		{ 390, 203 },
 		{ 433, 202 },
@@ -2887,10 +2918,10 @@ class S_C_Stop_Pattern_9 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 609, 199 },
 		{ 698, 198 },
-		{ 804, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 777, 197 },
+		{ 826, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1088, 192 },
 		{ 1151, 191 },
@@ -2921,7 +2952,7 @@ class S_C_Stop_Pattern_9 : public TrainRoute {
 		{ 2870, 160 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -2934,7 +2965,7 @@ class S_C_Stop_Pattern_9 : public TrainRoute {
 		{ 3794, 141 },
 		{ 3911, 139 }, // Newmarket (+141)
 		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
+		{ 3987, 137 },
 		{ 4020, 137 },
 		{ 4097, 136 }, // Grafton
 		{ 4120, 135 },
@@ -2946,10 +2977,112 @@ class S_C_Stop_Pattern_9 : public TrainRoute {
 		{ 4553, 312 },
 		{ 4608, 313 },
 		{ 4727, 314 }, // Waitematā (+316)
-		{ 4773, 317 }, // 318 (+317)
+		{ 4773, 316 },
+		{ 4823, 317 },
 		{ 4885, 318 },
-		{ 4906, 319 }, // Quay Park Triangle South:West
-		{ 4948, 301 },
+		{ 4926, 319 }, // Quay Park Triangle South:West
+		{ 4996, 301 },
+		{ 5127, 302 }, // Parnell
+		{ 5146, 303 },
+		{ 5221, 303 },
+		{ 5267, 304 }, // Newmarket Triangle North:South
+		{ 5280, 139 }, // Newmarket (+141)
+		{ 5580, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_9 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			32490, 64890, 66690, 68490
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 205 }, // Pukekohe (+206)
+		{ 329, 204 },
+		{ 390, 203 },
+		{ 433, 202 },
+		{ 454, 201 },
+		{ 540, 200 }, // Paerātā
+		{ 609, 199 },
+		{ 698, 198 },
+		{ 777, 197 },
+		{ 826, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
+		{ 1020, 193 }, // Drury
+		{ 1088, 192 },
+		{ 1151, 191 },
+		{ 1197, 190 },
+		{ 1239, 189 },
+		{ 1311, 187 }, // Papakura (+189)
+		{ 1385, 185 },
+		{ 1459, 184 },
+		{ 1502, 183 },
+		{ 1560, 182 }, // Takaanini
+		{ 1627, 181 },
+		{ 1680, 180 }, // Te Mahia
+		{ 1757, 179 },
+		{ 1860, 178 }, // Manurewa
+		{ 1926, 177 },
+		{ 1972, 176 },
+		{ 2040, 175 }, // Homai
+		{ 2119, 173 },
+		{ 2264, 171 }, // Wiri Depot Platform
+		{ 2332, 170 },
+		{ 2400, 169 }, // Puhinui (+169)
+		{ 2466, 167 },
+		{ 2520, 166 }, // Papatoetoe
+		{ 2592, 165 },
+		{ 2700, 164 }, // Middlemore
+		{ 2769, 163 },
+		{ 2804, 162 },
+		{ 2870, 160 }, // Otahuhu (+161)
+		{ 2949, 159 },
+		{ 2996, 158 },
+		{ 3058, 157 },
+		{ 3126, 156 },
+		{ 3180, 149 }, // Penrose
+		{ 3254, 148 },
+		{ 3487, 147 }, // Ellerslie
+		{ 3492, 146 },
+		{ 3607, 145 }, // Greenlane
+		{ 3612, 144 },
+		{ 3729, 143 }, // Remuera
+		{ 3739, 142 },
+		{ 3794, 141 },
+		{ 3911, 139 }, // Newmarket (+141)
+		{ 3965, 138 }, // Newmarket Triangle South:West
+		{ 3987, 137 },
+		{ 4020, 137 },
+		{ 4097, 136 }, // Grafton
+		{ 4120, 135 },
+		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
+		{ 4195, 308 },
+		{ 4349, 309 }, // Karanga-a-Hape
+		{ 4370, 310 },
+		{ 4529, 311 }, // Te Waihorotiu
+		{ 4553, 312 },
+		{ 4608, 313 },
+		{ 4727, 314 }, // Waitematā (+316)
+		{ 4773, 316 },
+		{ 4823, 317 },
+		{ 4885, 318 },
+		{ 4926, 319 }, // Quay Park Triangle South:West
+		{ 4996, 301 },
 		{ 5127, 302 }, // Parnell
 		{ 5146, 303 },
 		{ 5221, 303 },
@@ -2987,10 +3120,10 @@ class S_C_Stop_Pattern_10 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 606, 199 },
 		{ 696, 198 },
-		{ 802, 197 },
-		{ 843, 196 },
-		{ 881, 195 }, // Ngākōroa
-		{ 888, 194 },
+		{ 776, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 912, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -3021,7 +3154,7 @@ class S_C_Stop_Pattern_10 : public TrainRoute {
 		{ 2870, 160 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -3034,7 +3167,7 @@ class S_C_Stop_Pattern_10 : public TrainRoute {
 		{ 3794, 141 },
 		{ 3911, 139 }, // Newmarket (+141)
 		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
+		{ 3987, 137 },
 		{ 4020, 137 },
 		{ 4097, 136 }, // Grafton
 		{ 4120, 135 },
@@ -3046,10 +3179,11 @@ class S_C_Stop_Pattern_10 : public TrainRoute {
 		{ 4559, 312 },
 		{ 4620, 313 },
 		{ 4745, 314 }, // Waitematā (+316)
-		{ 4788, 317 }, // 318 (+317)
+		{ 4788, 316 },
+		{ 4835, 317 },
 		{ 4894, 318 },
-		{ 4913, 319 }, // Quay Park Triangle South:West
-		{ 4953, 301 },
+		{ 4933, 319 }, // Quay Park Triangle South:West
+		{ 4999, 301 },
 		{ 5127, 302 }, // Parnell
 		{ 5146, 303 },
 		{ 5221, 303 },
@@ -3072,25 +3206,126 @@ class S_C_Stop_Pattern_11 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			73890, 75690, 77490
+			24690, 63390, 66990
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 206 }, // Pukekohe (+206)
+		{ 0, 140 }, // Newmarket (+141)
+		{ 336, 304 }, // Newmarket Triangle North:South
+		{ 375, 303 },
+		{ 430, 303 },
+		{ 540, 302 }, // Parnell
+		{ 628, 301 },
+		{ 813, 319 }, // Quay Park Triangle South:West
+		{ 847, 318 },
+		{ 871, 317 },
+		{ 931, 316 },
+		{ 1020, 315 }, // Waitematā (+316)
+		{ 1094, 313 },
+		{ 1144, 312 },
+		{ 1200, 311 }, // Te Waihorotiu
+		{ 1277, 310 },
+		{ 1366, 309 }, // Karanga-a-Hape
+		{ 1380, 308 },
+		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
+		{ 1553, 135 },
+		{ 1620, 136 }, // Grafton
+		{ 1700, 137 },
+		{ 1720, 137 },
+		{ 1750, 138 }, // Newmarket Triangle South:West
+		{ 1780, 140 }, // Newmarket (+141)
+		{ 1878, 141 },
+		{ 1934, 142 },
+		{ 2048, 143 }, // Remuera
+		{ 2057, 144 },
+		{ 2227, 145 }, // Greenlane
+		{ 2234, 146 },
+		{ 2346, 147 }, // Ellerslie
+		{ 2350, 148 },
+		{ 2485, 149 }, // Penrose
+		{ 2494, 156 },
+		{ 2571, 157 },
+		{ 2681, 158 },
+		{ 2777, 159 },
+		{ 2905, 161 }, // Otahuhu (+161)
+		{ 2924, 162 },
+		{ 2987, 163 },
+		{ 3070, 164 }, // Middlemore
+		{ 3077, 165 },
+		{ 3193, 166 }, // Papatoetoe
+		{ 3200, 167 },
+		{ 3351, 169 }, // Puhinui (+169)
+		{ 3362, 170 },
+		{ 3444, 171 }, // Wiri Depot Platform
+		{ 3525, 173 },
+		{ 3737, 175 }, // Homai
+		{ 3748, 176 },
+		{ 3818, 177 },
+		{ 3924, 178 }, // Manurewa
+		{ 3933, 179 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
+		{ 4462, 187 }, // Papakura (+189)
+		{ 4483, 189 },
+		{ 4552, 190 },
+		{ 4593, 191 },
+		{ 4640, 192 },
+		{ 4769, 193 }, // Drury
+		{ 4778, 194 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
+		{ 5146, 199 },
+		{ 5303, 200 }, // Paerātā
+		{ 5315, 201 },
+		{ 5442, 202 },
+		{ 5477, 203 },
+		{ 5545, 204 },
+		{ 5634, 206 }, // Pukekohe (+206)
+		{ 5940, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_12 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			27390, 54390, 59790
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 205 }, // Pukekohe (+206)
 		{ 329, 204 },
 		{ 390, 203 },
 		{ 433, 202 },
-		{ 454, 201 },
+		{ 458, 201 },
 		{ 540, 200 }, // Paerātā
-		{ 609, 199 },
-		{ 698, 198 },
-		{ 804, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 606, 199 },
+		{ 696, 198 },
+		{ 776, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 912, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -3108,59 +3343,49 @@ class S_C_Stop_Pattern_11 : public TrainRoute {
 		{ 1926, 177 },
 		{ 1972, 176 },
 		{ 2040, 175 }, // Homai
-		{ 2119, 173 },
-		{ 2264, 171 }, // Wiri Depot Platform
-		{ 2332, 170 },
-		{ 2400, 169 }, // Puhinui (+169)
-		{ 2466, 167 },
-		{ 2520, 166 }, // Papatoetoe
-		{ 2592, 165 },
-		{ 2700, 164 }, // Middlemore
-		{ 2769, 163 },
-		{ 2804, 162 },
-		{ 2870, 161 }, // Otahuhu (+161)
-		{ 2949, 159 },
-		{ 2996, 158 },
-		{ 3042, 157 },
-		{ 3126, 156 },
-		{ 3180, 149 }, // Penrose
-		{ 3254, 148 },
-		{ 3487, 147 }, // Ellerslie
-		{ 3492, 146 },
-		{ 3607, 145 }, // Greenlane
-		{ 3612, 144 },
-		{ 3729, 143 }, // Remuera
-		{ 3739, 142 },
-		{ 3794, 141 },
-		{ 3911, 139 }, // Newmarket (+141)
-		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
-		{ 4020, 137 },
-		{ 4097, 136 }, // Grafton
-		{ 4120, 135 },
-		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4195, 308 },
-		{ 4349, 309 }, // Karanga-a-Hape
-		{ 4370, 310 },
-		{ 4529, 311 }, // Te Waihorotiu
-		{ 4553, 312 },
-		{ 4608, 313 },
-		{ 4727, 314 }, // Waitematā (+316)
-		{ 4773, 317 }, // 318 (+317)
-		{ 4885, 318 },
-		{ 4906, 319 }, // Quay Park Triangle South:West
-		{ 4948, 301 },
-		{ 5127, 302 }, // Parnell
-		{ 5146, 303 },
-		{ 5221, 303 },
-		{ 5267, 304 }, // Newmarket Triangle North:South
-		{ 5280, 139 }, // Newmarket (+141)
-		{ 5580, 0 },
+		{ 2127, 173 },
+		{ 2330, 171 }, // Wiri Depot Platform
+		{ 2425, 170 },
+		{ 2520, 169 }, // Puhinui (+169)
+		{ 2586, 167 },
+		{ 2640, 166 }, // Papatoetoe
+		{ 2712, 165 },
+		{ 2820, 164 }, // Middlemore
+		{ 2889, 163 },
+		{ 2924, 162 },
+		{ 2990, 161 }, // Otahuhu (+161)
+		{ 3074, 159 },
+		{ 3144, 158 },
+		{ 3237, 157 },
+		{ 3339, 156 },
+		{ 3420, 149 }, // Penrose
+		{ 3494, 148 },
+		{ 3727, 147 }, // Ellerslie
+		{ 3732, 146 },
+		{ 3847, 145 }, // Greenlane
+		{ 3852, 144 },
+		{ 3969, 143 }, // Remuera
+		{ 3979, 142 },
+		{ 4034, 141 },
+		{ 4151, 140 }, // Newmarket (+141)
+		{ 4205, 138 }, // Newmarket Triangle South:West
+		{ 4227, 137 },
+		{ 4260, 137 },
+		{ 4337, 136 }, // Grafton
+		{ 4360, 135 },
+		{ 4417, 306 }, // 307 Maungawhau Triangle North:East
+		{ 4435, 308 },
+		{ 4589, 309 }, // Karanga-a-Hape
+		{ 4610, 310 },
+		{ 4756, 311 }, // Te Waihorotiu
+		{ 4769, 312 },
+		{ 4800, 313 },
+		{ 5100, 0 },
 	};
 };
 
 
-class S_C_Stop_Pattern_12 : public TrainRoute {
+class S_C_Stop_Pattern_13 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -3189,10 +3414,11 @@ class S_C_Stop_Pattern_12 : public TrainRoute {
 		{ 733, 312 },
 		{ 795, 313 },
 		{ 840, 314 }, // Waitematā (+316)
-		{ 945, 317 }, // 318 (+317)
+		{ 945, 316 },
+		{ 993, 317 },
 		{ 1054, 318 },
-		{ 1074, 319 }, // Quay Park Triangle South:West
-		{ 1116, 301 },
+		{ 1095, 319 }, // Quay Park Triangle South:West
+		{ 1163, 301 },
 		{ 1260, 302 }, // Parnell
 		{ 1339, 303 },
 		{ 1415, 303 },
@@ -3203,7 +3429,7 @@ class S_C_Stop_Pattern_12 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_13 : public TrainRoute {
+class S_C_Stop_Pattern_14 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -3228,7 +3454,7 @@ class S_C_Stop_Pattern_13 : public TrainRoute {
 		{ 489, 178 }, // Manurewa
 		{ 497, 179 },
 		{ 540, 180 }, // Te Mahia
-		{ 613, 181 },
+		{ 614, 181 },
 		{ 720, 182 }, // Takaanini
 		{ 786, 183 },
 		{ 845, 184 },
@@ -3240,10 +3466,10 @@ class S_C_Stop_Pattern_13 : public TrainRoute {
 		{ 1197, 192 },
 		{ 1260, 193 }, // Drury
 		{ 1329, 194 },
-		{ 1477, 195 }, // Ngākōroa
-		{ 1486, 196 },
-		{ 1536, 197 },
-		{ 1577, 198 },
+		{ 1452, 195 }, // Ngākōroa
+		{ 1495, 196 },
+		{ 1553, 197 },
+		{ 1613, 198 },
 		{ 1702, 199 },
 		{ 1800, 200 }, // Paerātā
 		{ 1871, 201 },
@@ -3252,106 +3478,6 @@ class S_C_Stop_Pattern_13 : public TrainRoute {
 		{ 2094, 204 },
 		{ 2186, 206 }, // Pukekohe (+206)
 		{ 2520, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_14 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			29790, 31590
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 206 }, // Pukekohe (+206)
-		{ 331, 204 },
-		{ 390, 203 },
-		{ 437, 202 },
-		{ 457, 201 },
-		{ 540, 200 }, // Paerātā
-		{ 610, 199 },
-		{ 699, 198 },
-		{ 805, 197 },
-		{ 845, 196 },
-		{ 883, 195 }, // Ngākōroa
-		{ 890, 194 },
-		{ 1020, 193 }, // Drury
-		{ 1088, 192 },
-		{ 1151, 191 },
-		{ 1197, 190 },
-		{ 1239, 189 },
-		{ 1311, 187 }, // Papakura (+189)
-		{ 1385, 185 },
-		{ 1459, 184 },
-		{ 1502, 183 },
-		{ 1560, 182 }, // Takaanini
-		{ 1627, 181 },
-		{ 1680, 180 }, // Te Mahia
-		{ 1757, 179 },
-		{ 1860, 178 }, // Manurewa
-		{ 1926, 177 },
-		{ 1972, 176 },
-		{ 2040, 175 }, // Homai
-		{ 2119, 173 },
-		{ 2264, 171 }, // Wiri Depot Platform
-		{ 2332, 170 },
-		{ 2400, 169 }, // Puhinui (+169)
-		{ 2466, 167 },
-		{ 2520, 166 }, // Papatoetoe
-		{ 2592, 165 },
-		{ 2700, 164 }, // Middlemore
-		{ 2769, 163 },
-		{ 2804, 162 },
-		{ 2870, 160 }, // Otahuhu (+161)
-		{ 2949, 159 },
-		{ 2996, 158 },
-		{ 3042, 157 },
-		{ 3126, 156 },
-		{ 3180, 149 }, // Penrose
-		{ 3254, 148 },
-		{ 3487, 147 }, // Ellerslie
-		{ 3492, 146 },
-		{ 3607, 145 }, // Greenlane
-		{ 3612, 144 },
-		{ 3729, 143 }, // Remuera
-		{ 3739, 142 },
-		{ 3794, 141 },
-		{ 3911, 139 }, // Newmarket (+141)
-		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
-		{ 4020, 137 },
-		{ 4097, 136 }, // Grafton
-		{ 4120, 135 },
-		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4195, 308 },
-		{ 4349, 309 }, // Karanga-a-Hape
-		{ 4370, 310 },
-		{ 4532, 311 }, // Te Waihorotiu
-		{ 4559, 312 },
-		{ 4620, 313 },
-		{ 4745, 314 }, // Waitematā (+316)
-		{ 4788, 317 }, // 318 (+317)
-		{ 4894, 318 },
-		{ 4913, 319 }, // Quay Park Triangle South:West
-		{ 4953, 301 },
-		{ 5127, 302 }, // Parnell
-		{ 5146, 303 },
-		{ 5221, 303 },
-		{ 5267, 304 }, // Newmarket Triangle North:South
-		{ 5280, 139 }, // Newmarket (+141)
-		{ 5580, 0 },
 	};
 };
 
@@ -3368,90 +3494,81 @@ class S_C_Stop_Pattern_15 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			63390, 65190
+			58230, 65430
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 140 }, // Newmarket (+141)
-		{ 336, 304 }, // Newmarket Triangle North:South
-		{ 375, 303 },
-		{ 430, 303 },
-		{ 540, 302 }, // Parnell
-		{ 628, 301 },
-		{ 813, 319 }, // Quay Park Triangle South:West
-		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 315 }, // Waitematā (+316)
-		{ 1094, 313 },
-		{ 1144, 312 },
-		{ 1200, 311 }, // Te Waihorotiu
-		{ 1277, 310 },
-		{ 1366, 309 }, // Karanga-a-Hape
-		{ 1380, 308 },
-		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
-		{ 1553, 135 },
-		{ 1620, 136 }, // Grafton
-		{ 1700, 137 },
-		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
-		{ 1780, 140 }, // Newmarket (+141)
-		{ 1878, 141 },
-		{ 1934, 142 },
-		{ 2048, 143 }, // Remuera
-		{ 2057, 144 },
-		{ 2227, 145 }, // Greenlane
-		{ 2234, 146 },
-		{ 2346, 147 }, // Ellerslie
-		{ 2350, 148 },
-		{ 2485, 149 }, // Penrose
-		{ 2494, 156 },
-		{ 2571, 157 },
-		{ 2698, 158 },
-		{ 2777, 159 },
-		{ 2905, 161 }, // Otahuhu (+161)
-		{ 2924, 162 },
-		{ 2987, 163 },
-		{ 3070, 164 }, // Middlemore
-		{ 3077, 165 },
-		{ 3193, 166 }, // Papatoetoe
-		{ 3200, 167 },
-		{ 3351, 169 }, // Puhinui (+169)
-		{ 3362, 170 },
-		{ 3444, 171 }, // Wiri Depot Platform
-		{ 3525, 173 },
-		{ 3737, 175 }, // Homai
-		{ 3748, 176 },
-		{ 3818, 177 },
-		{ 3924, 178 }, // Manurewa
-		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
-		{ 4462, 187 }, // Papakura (+189)
-		{ 4483, 189 },
-		{ 4552, 190 },
-		{ 4593, 191 },
-		{ 4640, 192 },
-		{ 4769, 193 }, // Drury
-		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
-		{ 5146, 199 },
-		{ 5303, 200 }, // Paerātā
-		{ 5312, 201 },
-		{ 5441, 202 },
-		{ 5475, 203 },
-		{ 5551, 204 },
-		{ 5633, 206 }, // Pukekohe (+206)
-		{ 5940, 0 },
+		{ 0, 315 }, // Waitematā (+316)
+		{ 317, 313 },
+		{ 364, 312 },
+		{ 420, 311 }, // Te Waihorotiu
+		{ 497, 310 },
+		{ 586, 309 }, // Karanga-a-Hape
+		{ 600, 308 },
+		{ 754, 306 }, // 307 Maungawhau Triangle North:East
+		{ 773, 135 },
+		{ 840, 136 }, // Grafton
+		{ 920, 137 },
+		{ 940, 137 },
+		{ 970, 138 }, // Newmarket Triangle South:West
+		{ 1000, 139 }, // Newmarket (+141)
+		{ 1098, 141 },
+		{ 1154, 142 },
+		{ 1268, 143 }, // Remuera
+		{ 1277, 144 },
+		{ 1447, 145 }, // Greenlane
+		{ 1454, 146 },
+		{ 1566, 147 }, // Ellerslie
+		{ 1570, 148 },
+		{ 1705, 149 }, // Penrose
+		{ 1714, 156 },
+		{ 1791, 157 },
+		{ 1901, 158 },
+		{ 1997, 159 },
+		{ 2125, 161 }, // Otahuhu (+161)
+		{ 2144, 162 },
+		{ 2207, 163 },
+		{ 2290, 164 }, // Middlemore
+		{ 2297, 165 },
+		{ 2413, 166 }, // Papatoetoe
+		{ 2420, 167 },
+		{ 2571, 169 }, // Puhinui (+169)
+		{ 2582, 170 },
+		{ 2664, 171 }, // Wiri Depot Platform
+		{ 2745, 173 },
+		{ 2957, 175 }, // Homai
+		{ 2968, 176 },
+		{ 3038, 177 },
+		{ 3144, 178 }, // Manurewa
+		{ 3153, 179 },
+		{ 3270, 180 }, // Te Mahia
+		{ 3285, 181 },
+		{ 3444, 182 }, // Takaanini
+		{ 3450, 183 },
+		{ 3509, 184 },
+		{ 3556, 185 },
+		{ 3682, 187 }, // Papakura (+189)
+		{ 3703, 189 },
+		{ 3772, 190 },
+		{ 3813, 191 },
+		{ 3860, 192 },
+		{ 3989, 193 }, // Drury
+		{ 3998, 194 },
+		{ 4119, 195 }, // Ngākōroa
+		{ 4162, 196 },
+		{ 4219, 197 },
+		{ 4278, 198 },
+		{ 4366, 199 },
+		{ 4523, 200 }, // Paerātā
+		{ 4535, 201 },
+		{ 4662, 202 },
+		{ 4697, 203 },
+		{ 4765, 204 },
+		{ 4854, 206 }, // Pukekohe (+206)
+		{ 5160, 0 },
 	};
 };
 
@@ -3468,7 +3585,7 @@ class S_C_Stop_Pattern_16 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			66990, 69690
+			72390, 74190
 		};
 		return startTimes;
 	}
@@ -3483,8 +3600,9 @@ class S_C_Stop_Pattern_16 : public TrainRoute {
 		{ 628, 301 },
 		{ 813, 319 }, // Quay Park Triangle South:West
 		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 315 }, // Waitematā (+316)
+		{ 871, 317 },
+		{ 931, 316 },
+		{ 1020, 314 }, // Waitematā (+316)
 		{ 1094, 313 },
 		{ 1144, 312 },
 		{ 1200, 311 }, // Te Waihorotiu
@@ -3496,7 +3614,7 @@ class S_C_Stop_Pattern_16 : public TrainRoute {
 		{ 1620, 136 }, // Grafton
 		{ 1700, 137 },
 		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
+		{ 1750, 138 }, // Newmarket Triangle South:West
 		{ 1780, 140 }, // Newmarket (+141)
 		{ 1878, 141 },
 		{ 1934, 142 },
@@ -3509,7 +3627,7 @@ class S_C_Stop_Pattern_16 : public TrainRoute {
 		{ 2485, 149 }, // Penrose
 		{ 2494, 156 },
 		{ 2571, 157 },
-		{ 2698, 158 },
+		{ 2681, 158 },
 		{ 2777, 159 },
 		{ 2905, 161 }, // Otahuhu (+161)
 		{ 2924, 162 },
@@ -3527,12 +3645,12 @@ class S_C_Stop_Pattern_16 : public TrainRoute {
 		{ 3818, 177 },
 		{ 3924, 178 }, // Manurewa
 		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
 		{ 4462, 187 }, // Papakura (+189)
 		{ 4483, 189 },
 		{ 4552, 190 },
@@ -3540,17 +3658,17 @@ class S_C_Stop_Pattern_16 : public TrainRoute {
 		{ 4640, 192 },
 		{ 4769, 193 }, // Drury
 		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
 		{ 5146, 199 },
-		{ 5303, 200 }, // Paerātā
-		{ 5315, 201 },
-		{ 5442, 202 },
-		{ 5477, 203 },
-		{ 5545, 204 },
-		{ 5634, 206 }, // Pukekohe (+206)
+		{ 5302, 200 }, // Paerātā
+		{ 5314, 201 },
+		{ 5436, 202 },
+		{ 5478, 203 },
+		{ 5538, 204 },
+		{ 5631, 206 }, // Pukekohe (+206)
 		{ 5940, 0 },
 	};
 };
@@ -3568,107 +3686,7 @@ class S_C_Stop_Pattern_17 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			75990, 79590
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 140 }, // Newmarket (+141)
-		{ 336, 304 }, // Newmarket Triangle North:South
-		{ 375, 303 },
-		{ 430, 303 },
-		{ 540, 302 }, // Parnell
-		{ 628, 301 },
-		{ 813, 319 }, // Quay Park Triangle South:West
-		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 314 }, // Waitematā (+316)
-		{ 1094, 313 },
-		{ 1144, 312 },
-		{ 1200, 311 }, // Te Waihorotiu
-		{ 1277, 310 },
-		{ 1366, 309 }, // Karanga-a-Hape
-		{ 1380, 308 },
-		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
-		{ 1553, 135 },
-		{ 1620, 136 }, // Grafton
-		{ 1700, 137 },
-		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
-		{ 1780, 140 }, // Newmarket (+141)
-		{ 1878, 141 },
-		{ 1934, 142 },
-		{ 2048, 143 }, // Remuera
-		{ 2057, 144 },
-		{ 2227, 145 }, // Greenlane
-		{ 2234, 146 },
-		{ 2346, 147 }, // Ellerslie
-		{ 2350, 148 },
-		{ 2485, 149 }, // Penrose
-		{ 2494, 156 },
-		{ 2571, 157 },
-		{ 2698, 158 },
-		{ 2777, 159 },
-		{ 2905, 161 }, // Otahuhu (+161)
-		{ 2924, 162 },
-		{ 2987, 163 },
-		{ 3070, 164 }, // Middlemore
-		{ 3077, 165 },
-		{ 3193, 166 }, // Papatoetoe
-		{ 3200, 167 },
-		{ 3351, 169 }, // Puhinui (+169)
-		{ 3362, 170 },
-		{ 3444, 171 }, // Wiri Depot Platform
-		{ 3525, 173 },
-		{ 3737, 175 }, // Homai
-		{ 3748, 176 },
-		{ 3818, 177 },
-		{ 3924, 178 }, // Manurewa
-		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
-		{ 4462, 187 }, // Papakura (+189)
-		{ 4483, 189 },
-		{ 4552, 190 },
-		{ 4593, 191 },
-		{ 4640, 192 },
-		{ 4769, 193 }, // Drury
-		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
-		{ 5146, 199 },
-		{ 5303, 200 }, // Paerātā
-		{ 5312, 201 },
-		{ 5441, 202 },
-		{ 5475, 203 },
-		{ 5551, 204 },
-		{ 5633, 206 }, // Pukekohe (+206)
-		{ 5940, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_18 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			18090
+			75690, 77490
 		};
 		return startTimes;
 	}
@@ -3676,17 +3694,17 @@ class S_C_Stop_Pattern_18 : public TrainRoute {
   private:
 	static inline constexpr TimetableEntry timetable[] = {
 		{ 0, 206 }, // Pukekohe (+206)
-		{ 329, 204 },
+		{ 331, 204 },
 		{ 390, 203 },
-		{ 433, 202 },
-		{ 458, 201 },
+		{ 437, 202 },
+		{ 457, 201 },
 		{ 540, 200 }, // Paerātā
-		{ 606, 199 },
-		{ 696, 198 },
-		{ 802, 197 },
-		{ 843, 196 },
-		{ 881, 195 }, // Ngākōroa
-		{ 888, 194 },
+		{ 610, 199 },
+		{ 699, 198 },
+		{ 778, 197 },
+		{ 827, 196 },
+		{ 875, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -3717,7 +3735,7 @@ class S_C_Stop_Pattern_18 : public TrainRoute {
 		{ 2870, 161 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -3730,7 +3748,209 @@ class S_C_Stop_Pattern_18 : public TrainRoute {
 		{ 3794, 141 },
 		{ 3911, 139 }, // Newmarket (+141)
 		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
+		{ 3987, 137 },
+		{ 4020, 137 },
+		{ 4097, 136 }, // Grafton
+		{ 4120, 135 },
+		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
+		{ 4195, 308 },
+		{ 4349, 309 }, // Karanga-a-Hape
+		{ 4370, 310 },
+		{ 4529, 311 }, // Te Waihorotiu
+		{ 4553, 312 },
+		{ 4608, 313 },
+		{ 4727, 314 }, // Waitematā (+316)
+		{ 4773, 316 },
+		{ 4823, 317 },
+		{ 4885, 318 },
+		{ 4926, 319 }, // Quay Park Triangle South:West
+		{ 4996, 301 },
+		{ 5127, 302 }, // Parnell
+		{ 5146, 303 },
+		{ 5221, 303 },
+		{ 5267, 304 }, // Newmarket Triangle North:South
+		{ 5280, 139 }, // Newmarket (+141)
+		{ 5580, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_18 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			75990, 79590
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 140 }, // Newmarket (+141)
+		{ 336, 304 }, // Newmarket Triangle North:South
+		{ 375, 303 },
+		{ 430, 303 },
+		{ 540, 302 }, // Parnell
+		{ 628, 301 },
+		{ 813, 319 }, // Quay Park Triangle South:West
+		{ 847, 318 },
+		{ 871, 317 },
+		{ 931, 316 },
+		{ 1020, 314 }, // Waitematā (+316)
+		{ 1094, 313 },
+		{ 1144, 312 },
+		{ 1200, 311 }, // Te Waihorotiu
+		{ 1277, 310 },
+		{ 1366, 309 }, // Karanga-a-Hape
+		{ 1380, 308 },
+		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
+		{ 1553, 135 },
+		{ 1620, 136 }, // Grafton
+		{ 1700, 137 },
+		{ 1720, 137 },
+		{ 1750, 138 }, // Newmarket Triangle South:West
+		{ 1780, 140 }, // Newmarket (+141)
+		{ 1878, 141 },
+		{ 1934, 142 },
+		{ 2048, 143 }, // Remuera
+		{ 2057, 144 },
+		{ 2227, 145 }, // Greenlane
+		{ 2234, 146 },
+		{ 2346, 147 }, // Ellerslie
+		{ 2350, 148 },
+		{ 2485, 149 }, // Penrose
+		{ 2494, 156 },
+		{ 2571, 157 },
+		{ 2681, 158 },
+		{ 2777, 159 },
+		{ 2905, 161 }, // Otahuhu (+161)
+		{ 2924, 162 },
+		{ 2987, 163 },
+		{ 3070, 164 }, // Middlemore
+		{ 3077, 165 },
+		{ 3193, 166 }, // Papatoetoe
+		{ 3200, 167 },
+		{ 3351, 169 }, // Puhinui (+169)
+		{ 3362, 170 },
+		{ 3444, 171 }, // Wiri Depot Platform
+		{ 3525, 173 },
+		{ 3737, 175 }, // Homai
+		{ 3748, 176 },
+		{ 3818, 177 },
+		{ 3924, 178 }, // Manurewa
+		{ 3933, 179 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
+		{ 4462, 187 }, // Papakura (+189)
+		{ 4483, 189 },
+		{ 4552, 190 },
+		{ 4593, 191 },
+		{ 4640, 192 },
+		{ 4769, 193 }, // Drury
+		{ 4778, 194 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
+		{ 5146, 199 },
+		{ 5303, 200 }, // Paerātā
+		{ 5312, 201 },
+		{ 5441, 202 },
+		{ 5475, 203 },
+		{ 5551, 204 },
+		{ 5633, 206 }, // Pukekohe (+206)
+		{ 5940, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_19 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			18090
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 206 }, // Pukekohe (+206)
+		{ 329, 204 },
+		{ 390, 203 },
+		{ 433, 202 },
+		{ 458, 201 },
+		{ 540, 200 }, // Paerātā
+		{ 606, 199 },
+		{ 696, 198 },
+		{ 776, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 912, 194 },
+		{ 1020, 193 }, // Drury
+		{ 1086, 192 },
+		{ 1149, 191 },
+		{ 1196, 190 },
+		{ 1241, 189 },
+		{ 1312, 187 }, // Papakura (+189)
+		{ 1386, 185 },
+		{ 1460, 184 },
+		{ 1502, 183 },
+		{ 1560, 182 }, // Takaanini
+		{ 1627, 181 },
+		{ 1680, 180 }, // Te Mahia
+		{ 1757, 179 },
+		{ 1860, 178 }, // Manurewa
+		{ 1926, 177 },
+		{ 1972, 176 },
+		{ 2040, 175 }, // Homai
+		{ 2119, 173 },
+		{ 2264, 171 }, // Wiri Depot Platform
+		{ 2332, 170 },
+		{ 2400, 169 }, // Puhinui (+169)
+		{ 2466, 167 },
+		{ 2520, 166 }, // Papatoetoe
+		{ 2592, 165 },
+		{ 2700, 164 }, // Middlemore
+		{ 2769, 163 },
+		{ 2804, 162 },
+		{ 2870, 161 }, // Otahuhu (+161)
+		{ 2949, 159 },
+		{ 2996, 158 },
+		{ 3058, 157 },
+		{ 3126, 156 },
+		{ 3180, 149 }, // Penrose
+		{ 3254, 148 },
+		{ 3487, 147 }, // Ellerslie
+		{ 3492, 146 },
+		{ 3607, 145 }, // Greenlane
+		{ 3612, 144 },
+		{ 3729, 143 }, // Remuera
+		{ 3739, 142 },
+		{ 3794, 141 },
+		{ 3911, 139 }, // Newmarket (+141)
+		{ 3965, 138 }, // Newmarket Triangle South:West
+		{ 3987, 137 },
 		{ 4020, 137 },
 		{ 4097, 136 }, // Grafton
 		{ 4120, 135 },
@@ -3742,10 +3962,11 @@ class S_C_Stop_Pattern_18 : public TrainRoute {
 		{ 4559, 312 },
 		{ 4620, 313 },
 		{ 4745, 314 }, // Waitematā (+316)
-		{ 4788, 317 }, // 318 (+317)
+		{ 4788, 316 },
+		{ 4835, 317 },
 		{ 4894, 318 },
-		{ 4913, 319 }, // Quay Park Triangle South:West
-		{ 4953, 301 },
+		{ 4933, 319 }, // Quay Park Triangle South:West
+		{ 4999, 301 },
 		{ 5127, 302 }, // Parnell
 		{ 5146, 303 },
 		{ 5221, 303 },
@@ -3756,7 +3977,7 @@ class S_C_Stop_Pattern_18 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_19 : public TrainRoute {
+class S_C_Stop_Pattern_20 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -3800,7 +4021,7 @@ class S_C_Stop_Pattern_19 : public TrainRoute {
 		{ 1790, 161 }, // Otahuhu (+161)
 		{ 1869, 159 },
 		{ 1916, 158 },
-		{ 1962, 157 },
+		{ 1978, 157 },
 		{ 2046, 156 },
 		{ 2100, 149 }, // Penrose
 		{ 2174, 148 },
@@ -3813,7 +4034,7 @@ class S_C_Stop_Pattern_19 : public TrainRoute {
 		{ 2714, 141 },
 		{ 2830, 139 }, // Newmarket (+141)
 		{ 2880, 138 }, // Newmarket Triangle South:West
-		{ 2890, 137 },
+		{ 2900, 137 },
 		{ 2930, 137 },
 		{ 3009, 136 }, // Grafton
 		{ 3033, 135 },
@@ -3825,10 +4046,11 @@ class S_C_Stop_Pattern_19 : public TrainRoute {
 		{ 3464, 312 },
 		{ 3526, 313 },
 		{ 3647, 314 }, // Waitematā (+316)
-		{ 3693, 317 }, // 318 (+317)
+		{ 3693, 316 },
+		{ 3743, 317 },
 		{ 3805, 318 },
-		{ 3826, 319 }, // Quay Park Triangle South:West
-		{ 3868, 301 },
+		{ 3846, 319 }, // Quay Park Triangle South:West
+		{ 3916, 301 },
 		{ 4047, 302 }, // Parnell
 		{ 4066, 303 },
 		{ 4141, 303 },
@@ -3839,7 +4061,7 @@ class S_C_Stop_Pattern_19 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_20 : public TrainRoute {
+class S_C_Stop_Pattern_21 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -3866,7 +4088,8 @@ class S_C_Stop_Pattern_20 : public TrainRoute {
 		{ 628, 301 },
 		{ 813, 319 }, // Quay Park Triangle South:West
 		{ 847, 318 },
-		{ 871, 317 }, // 318 (+317)
+		{ 871, 317 },
+		{ 931, 316 },
 		{ 1020, 314 }, // Waitematā (+316)
 		{ 1094, 313 },
 		{ 1144, 312 },
@@ -3879,7 +4102,7 @@ class S_C_Stop_Pattern_20 : public TrainRoute {
 		{ 1620, 136 }, // Grafton
 		{ 1700, 137 },
 		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
+		{ 1750, 138 }, // Newmarket Triangle South:West
 		{ 1780, 139 }, // Newmarket (+141)
 		{ 1878, 141 },
 		{ 1934, 142 },
@@ -3892,7 +4115,7 @@ class S_C_Stop_Pattern_20 : public TrainRoute {
 		{ 2485, 149 }, // Penrose
 		{ 2494, 156 },
 		{ 2571, 157 },
-		{ 2698, 158 },
+		{ 2681, 158 },
 		{ 2777, 159 },
 		{ 2905, 161 }, // Otahuhu (+161)
 		{ 2924, 162 },
@@ -3910,12 +4133,12 @@ class S_C_Stop_Pattern_20 : public TrainRoute {
 		{ 3818, 177 },
 		{ 3924, 178 }, // Manurewa
 		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
 		{ 4462, 187 }, // Papakura (+189)
 		{ 4483, 189 },
 		{ 4552, 190 },
@@ -3923,10 +4146,10 @@ class S_C_Stop_Pattern_20 : public TrainRoute {
 		{ 4640, 192 },
 		{ 4769, 193 }, // Drury
 		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
 		{ 5146, 199 },
 		{ 5302, 200 }, // Paerātā
 		{ 5314, 201 },
@@ -3939,7 +4162,7 @@ class S_C_Stop_Pattern_20 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_21 : public TrainRoute {
+class S_C_Stop_Pattern_22 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -3966,10 +4189,10 @@ class S_C_Stop_Pattern_21 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 608, 199 },
 		{ 698, 198 },
-		{ 803, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 777, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -4000,7 +4223,7 @@ class S_C_Stop_Pattern_21 : public TrainRoute {
 		{ 2870, 160 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -4013,7 +4236,7 @@ class S_C_Stop_Pattern_21 : public TrainRoute {
 		{ 3794, 141 },
 		{ 3911, 139 }, // Newmarket (+141)
 		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
+		{ 3987, 137 },
 		{ 4020, 137 },
 		{ 4097, 136 }, // Grafton
 		{ 4120, 135 },
@@ -4025,10 +4248,11 @@ class S_C_Stop_Pattern_21 : public TrainRoute {
 		{ 4559, 312 },
 		{ 4620, 313 },
 		{ 4745, 314 }, // Waitematā (+316)
-		{ 4788, 317 }, // 318 (+317)
+		{ 4788, 316 },
+		{ 4835, 317 },
 		{ 4894, 318 },
-		{ 4913, 319 }, // Quay Park Triangle South:West
-		{ 4953, 301 },
+		{ 4933, 319 }, // Quay Park Triangle South:West
+		{ 4999, 301 },
 		{ 5127, 302 }, // Parnell
 		{ 5146, 303 },
 		{ 5221, 303 },
@@ -4039,7 +4263,7 @@ class S_C_Stop_Pattern_21 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_22 : public TrainRoute {
+class S_C_Stop_Pattern_23 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -4066,7 +4290,8 @@ class S_C_Stop_Pattern_22 : public TrainRoute {
 		{ 628, 301 },
 		{ 813, 319 }, // Quay Park Triangle South:West
 		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
+		{ 871, 317 },
+		{ 931, 316 },
 		{ 1020, 315 }, // Waitematā (+316)
 		{ 1094, 313 },
 		{ 1144, 312 },
@@ -4079,7 +4304,7 @@ class S_C_Stop_Pattern_22 : public TrainRoute {
 		{ 1620, 136 }, // Grafton
 		{ 1700, 137 },
 		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
+		{ 1750, 138 }, // Newmarket Triangle South:West
 		{ 1780, 140 }, // Newmarket (+141)
 		{ 1878, 141 },
 		{ 1934, 142 },
@@ -4092,7 +4317,7 @@ class S_C_Stop_Pattern_22 : public TrainRoute {
 		{ 2485, 149 }, // Penrose
 		{ 2494, 156 },
 		{ 2571, 157 },
-		{ 2698, 158 },
+		{ 2681, 158 },
 		{ 2777, 159 },
 		{ 2905, 161 }, // Otahuhu (+161)
 		{ 2924, 162 },
@@ -4110,12 +4335,12 @@ class S_C_Stop_Pattern_22 : public TrainRoute {
 		{ 3818, 177 },
 		{ 3924, 178 }, // Manurewa
 		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
 		{ 4462, 187 }, // Papakura (+189)
 		{ 4483, 189 },
 		{ 4552, 190 },
@@ -4123,10 +4348,10 @@ class S_C_Stop_Pattern_22 : public TrainRoute {
 		{ 4640, 192 },
 		{ 4769, 193 }, // Drury
 		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
 		{ 5146, 199 },
 		{ 5302, 200 }, // Paerātā
 		{ 5314, 201 },
@@ -4139,7 +4364,7 @@ class S_C_Stop_Pattern_22 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_23 : public TrainRoute {
+class S_C_Stop_Pattern_24 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -4151,86 +4376,96 @@ class S_C_Stop_Pattern_23 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			27630
+			30690
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 315 }, // Waitematā (+316)
-		{ 317, 313 },
-		{ 364, 312 },
-		{ 420, 311 }, // Te Waihorotiu
-		{ 497, 310 },
-		{ 586, 309 }, // Karanga-a-Hape
-		{ 600, 308 },
-		{ 754, 306 }, // 307 Maungawhau Triangle North:East
-		{ 773, 135 },
-		{ 840, 136 }, // Grafton
-		{ 920, 137 },
-		{ 940, 137 },
-		{ 980, 138 }, // Newmarket Triangle South:West
-		{ 1000, 139 }, // Newmarket (+141)
-		{ 1098, 141 },
-		{ 1154, 142 },
-		{ 1268, 143 }, // Remuera
-		{ 1277, 144 },
-		{ 1447, 145 }, // Greenlane
-		{ 1454, 146 },
-		{ 1566, 147 }, // Ellerslie
-		{ 1570, 148 },
-		{ 1705, 149 }, // Penrose
-		{ 1714, 156 },
-		{ 1791, 157 },
-		{ 1918, 158 },
-		{ 1997, 159 },
-		{ 2125, 161 }, // Otahuhu (+161)
-		{ 2144, 162 },
-		{ 2207, 163 },
-		{ 2290, 164 }, // Middlemore
-		{ 2297, 165 },
-		{ 2413, 166 }, // Papatoetoe
-		{ 2420, 167 },
-		{ 2571, 169 }, // Puhinui (+169)
-		{ 2582, 170 },
-		{ 2664, 171 }, // Wiri Depot Platform
-		{ 2745, 173 },
-		{ 2957, 175 }, // Homai
-		{ 2968, 176 },
-		{ 3038, 177 },
-		{ 3144, 178 }, // Manurewa
-		{ 3153, 179 },
-		{ 3268, 180 }, // Te Mahia
-		{ 3281, 181 },
-		{ 3439, 182 }, // Takaanini
-		{ 3445, 183 },
-		{ 3506, 184 },
-		{ 3554, 185 },
-		{ 3682, 187 }, // Papakura (+189)
-		{ 3703, 189 },
-		{ 3772, 190 },
-		{ 3813, 191 },
-		{ 3860, 192 },
-		{ 3989, 193 }, // Drury
-		{ 3998, 194 },
-		{ 4144, 195 }, // Ngākōroa
-		{ 4153, 196 },
-		{ 4202, 197 },
-		{ 4243, 198 },
-		{ 4366, 199 },
-		{ 4523, 200 }, // Paerātā
-		{ 4532, 201 },
-		{ 4661, 202 },
-		{ 4695, 203 },
-		{ 4771, 204 },
-		{ 4853, 206 }, // Pukekohe (+206)
-		{ 5160, 0 },
+		{ 0, 205 }, // Pukekohe (+206)
+		{ 329, 204 },
+		{ 387, 203 },
+		{ 435, 202 },
+		{ 453, 201 },
+		{ 540, 200 }, // Paerātā
+		{ 608, 199 },
+		{ 698, 198 },
+		{ 777, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
+		{ 1020, 193 }, // Drury
+		{ 1088, 192 },
+		{ 1151, 191 },
+		{ 1197, 190 },
+		{ 1239, 189 },
+		{ 1311, 187 }, // Papakura (+189)
+		{ 1385, 185 },
+		{ 1459, 184 },
+		{ 1502, 183 },
+		{ 1560, 182 }, // Takaanini
+		{ 1627, 181 },
+		{ 1680, 180 }, // Te Mahia
+		{ 1757, 179 },
+		{ 1860, 178 }, // Manurewa
+		{ 1926, 177 },
+		{ 1972, 176 },
+		{ 2040, 175 }, // Homai
+		{ 2119, 173 },
+		{ 2264, 171 }, // Wiri Depot Platform
+		{ 2332, 170 },
+		{ 2400, 169 }, // Puhinui (+169)
+		{ 2466, 167 },
+		{ 2520, 166 }, // Papatoetoe
+		{ 2592, 165 },
+		{ 2700, 164 }, // Middlemore
+		{ 2769, 163 },
+		{ 2804, 162 },
+		{ 2870, 160 }, // Otahuhu (+161)
+		{ 2949, 159 },
+		{ 2996, 158 },
+		{ 3058, 157 },
+		{ 3126, 156 },
+		{ 3180, 149 }, // Penrose
+		{ 3254, 148 },
+		{ 3487, 147 }, // Ellerslie
+		{ 3492, 146 },
+		{ 3607, 145 }, // Greenlane
+		{ 3612, 144 },
+		{ 3729, 143 }, // Remuera
+		{ 3739, 142 },
+		{ 3794, 141 },
+		{ 3911, 139 }, // Newmarket (+141)
+		{ 3965, 138 }, // Newmarket Triangle South:West
+		{ 3987, 137 },
+		{ 4020, 137 },
+		{ 4097, 136 }, // Grafton
+		{ 4120, 135 },
+		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
+		{ 4195, 308 },
+		{ 4349, 309 }, // Karanga-a-Hape
+		{ 4370, 310 },
+		{ 4532, 311 }, // Te Waihorotiu
+		{ 4559, 312 },
+		{ 4620, 313 },
+		{ 4745, 314 }, // Waitematā (+316)
+		{ 4788, 316 },
+		{ 4835, 317 },
+		{ 4894, 318 },
+		{ 4933, 319 }, // Quay Park Triangle South:West
+		{ 4999, 301 },
+		{ 5127, 302 }, // Parnell
+		{ 5146, 303 },
+		{ 5221, 303 },
+		{ 5267, 304 }, // Newmarket Triangle North:South
+		{ 5280, 139 }, // Newmarket (+141)
+		{ 5580, 0 },
 	};
 };
 
 
-class S_C_Stop_Pattern_24 : public TrainRoute {
+class S_C_Stop_Pattern_25 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -4257,10 +4492,10 @@ class S_C_Stop_Pattern_24 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 606, 199 },
 		{ 696, 198 },
-		{ 802, 197 },
-		{ 843, 196 },
-		{ 881, 195 }, // Ngākōroa
-		{ 888, 194 },
+		{ 776, 197 },
+		{ 825, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 912, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -4291,7 +4526,7 @@ class S_C_Stop_Pattern_24 : public TrainRoute {
 		{ 2990, 161 }, // Otahuhu (+161)
 		{ 3074, 159 },
 		{ 3144, 158 },
-		{ 3213, 157 },
+		{ 3237, 157 },
 		{ 3339, 156 },
 		{ 3420, 149 }, // Penrose
 		{ 3494, 148 },
@@ -4304,7 +4539,7 @@ class S_C_Stop_Pattern_24 : public TrainRoute {
 		{ 4034, 141 },
 		{ 4153, 140 }, // Newmarket (+141)
 		{ 4222, 138 }, // Newmarket Triangle South:West
-		{ 4236, 137 },
+		{ 4249, 137 },
 		{ 4290, 137 },
 		{ 4367, 136 }, // Grafton
 		{ 4390, 135 },
@@ -4316,96 +4551,6 @@ class S_C_Stop_Pattern_24 : public TrainRoute {
 		{ 4799, 312 },
 		{ 4830, 313 },
 		{ 5130, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_25 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			54390
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 205 }, // Pukekohe (+206)
-		{ 329, 204 },
-		{ 390, 203 },
-		{ 433, 202 },
-		{ 458, 201 },
-		{ 540, 200 }, // Paerātā
-		{ 606, 199 },
-		{ 696, 198 },
-		{ 802, 197 },
-		{ 843, 196 },
-		{ 881, 195 }, // Ngākōroa
-		{ 888, 194 },
-		{ 1020, 193 }, // Drury
-		{ 1086, 192 },
-		{ 1149, 191 },
-		{ 1196, 190 },
-		{ 1241, 189 },
-		{ 1312, 187 }, // Papakura (+189)
-		{ 1386, 185 },
-		{ 1460, 184 },
-		{ 1502, 183 },
-		{ 1560, 182 }, // Takaanini
-		{ 1627, 181 },
-		{ 1680, 180 }, // Te Mahia
-		{ 1757, 179 },
-		{ 1860, 178 }, // Manurewa
-		{ 1926, 177 },
-		{ 1972, 176 },
-		{ 2040, 175 }, // Homai
-		{ 2127, 173 },
-		{ 2330, 171 }, // Wiri Depot Platform
-		{ 2425, 170 },
-		{ 2520, 169 }, // Puhinui (+169)
-		{ 2586, 167 },
-		{ 2640, 166 }, // Papatoetoe
-		{ 2712, 165 },
-		{ 2820, 164 }, // Middlemore
-		{ 2889, 163 },
-		{ 2924, 162 },
-		{ 2990, 161 }, // Otahuhu (+161)
-		{ 3074, 159 },
-		{ 3144, 158 },
-		{ 3213, 157 },
-		{ 3339, 156 },
-		{ 3420, 149 }, // Penrose
-		{ 3494, 148 },
-		{ 3727, 147 }, // Ellerslie
-		{ 3732, 146 },
-		{ 3847, 145 }, // Greenlane
-		{ 3852, 144 },
-		{ 3969, 143 }, // Remuera
-		{ 3979, 142 },
-		{ 4034, 141 },
-		{ 4151, 140 }, // Newmarket (+141)
-		{ 4205, 138 }, // Newmarket Triangle South:West
-		{ 4216, 137 },
-		{ 4260, 137 },
-		{ 4337, 136 }, // Grafton
-		{ 4360, 135 },
-		{ 4417, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4435, 308 },
-		{ 4589, 309 }, // Karanga-a-Hape
-		{ 4610, 310 },
-		{ 4756, 311 }, // Te Waihorotiu
-		{ 4769, 312 },
-		{ 4800, 313 },
-		{ 5100, 0 },
 	};
 };
 
@@ -4435,7 +4580,7 @@ class S_C_Stop_Pattern_26 : public TrainRoute {
 		{ 489, 178 }, // Manurewa
 		{ 497, 179 },
 		{ 540, 180 }, // Te Mahia
-		{ 613, 181 },
+		{ 614, 181 },
 		{ 720, 182 }, // Takaanini
 		{ 786, 183 },
 		{ 845, 184 },
@@ -4447,17 +4592,17 @@ class S_C_Stop_Pattern_26 : public TrainRoute {
 		{ 1197, 192 },
 		{ 1260, 193 }, // Drury
 		{ 1329, 194 },
-		{ 1477, 195 }, // Ngākōroa
-		{ 1486, 196 },
-		{ 1536, 197 },
-		{ 1577, 198 },
+		{ 1452, 195 }, // Ngākōroa
+		{ 1495, 196 },
+		{ 1553, 197 },
+		{ 1613, 198 },
 		{ 1702, 199 },
 		{ 1800, 200 }, // Paerātā
-		{ 1872, 201 },
-		{ 1999, 202 },
-		{ 2033, 203 },
-		{ 2096, 204 },
-		{ 2190, 206 }, // Pukekohe (+206)
+		{ 1869, 201 },
+		{ 2000, 202 },
+		{ 2035, 203 },
+		{ 2111, 204 },
+		{ 2194, 206 }, // Pukekohe (+206)
 		{ 2520, 0 },
 	};
 };
@@ -4475,81 +4620,91 @@ class S_C_Stop_Pattern_27 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			58230
+			65190
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 315 }, // Waitematā (+316)
-		{ 317, 313 },
-		{ 364, 312 },
-		{ 420, 311 }, // Te Waihorotiu
-		{ 497, 310 },
-		{ 586, 309 }, // Karanga-a-Hape
-		{ 600, 308 },
-		{ 754, 306 }, // 307 Maungawhau Triangle North:East
-		{ 773, 135 },
-		{ 840, 136 }, // Grafton
-		{ 920, 137 },
-		{ 940, 137 },
-		{ 980, 138 }, // Newmarket Triangle South:West
-		{ 1000, 139 }, // Newmarket (+141)
-		{ 1098, 141 },
-		{ 1154, 142 },
-		{ 1268, 143 }, // Remuera
-		{ 1277, 144 },
-		{ 1447, 145 }, // Greenlane
-		{ 1454, 146 },
-		{ 1566, 147 }, // Ellerslie
-		{ 1570, 148 },
-		{ 1705, 149 }, // Penrose
-		{ 1714, 156 },
-		{ 1791, 157 },
-		{ 1918, 158 },
-		{ 1997, 159 },
-		{ 2125, 161 }, // Otahuhu (+161)
-		{ 2144, 162 },
-		{ 2207, 163 },
-		{ 2290, 164 }, // Middlemore
-		{ 2297, 165 },
-		{ 2413, 166 }, // Papatoetoe
-		{ 2420, 167 },
-		{ 2571, 169 }, // Puhinui (+169)
-		{ 2582, 170 },
-		{ 2664, 171 }, // Wiri Depot Platform
-		{ 2745, 173 },
-		{ 2957, 175 }, // Homai
-		{ 2968, 176 },
-		{ 3038, 177 },
-		{ 3144, 178 }, // Manurewa
-		{ 3153, 179 },
-		{ 3268, 180 }, // Te Mahia
-		{ 3281, 181 },
-		{ 3439, 182 }, // Takaanini
-		{ 3445, 183 },
-		{ 3506, 184 },
-		{ 3554, 185 },
-		{ 3682, 187 }, // Papakura (+189)
-		{ 3703, 189 },
-		{ 3772, 190 },
-		{ 3813, 191 },
-		{ 3860, 192 },
-		{ 3989, 193 }, // Drury
-		{ 3998, 194 },
-		{ 4144, 195 }, // Ngākōroa
-		{ 4153, 196 },
-		{ 4202, 197 },
-		{ 4243, 198 },
-		{ 4366, 199 },
-		{ 4523, 200 }, // Paerātā
-		{ 4535, 201 },
-		{ 4662, 202 },
-		{ 4696, 203 },
-		{ 4759, 204 },
-		{ 4853, 206 }, // Pukekohe (+206)
-		{ 5160, 0 },
+		{ 0, 140 }, // Newmarket (+141)
+		{ 336, 304 }, // Newmarket Triangle North:South
+		{ 375, 303 },
+		{ 430, 303 },
+		{ 540, 302 }, // Parnell
+		{ 628, 301 },
+		{ 813, 319 }, // Quay Park Triangle South:West
+		{ 847, 318 },
+		{ 871, 317 },
+		{ 931, 316 },
+		{ 1020, 315 }, // Waitematā (+316)
+		{ 1094, 313 },
+		{ 1144, 312 },
+		{ 1200, 311 }, // Te Waihorotiu
+		{ 1277, 310 },
+		{ 1366, 309 }, // Karanga-a-Hape
+		{ 1380, 308 },
+		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
+		{ 1553, 135 },
+		{ 1620, 136 }, // Grafton
+		{ 1700, 137 },
+		{ 1720, 137 },
+		{ 1750, 138 }, // Newmarket Triangle South:West
+		{ 1780, 140 }, // Newmarket (+141)
+		{ 1878, 141 },
+		{ 1934, 142 },
+		{ 2048, 143 }, // Remuera
+		{ 2057, 144 },
+		{ 2227, 145 }, // Greenlane
+		{ 2234, 146 },
+		{ 2346, 147 }, // Ellerslie
+		{ 2350, 148 },
+		{ 2485, 149 }, // Penrose
+		{ 2494, 156 },
+		{ 2571, 157 },
+		{ 2681, 158 },
+		{ 2777, 159 },
+		{ 2905, 161 }, // Otahuhu (+161)
+		{ 2924, 162 },
+		{ 2987, 163 },
+		{ 3070, 164 }, // Middlemore
+		{ 3077, 165 },
+		{ 3193, 166 }, // Papatoetoe
+		{ 3200, 167 },
+		{ 3351, 169 }, // Puhinui (+169)
+		{ 3362, 170 },
+		{ 3444, 171 }, // Wiri Depot Platform
+		{ 3525, 173 },
+		{ 3737, 175 }, // Homai
+		{ 3748, 176 },
+		{ 3818, 177 },
+		{ 3924, 178 }, // Manurewa
+		{ 3933, 179 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
+		{ 4462, 187 }, // Papakura (+189)
+		{ 4483, 189 },
+		{ 4552, 190 },
+		{ 4593, 191 },
+		{ 4640, 192 },
+		{ 4769, 193 }, // Drury
+		{ 4778, 194 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
+		{ 5146, 199 },
+		{ 5303, 200 }, // Paerātā
+		{ 5312, 201 },
+		{ 5441, 202 },
+		{ 5475, 203 },
+		{ 5551, 204 },
+		{ 5633, 206 }, // Pukekohe (+206)
+		{ 5940, 0 },
 	};
 };
 
@@ -4566,80 +4721,91 @@ class S_C_Stop_Pattern_28 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			63390
+			77790
 		};
 		return startTimes;
 	}
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 205 }, // Pukekohe (+206)
-		{ 331, 204 },
-		{ 390, 203 },
-		{ 437, 202 },
-		{ 457, 201 },
-		{ 540, 200 }, // Paerātā
-		{ 610, 199 },
-		{ 699, 198 },
-		{ 805, 197 },
-		{ 845, 196 },
-		{ 883, 195 }, // Ngākōroa
-		{ 890, 194 },
-		{ 1020, 193 }, // Drury
-		{ 1088, 192 },
-		{ 1151, 191 },
-		{ 1197, 190 },
-		{ 1239, 189 },
-		{ 1311, 187 }, // Papakura (+189)
-		{ 1385, 185 },
-		{ 1459, 184 },
-		{ 1502, 183 },
-		{ 1560, 182 }, // Takaanini
-		{ 1627, 181 },
-		{ 1680, 180 }, // Te Mahia
-		{ 1757, 179 },
-		{ 1860, 178 }, // Manurewa
-		{ 1926, 177 },
-		{ 1972, 176 },
-		{ 2040, 175 }, // Homai
-		{ 2127, 173 },
-		{ 2330, 171 }, // Wiri Depot Platform
-		{ 2425, 170 },
-		{ 2520, 169 }, // Puhinui (+169)
-		{ 2586, 167 },
-		{ 2640, 166 }, // Papatoetoe
-		{ 2712, 165 },
-		{ 2820, 164 }, // Middlemore
-		{ 2889, 163 },
+		{ 0, 140 }, // Newmarket (+141)
+		{ 336, 304 }, // Newmarket Triangle North:South
+		{ 375, 303 },
+		{ 430, 303 },
+		{ 540, 302 }, // Parnell
+		{ 628, 301 },
+		{ 813, 319 }, // Quay Park Triangle South:West
+		{ 847, 318 },
+		{ 871, 317 },
+		{ 931, 316 },
+		{ 1020, 314 }, // Waitematā (+316)
+		{ 1094, 313 },
+		{ 1144, 312 },
+		{ 1200, 311 }, // Te Waihorotiu
+		{ 1277, 310 },
+		{ 1366, 309 }, // Karanga-a-Hape
+		{ 1380, 308 },
+		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
+		{ 1553, 135 },
+		{ 1620, 136 }, // Grafton
+		{ 1700, 137 },
+		{ 1720, 137 },
+		{ 1750, 138 }, // Newmarket Triangle South:West
+		{ 1780, 140 }, // Newmarket (+141)
+		{ 1878, 141 },
+		{ 1934, 142 },
+		{ 2048, 143 }, // Remuera
+		{ 2057, 144 },
+		{ 2227, 145 }, // Greenlane
+		{ 2234, 146 },
+		{ 2346, 147 }, // Ellerslie
+		{ 2350, 148 },
+		{ 2485, 149 }, // Penrose
+		{ 2494, 156 },
+		{ 2571, 157 },
+		{ 2681, 158 },
+		{ 2777, 159 },
+		{ 2905, 161 }, // Otahuhu (+161)
 		{ 2924, 162 },
-		{ 2990, 161 }, // Otahuhu (+161)
-		{ 3074, 159 },
-		{ 3144, 158 },
-		{ 3213, 157 },
-		{ 3339, 156 },
-		{ 3420, 149 }, // Penrose
-		{ 3494, 148 },
-		{ 3727, 147 }, // Ellerslie
-		{ 3732, 146 },
-		{ 3847, 145 }, // Greenlane
-		{ 3852, 144 },
-		{ 3969, 143 }, // Remuera
-		{ 3979, 142 },
-		{ 4034, 141 },
-		{ 4151, 140 }, // Newmarket (+141)
-		{ 4205, 138 }, // Newmarket Triangle South:West
-		{ 4216, 137 },
-		{ 4260, 137 },
-		{ 4337, 136 }, // Grafton
-		{ 4360, 135 },
-		{ 4417, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4435, 308 },
-		{ 4589, 309 }, // Karanga-a-Hape
-		{ 4610, 310 },
-		{ 4756, 311 }, // Te Waihorotiu
-		{ 4769, 312 },
-		{ 4800, 313 },
-		{ 5100, 0 },
+		{ 2987, 163 },
+		{ 3070, 164 }, // Middlemore
+		{ 3077, 165 },
+		{ 3193, 166 }, // Papatoetoe
+		{ 3200, 167 },
+		{ 3351, 169 }, // Puhinui (+169)
+		{ 3362, 170 },
+		{ 3444, 171 }, // Wiri Depot Platform
+		{ 3525, 173 },
+		{ 3737, 175 }, // Homai
+		{ 3748, 176 },
+		{ 3818, 177 },
+		{ 3924, 178 }, // Manurewa
+		{ 3933, 179 },
+		{ 4050, 180 }, // Te Mahia
+		{ 4065, 181 },
+		{ 4224, 182 }, // Takaanini
+		{ 4230, 183 },
+		{ 4289, 184 },
+		{ 4336, 185 },
+		{ 4462, 187 }, // Papakura (+189)
+		{ 4483, 189 },
+		{ 4552, 190 },
+		{ 4593, 191 },
+		{ 4640, 192 },
+		{ 4769, 193 }, // Drury
+		{ 4778, 194 },
+		{ 4899, 195 }, // Ngākōroa
+		{ 4942, 196 },
+		{ 4999, 197 },
+		{ 5058, 198 },
+		{ 5146, 199 },
+		{ 5303, 200 }, // Paerātā
+		{ 5315, 201 },
+		{ 5442, 202 },
+		{ 5477, 203 },
+		{ 5545, 204 },
+		{ 5634, 206 }, // Pukekohe (+206)
+		{ 5940, 0 },
 	};
 };
 
@@ -4656,7 +4822,7 @@ class S_C_Stop_Pattern_29 : public TrainRoute {
 
 	RouteSpan<uint32_t> getStartTimes() const override {
 		static constexpr uint32_t startTimes[] = {
-			63990
+			79290
 		};
 		return startTimes;
 	}
@@ -4671,10 +4837,10 @@ class S_C_Stop_Pattern_29 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 609, 199 },
 		{ 698, 198 },
-		{ 804, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 777, 197 },
+		{ 826, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1088, 192 },
 		{ 1151, 191 },
@@ -4702,10 +4868,10 @@ class S_C_Stop_Pattern_29 : public TrainRoute {
 		{ 2700, 164 }, // Middlemore
 		{ 2769, 163 },
 		{ 2804, 162 },
-		{ 2870, 160 }, // Otahuhu (+161)
+		{ 2870, 161 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -4713,438 +4879,15 @@ class S_C_Stop_Pattern_29 : public TrainRoute {
 		{ 3492, 146 },
 		{ 3607, 145 }, // Greenlane
 		{ 3612, 144 },
-		{ 3729, 143 }, // Remuera
-		{ 3739, 142 },
-		{ 3794, 141 },
-		{ 3911, 139 }, // Newmarket (+141)
-		{ 3965, 138 }, // Newmarket Triangle South:West
-		{ 3976, 137 },
-		{ 4020, 137 },
-		{ 4097, 136 }, // Grafton
-		{ 4120, 135 },
-		{ 4177, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4195, 308 },
-		{ 4349, 309 }, // Karanga-a-Hape
-		{ 4370, 310 },
-		{ 4529, 311 }, // Te Waihorotiu
-		{ 4553, 312 },
-		{ 4608, 313 },
-		{ 4727, 314 }, // Waitematā (+316)
-		{ 4773, 317 }, // 318 (+317)
-		{ 4885, 318 },
-		{ 4906, 319 }, // Quay Park Triangle South:West
-		{ 4948, 301 },
-		{ 5127, 302 }, // Parnell
-		{ 5146, 303 },
-		{ 5221, 303 },
-		{ 5267, 304 }, // Newmarket Triangle North:South
-		{ 5280, 139 }, // Newmarket (+141)
-		{ 5580, 0 },
+		{ 3725, 143 }, // Remuera
+		{ 3729, 142 },
+		{ 3757, 141 },
+		{ 4080, 0 },
 	};
 };
 
 
 class S_C_Stop_Pattern_30 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			72390
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 140 }, // Newmarket (+141)
-		{ 336, 304 }, // Newmarket Triangle North:South
-		{ 375, 303 },
-		{ 430, 303 },
-		{ 540, 302 }, // Parnell
-		{ 628, 301 },
-		{ 813, 319 }, // Quay Park Triangle South:West
-		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 314 }, // Waitematā (+316)
-		{ 1094, 313 },
-		{ 1144, 312 },
-		{ 1200, 311 }, // Te Waihorotiu
-		{ 1277, 310 },
-		{ 1366, 309 }, // Karanga-a-Hape
-		{ 1380, 308 },
-		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
-		{ 1553, 135 },
-		{ 1620, 136 }, // Grafton
-		{ 1700, 137 },
-		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
-		{ 1780, 140 }, // Newmarket (+141)
-		{ 1878, 141 },
-		{ 1934, 142 },
-		{ 2048, 143 }, // Remuera
-		{ 2057, 144 },
-		{ 2227, 145 }, // Greenlane
-		{ 2234, 146 },
-		{ 2346, 147 }, // Ellerslie
-		{ 2350, 148 },
-		{ 2485, 149 }, // Penrose
-		{ 2494, 156 },
-		{ 2571, 157 },
-		{ 2698, 158 },
-		{ 2777, 159 },
-		{ 2905, 161 }, // Otahuhu (+161)
-		{ 2924, 162 },
-		{ 2987, 163 },
-		{ 3070, 164 }, // Middlemore
-		{ 3077, 165 },
-		{ 3193, 166 }, // Papatoetoe
-		{ 3200, 167 },
-		{ 3351, 169 }, // Puhinui (+169)
-		{ 3362, 170 },
-		{ 3444, 171 }, // Wiri Depot Platform
-		{ 3525, 173 },
-		{ 3737, 175 }, // Homai
-		{ 3748, 176 },
-		{ 3818, 177 },
-		{ 3924, 178 }, // Manurewa
-		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
-		{ 4462, 187 }, // Papakura (+189)
-		{ 4483, 189 },
-		{ 4552, 190 },
-		{ 4593, 191 },
-		{ 4640, 192 },
-		{ 4769, 193 }, // Drury
-		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
-		{ 5146, 199 },
-		{ 5302, 200 }, // Paerātā
-		{ 5314, 201 },
-		{ 5436, 202 },
-		{ 5478, 203 },
-		{ 5538, 204 },
-		{ 5631, 206 }, // Pukekohe (+206)
-		{ 5940, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_31 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			74190
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 140 }, // Newmarket (+141)
-		{ 336, 304 }, // Newmarket Triangle North:South
-		{ 375, 303 },
-		{ 430, 303 },
-		{ 540, 302 }, // Parnell
-		{ 628, 301 },
-		{ 813, 319 }, // Quay Park Triangle South:West
-		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 314 }, // Waitematā (+316)
-		{ 1094, 313 },
-		{ 1144, 312 },
-		{ 1200, 311 }, // Te Waihorotiu
-		{ 1277, 310 },
-		{ 1366, 309 }, // Karanga-a-Hape
-		{ 1380, 308 },
-		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
-		{ 1553, 135 },
-		{ 1620, 136 }, // Grafton
-		{ 1700, 137 },
-		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
-		{ 1780, 140 }, // Newmarket (+141)
-		{ 1878, 141 },
-		{ 1934, 142 },
-		{ 2048, 143 }, // Remuera
-		{ 2057, 144 },
-		{ 2227, 145 }, // Greenlane
-		{ 2234, 146 },
-		{ 2346, 147 }, // Ellerslie
-		{ 2350, 148 },
-		{ 2485, 149 }, // Penrose
-		{ 2494, 156 },
-		{ 2571, 157 },
-		{ 2698, 158 },
-		{ 2777, 159 },
-		{ 2905, 160 }, // Otahuhu (+161)
-		{ 2924, 162 },
-		{ 2987, 163 },
-		{ 3070, 164 }, // Middlemore
-		{ 3077, 165 },
-		{ 3193, 166 }, // Papatoetoe
-		{ 3200, 167 },
-		{ 3351, 169 }, // Puhinui (+169)
-		{ 3362, 170 },
-		{ 3444, 171 }, // Wiri Depot Platform
-		{ 3525, 173 },
-		{ 3737, 175 }, // Homai
-		{ 3748, 176 },
-		{ 3818, 177 },
-		{ 3924, 178 }, // Manurewa
-		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
-		{ 4462, 187 }, // Papakura (+189)
-		{ 4483, 189 },
-		{ 4552, 190 },
-		{ 4593, 191 },
-		{ 4640, 192 },
-		{ 4769, 193 }, // Drury
-		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
-		{ 5146, 199 },
-		{ 5302, 200 }, // Paerātā
-		{ 5314, 201 },
-		{ 5436, 202 },
-		{ 5478, 203 },
-		{ 5538, 204 },
-		{ 5631, 206 }, // Pukekohe (+206)
-		{ 5940, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_32 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			77790
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 140 }, // Newmarket (+141)
-		{ 336, 304 }, // Newmarket Triangle North:South
-		{ 375, 303 },
-		{ 430, 303 },
-		{ 540, 302 }, // Parnell
-		{ 628, 301 },
-		{ 813, 319 }, // Quay Park Triangle South:West
-		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 314 }, // Waitematā (+316)
-		{ 1094, 313 },
-		{ 1144, 312 },
-		{ 1200, 311 }, // Te Waihorotiu
-		{ 1277, 310 },
-		{ 1366, 309 }, // Karanga-a-Hape
-		{ 1380, 308 },
-		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
-		{ 1553, 135 },
-		{ 1620, 136 }, // Grafton
-		{ 1700, 137 },
-		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
-		{ 1780, 140 }, // Newmarket (+141)
-		{ 1878, 141 },
-		{ 1934, 142 },
-		{ 2048, 143 }, // Remuera
-		{ 2057, 144 },
-		{ 2227, 145 }, // Greenlane
-		{ 2234, 146 },
-		{ 2346, 147 }, // Ellerslie
-		{ 2350, 148 },
-		{ 2485, 149 }, // Penrose
-		{ 2494, 156 },
-		{ 2571, 157 },
-		{ 2698, 158 },
-		{ 2777, 159 },
-		{ 2905, 161 }, // Otahuhu (+161)
-		{ 2924, 162 },
-		{ 2987, 163 },
-		{ 3070, 164 }, // Middlemore
-		{ 3077, 165 },
-		{ 3193, 166 }, // Papatoetoe
-		{ 3200, 167 },
-		{ 3351, 169 }, // Puhinui (+169)
-		{ 3362, 170 },
-		{ 3444, 171 }, // Wiri Depot Platform
-		{ 3525, 173 },
-		{ 3737, 175 }, // Homai
-		{ 3748, 176 },
-		{ 3818, 177 },
-		{ 3924, 178 }, // Manurewa
-		{ 3933, 179 },
-		{ 4048, 180 }, // Te Mahia
-		{ 4061, 181 },
-		{ 4219, 182 }, // Takaanini
-		{ 4225, 183 },
-		{ 4286, 184 },
-		{ 4334, 185 },
-		{ 4462, 187 }, // Papakura (+189)
-		{ 4483, 189 },
-		{ 4552, 190 },
-		{ 4593, 191 },
-		{ 4640, 192 },
-		{ 4769, 193 }, // Drury
-		{ 4778, 194 },
-		{ 4924, 195 }, // Ngākōroa
-		{ 4933, 196 },
-		{ 4982, 197 },
-		{ 5023, 198 },
-		{ 5146, 199 },
-		{ 5303, 200 }, // Paerātā
-		{ 5315, 201 },
-		{ 5442, 202 },
-		{ 5477, 203 },
-		{ 5545, 204 },
-		{ 5634, 206 }, // Pukekohe (+206)
-		{ 5940, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_33 : public TrainRoute {
-  public:
-	RouteSpan<TimetableEntry> getEntries() const override {
-		return timetable;
-	}
-
-	CRGB getColor() const override {
-		return CRGB(255, 0, 0);
-	}
-
-	RouteSpan<uint32_t> getStartTimes() const override {
-		static constexpr uint32_t startTimes[] = {
-			79290
-		};
-		return startTimes;
-	}
-
-  private:
-	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 206 }, // Pukekohe (+206)
-		{ 333, 204 },
-		{ 403, 203 },
-		{ 452, 202 },
-		{ 476, 201 },
-		{ 575, 200 }, // Paerātā
-		{ 643, 199 },
-		{ 726, 198 },
-		{ 824, 197 },
-		{ 862, 196 },
-		{ 897, 195 }, // Ngākōroa
-		{ 904, 194 },
-		{ 1025, 193 }, // Drury
-		{ 1091, 192 },
-		{ 1157, 191 },
-		{ 1206, 190 },
-		{ 1253, 189 },
-		{ 1327, 187 }, // Papakura (+189)
-		{ 1401, 185 },
-		{ 1473, 184 },
-		{ 1514, 183 },
-		{ 1570, 182 }, // Takaanini
-		{ 1638, 181 },
-		{ 1705, 180 }, // Te Mahia
-		{ 1780, 179 },
-		{ 1870, 178 }, // Manurewa
-		{ 1935, 177 },
-		{ 1977, 176 },
-		{ 2040, 175 }, // Homai
-		{ 2120, 173 },
-		{ 2267, 171 }, // Wiri Depot Platform
-		{ 2336, 170 },
-		{ 2405, 169 }, // Puhinui (+169)
-		{ 2473, 167 },
-		{ 2545, 166 }, // Papatoetoe
-		{ 2616, 165 },
-		{ 2715, 164 }, // Middlemore
-		{ 2784, 163 },
-		{ 2815, 162 },
-		{ 2876, 161 }, // Otahuhu (+161)
-		{ 2956, 159 },
-		{ 3009, 158 },
-		{ 3062, 157 },
-		{ 3158, 156 },
-		{ 3220, 149 }, // Penrose
-		{ 3291, 148 },
-		{ 3500, 147 }, // Ellerslie
-		{ 3507, 146 },
-		{ 3639, 145 }, // Greenlane
-		{ 3646, 144 },
-		{ 3779, 143 }, // Remuera
-		{ 3788, 142 },
-		{ 3841, 141 },
-		{ 3955, 139 }, // Newmarket (+141)
-		{ 4008, 138 }, // Newmarket Triangle South:West
-		{ 4018, 137 },
-		{ 4060, 137 },
-		{ 4139, 136 }, // Grafton
-		{ 4164, 135 },
-		{ 4225, 306 }, // 307 Maungawhau Triangle North:East
-		{ 4245, 308 },
-		{ 4403, 309 }, // Karanga-a-Hape
-		{ 4423, 310 },
-		{ 4575, 311 }, // Te Waihorotiu
-		{ 4596, 312 },
-		{ 4644, 313 },
-		{ 4746, 314 }, // Waitematā (+316)
-		{ 4777, 317 }, // 318 (+317)
-		{ 4852, 318 },
-		{ 4865, 319 }, // Quay Park Triangle South:West
-		{ 4894, 301 },
-		{ 5030, 302 }, // Parnell
-		{ 5040, 303 },
-		{ 5082, 303 },
-		{ 5108, 304 }, // Newmarket Triangle North:South
-		{ 5115, 139 }, // Newmarket (+141)
-		{ 5415, 0 },
-	};
-};
-
-
-class S_C_Stop_Pattern_34 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -5171,10 +4914,10 @@ class S_C_Stop_Pattern_34 : public TrainRoute {
 		{ 540, 200 }, // Paerātā
 		{ 609, 199 },
 		{ 698, 198 },
-		{ 804, 197 },
-		{ 844, 196 },
-		{ 882, 195 }, // Ngākōroa
-		{ 889, 194 },
+		{ 777, 197 },
+		{ 826, 196 },
+		{ 874, 195 }, // Ngākōroa
+		{ 913, 194 },
 		{ 1020, 193 }, // Drury
 		{ 1086, 192 },
 		{ 1149, 191 },
@@ -5205,7 +4948,7 @@ class S_C_Stop_Pattern_34 : public TrainRoute {
 		{ 2870, 161 }, // Otahuhu (+161)
 		{ 2949, 159 },
 		{ 2996, 158 },
-		{ 3042, 157 },
+		{ 3058, 157 },
 		{ 3126, 156 },
 		{ 3180, 149 }, // Penrose
 		{ 3254, 148 },
@@ -5221,7 +4964,7 @@ class S_C_Stop_Pattern_34 : public TrainRoute {
 };
 
 
-class S_C_Stop_Pattern_35 : public TrainRoute {
+class S_C_Stop_Pattern_31 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -5245,50 +4988,143 @@ class S_C_Stop_Pattern_35 : public TrainRoute {
 		{ 375, 303 },
 		{ 430, 303 },
 		{ 540, 302 }, // Parnell
-		{ 628, 301 },
-		{ 813, 319 }, // Quay Park Triangle South:West
-		{ 847, 318 },
-		{ 871, 316 }, // 318 (+317)
-		{ 1020, 314 }, // Waitematā (+316)
-		{ 1094, 313 },
-		{ 1144, 312 },
+		{ 636, 301 },
+		{ 803, 319 }, // Quay Park Triangle South:West
+		{ 826, 318 },
+		{ 900, 317 },
+		{ 927, 316 },
+		{ 997, 314 }, // Waitematā (+316)
+		{ 1096, 313 },
+		{ 1148, 312 },
 		{ 1200, 311 }, // Te Waihorotiu
-		{ 1277, 310 },
-		{ 1366, 309 }, // Karanga-a-Hape
-		{ 1380, 308 },
-		{ 1534, 306 }, // 307 Maungawhau Triangle North:East
-		{ 1553, 135 },
-		{ 1620, 136 }, // Grafton
-		{ 1700, 137 },
-		{ 1720, 137 },
-		{ 1760, 138 }, // Newmarket Triangle South:West
-		{ 1780, 140 }, // Newmarket (+141)
-		{ 1878, 141 },
-		{ 1934, 142 },
-		{ 2048, 143 }, // Remuera
-		{ 2057, 144 },
-		{ 2227, 145 }, // Greenlane
-		{ 2234, 146 },
-		{ 2346, 147 }, // Ellerslie
-		{ 2350, 148 },
-		{ 2485, 149 }, // Penrose
-		{ 2494, 156 },
-		{ 2571, 157 },
-		{ 2698, 158 },
-		{ 2777, 159 },
-		{ 2905, 161 }, // Otahuhu (+161)
-		{ 2924, 162 },
-		{ 2987, 163 },
-		{ 3070, 164 }, // Middlemore
-		{ 3077, 165 },
-		{ 3193, 166 }, // Papatoetoe
-		{ 3200, 167 },
-		{ 3540, 0 },
+		{ 1279, 310 },
+		{ 1440, 309 }, // Karanga-a-Hape
+		{ 1515, 308 },
+		{ 1620, 0 },
 	};
 };
 
 
-class S_C_Stop_Pattern_36 : public TrainRoute {
+class S_C_Stop_Pattern_32 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			82890
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 140 }, // Newmarket (+141)
+		{ 321, 304 }, // Newmarket Triangle North:South
+		{ 336, 303 },
+		{ 361, 303 },
+		{ 420, 302 }, // Parnell
+		{ 505, 301 },
+		{ 625, 319 }, // Quay Park Triangle South:West
+		{ 641, 318 },
+		{ 695, 317 },
+		{ 713, 316 },
+		{ 764, 315 }, // Waitematā (+316)
+		{ 856, 313 },
+		{ 908, 312 },
+		{ 960, 311 }, // Te Waihorotiu
+		{ 1026, 310 },
+		{ 1080, 309 }, // Karanga-a-Hape
+		{ 1147, 308 },
+		{ 1200, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_33 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			82950
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 140 }, // Newmarket (+141)
+		{ 328, 141 },
+		{ 374, 142 },
+		{ 488, 143 }, // Remuera
+		{ 500, 144 },
+		{ 667, 145 }, // Greenlane
+		{ 674, 146 },
+		{ 786, 147 }, // Ellerslie
+		{ 790, 148 },
+		{ 930, 156 },
+		{ 1003, 157 },
+		{ 1116, 158 },
+		{ 1202, 159 },
+		{ 1560, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_34 : public TrainRoute {
+  public:
+	RouteSpan<TimetableEntry> getEntries() const override {
+		return timetable;
+	}
+
+	CRGB getColor() const override {
+		return CRGB(255, 0, 0);
+	}
+
+	RouteSpan<uint32_t> getStartTimes() const override {
+		static constexpr uint32_t startTimes[] = {
+			83202
+		};
+		return startTimes;
+	}
+
+  private:
+	static inline constexpr TimetableEntry timetable[] = {
+		{ 0, 308 },
+		{ 348, 309 }, // Karanga-a-Hape
+		{ 425, 310 },
+		{ 517, 311 }, // Te Waihorotiu
+		{ 601, 312 },
+		{ 663, 313 },
+		{ 708, 314 }, // Waitematā (+316)
+		{ 798, 316 },
+		{ 830, 317 },
+		{ 871, 318 },
+		{ 898, 319 }, // Quay Park Triangle South:West
+		{ 943, 301 },
+		{ 1008, 302 }, // Parnell
+		{ 1081, 303 },
+		{ 1131, 303 },
+		{ 1163, 304 }, // Newmarket Triangle North:South
+		{ 1171, 140 }, // Newmarket (+141)
+		{ 1488, 0 },
+	};
+};
+
+
+class S_C_Stop_Pattern_35 : public TrainRoute {
   public:
 	RouteSpan<TimetableEntry> getEntries() const override {
 		return timetable;
@@ -5307,7 +5143,7 @@ class S_C_Stop_Pattern_36 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 139 }, // Newmarket (+141)
+		{ 0, 140 }, // Newmarket (+141)
 		{ 314, 141 },
 		{ 337, 142 },
 		{ 428, 143 }, // Remuera
@@ -5318,7 +5154,7 @@ class S_C_Stop_Pattern_36 : public TrainRoute {
 		{ 740, 148 },
 		{ 915, 156 },
 		{ 951, 157 },
-		{ 1015, 158 },
+		{ 1008, 158 },
 		{ 1051, 159 },
 		{ 1380, 0 },
 	};
@@ -5347,14 +5183,14 @@ static const E_W_Stop_Pattern_19 inst_E_W_Stop_Pattern_19;
 static const E_W_Stop_Pattern_20 inst_E_W_Stop_Pattern_20;
 static const E_W_Stop_Pattern_21 inst_E_W_Stop_Pattern_21;
 static const E_W_Stop_Pattern_22 inst_E_W_Stop_Pattern_22;
+static const E_W_Stop_Pattern_23 inst_E_W_Stop_Pattern_23;
+static const E_W_Stop_Pattern_24 inst_E_W_Stop_Pattern_24;
 static const O_W_Stop_Pattern_1 inst_O_W_Stop_Pattern_1;
 static const O_W_Stop_Pattern_2 inst_O_W_Stop_Pattern_2;
 static const O_W_Stop_Pattern_3 inst_O_W_Stop_Pattern_3;
 static const O_W_Stop_Pattern_4 inst_O_W_Stop_Pattern_4;
 static const O_W_Stop_Pattern_5 inst_O_W_Stop_Pattern_5;
 static const O_W_Stop_Pattern_6 inst_O_W_Stop_Pattern_6;
-static const O_W_Stop_Pattern_7 inst_O_W_Stop_Pattern_7;
-static const O_W_Stop_Pattern_8 inst_O_W_Stop_Pattern_8;
 static const S_C_Stop_Pattern_1 inst_S_C_Stop_Pattern_1;
 static const S_C_Stop_Pattern_2 inst_S_C_Stop_Pattern_2;
 static const S_C_Stop_Pattern_3 inst_S_C_Stop_Pattern_3;
@@ -5390,7 +5226,6 @@ static const S_C_Stop_Pattern_32 inst_S_C_Stop_Pattern_32;
 static const S_C_Stop_Pattern_33 inst_S_C_Stop_Pattern_33;
 static const S_C_Stop_Pattern_34 inst_S_C_Stop_Pattern_34;
 static const S_C_Stop_Pattern_35 inst_S_C_Stop_Pattern_35;
-static const S_C_Stop_Pattern_36 inst_S_C_Stop_Pattern_36;
 
 // === Global List of Routes ===
 inline RouteSpan<const TrainRoute*> getAllRoutes() {
@@ -5417,14 +5252,14 @@ inline RouteSpan<const TrainRoute*> getAllRoutes() {
 		&inst_E_W_Stop_Pattern_20,
 		&inst_E_W_Stop_Pattern_21,
 		&inst_E_W_Stop_Pattern_22,
+		&inst_E_W_Stop_Pattern_23,
+		&inst_E_W_Stop_Pattern_24,
 		&inst_O_W_Stop_Pattern_1,
 		&inst_O_W_Stop_Pattern_2,
 		&inst_O_W_Stop_Pattern_3,
 		&inst_O_W_Stop_Pattern_4,
 		&inst_O_W_Stop_Pattern_5,
 		&inst_O_W_Stop_Pattern_6,
-		&inst_O_W_Stop_Pattern_7,
-		&inst_O_W_Stop_Pattern_8,
 		&inst_S_C_Stop_Pattern_1,
 		&inst_S_C_Stop_Pattern_2,
 		&inst_S_C_Stop_Pattern_3,
@@ -5459,8 +5294,7 @@ inline RouteSpan<const TrainRoute*> getAllRoutes() {
 		&inst_S_C_Stop_Pattern_32,
 		&inst_S_C_Stop_Pattern_33,
 		&inst_S_C_Stop_Pattern_34,
-		&inst_S_C_Stop_Pattern_35,
-		&inst_S_C_Stop_Pattern_36
+		&inst_S_C_Stop_Pattern_35
 	};
 	return routes;
 }

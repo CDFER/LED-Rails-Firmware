@@ -93,9 +93,38 @@ class NetworkManager {
 	void setSystemState(NetworkMode mode, bool statusLedsEnabled);
 
 	/**
+	 * @brief Turn the radio off and suspend fetching while this module is a child.
+	 * @param enabled True to power the WiFi radio down; false to resume normal networking.
+	 */
+	void setStandby(bool enabled);
+
+	/**
 	 * @brief Return a shared, thread-safe snapshot of the latest parsed map data.
 	 */
 	std::shared_ptr<MapData> getMapData();
+
+	/**
+	 * @brief Drop the current map so the display goes dark until a new one arrives.
+	 * Also forgets the fetch schedule, so the next map is accepted even if it is the same data.
+	 */
+	void clearMapData();
+
+	/**
+	 * @brief Record a map requested by a child module, or refresh an existing request.
+	 * @param haveMap False when the child has no copy yet, which moves the map to the front of the send order.
+	 * @return False when the table is full or the map key collides with a different map.
+	 */
+	bool requestRelayMap(const String& city, const String& version, bool haveMap);
+
+	/**
+	 * @brief Return the next requested map that has data. Maps a child still lacks come first, then the table is cycled.
+	 * @param cursor Scan position, advanced past the returned map.
+	 * @return True when a map was returned.
+	 */
+	bool nextRelayMap(uint8_t& cursor, uint16_t& key, uint8_t& revision, String& json);
+
+	/** @brief Parse map JSON received from a parent and publish it as the current map. */
+	time_t parseLedMapUpdateJson(const String& downloadedJson);
 
 	/**
 	 * @brief Return the latest connection status recorded by the network task.
@@ -126,29 +155,52 @@ class NetworkManager {
 	uint16_t wifiAttemptedMask = 0;                         ///< Credentials already tried in the current retry cycle.
 	TickType_t lastWiFiConnectAttempt = 0;                  ///< Tick count of the last connection attempt or scan.
 	std::atomic<bool> wifiReconnectRequested{ false };      ///< Requests a reconnect from a web API update.
+	std::atomic<bool> standby{ false };                     ///< True while the WiFi radio is off for child operation.
 
 	ImprovWiFi improvSerial;  ///< Improv WiFi serial provisioning instance.
 	AsyncWebServer server;    ///< Asynchronous configuration web server on port 80.
 	Preferences preferences;  ///< NVS preferences used for saved WiFi credentials.
 
-	uint8_t failedFetchCount = 0;  ///< Consecutive map-fetch failures.
-	uint8_t updateInterval = 30;   ///< Map-fetch interval in seconds from the server response.
-	time_t nextFetchTime = 0;      ///< Unix timestamp at which the next map fetch is due.
-	time_t lastFetchTime = 0;      ///< Unix timestamp of the last successful map fetch.
-	TickType_t fetchOffset = 0;    ///< Random ticks offset used to spread server load.
-	TickType_t fetchDueTick = 0;   ///< Monotonic deadline for the currently pending map fetch.
-	bool fetchScheduled = false;   ///< True when a fetch deadline has been scheduled.
+	uint8_t failedFetchCount = 0;               ///< Consecutive map-fetch failures.
+	std::atomic<uint8_t> updateInterval{ 30 };  ///< Map-fetch interval in seconds from the server response.
+	std::atomic<time_t> nextFetchTime{ 0 };     ///< Unix timestamp at which the next map fetch is due.
+	std::atomic<time_t> lastFetchTime{ 0 };     ///< Unix timestamp of the last successful map fetch.
+	TickType_t fetchOffset = 0;                 ///< Random ticks offset used to spread server load.
+	TickType_t fetchDueTick = 0;                ///< Monotonic deadline for the currently pending map fetch.
+	bool fetchScheduled = false;                ///< True when a fetch deadline has been scheduled.
 
 	NetworkMode currentMode = NetworkMode::REALTIME;  ///< Latest requested network mode.
 	bool statusLedsEnabled = true;                    ///< Whether status LEDs may be displayed.
 	bool wifiConnected = false;                       ///< Latest value observed from WiFi.status().
 	bool wifiSaved = false;                           ///< True when at least one saved network is available.
 
-	std::shared_ptr<MapData> currentMapData;  ///< Published immutable map snapshot.
-	std::mutex mapDataMutex;                  ///< Protects replacement of currentMapData.
+	std::shared_ptr<MapData> currentMapData;   ///< Published immutable map snapshot.
+	String rawMapJson;                         ///< Raw JSON behind currentMapData, relayed to child modules.
+	uint8_t mapRevision = 0;                   ///< Increments on each published map, skipping 0.
+	std::mutex mapDataMutex;                   ///< Protects replacement of currentMapData, rawMapJson and mapRevision.
+	std::atomic<uint32_t> mapGeneration{ 0 };  ///< Invalidates network responses started before a role change.
+
+	time_t parseLedMapUpdateJson(const String& json, bool fromNetwork, uint32_t generation);
 
 	std::vector<String> serverUrls;  ///< Map endpoints tried during fetch failover.
 	uint8_t currentServerIndex = 0;  ///< Index of the endpoint used for the next fetch.
+
+	/** One map requested by a child module and relayed down the module tree. */
+	struct RelayMap {
+		bool used = false;         ///< True while a child has requested this map recently.
+		bool wanted = false;       ///< True while a child reports it has no copy. Cleared when the map is sent.
+		uint16_t key = 0;          ///< Protocol key derived from city and version.
+		String city;               ///< Requested city code.
+		String version;            ///< Requested backend version.
+		String json;               ///< Latest fetched map JSON, empty until the first fetch succeeds.
+		uint8_t revision = 0;      ///< Increments when json changes, skipping 0; kept across reuse.
+		uint8_t urlIndex = 0;      ///< Endpoint used for the next fetch of this map.
+		uint32_t requestedMs = 0;  ///< Millis of the most recent request from a child.
+		uint32_t nextFetchMs = 0;  ///< Millis at which this map should next be fetched.
+	};
+	static constexpr size_t RELAY_MAP_SLOTS = 5;
+	RelayMap relayMaps[RELAY_MAP_SLOTS];  ///< Requested maps. The root's own map is read from rawMapJson.
+	std::mutex relayMutex;                ///< Protects relayMaps. Lock order: relayMutex before mapDataMutex.
 
 	/** @brief Update diagnostic LEDs from current network and display state. */
 	void updateStatusLeds();
@@ -207,12 +259,10 @@ class NetworkManager {
 
 	/** @brief Fetch the current map JSON from the selected endpoint. */
 	String fetchMapUpdateJson();
-	/** @brief Parse map JSON and publish a new immutable snapshot. */
-	time_t parseLedMapUpdateJson(const String& downloadedJson);
 	/** @brief Fetch map updates when the current network mode requires them. */
 	void manageLedMapApi();
-	/** @brief Format a Unix timestamp as local HH:MM:SS text. */
-	const char* formatEpoch(time_t epoch) const;
+	/** @brief Fetch at most one requested map and expire requests that are no longer refreshed. */
+	void manageRelayMaps();
 	/** @brief Return the current local time as HH:MM:SS.mmm text. */
 	const char* getFormattedTimeWithMs() const;
 };

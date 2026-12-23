@@ -52,9 +52,7 @@ default_app0_bin: str = os.path.join("${BUILD_DIR}", "${PROGNAME}-app0.bin")
 app0_bin: str = os.environ.get("APP0_BIN_PATH", default_app0_bin)
 
 
-def _collect_flash_images(
-    source: List[FileLike], env: EnvironmentLike, include_bootloader: bool
-) -> List[FlashImage]:
+def _collect_flash_images(source: List[FileLike], env: EnvironmentLike, include_bootloader: bool) -> List[FlashImage]:
     app_image: FlashImage = {
         "address": "$ESP32_APP_OFFSET",
         "file": source[0].get_abspath(),
@@ -68,14 +66,10 @@ def _collect_flash_images(
 
     # FLASH_EXTRA_IMAGES is expected to be a list of [address, file] pairs
     for i in range(0, len(extra_images) - 1, 2):
-        flash_images.append(
-            {"address": str(extra_images[i]), "file": str(extra_images[i + 1])}
-        )
+        flash_images.append({"address": str(extra_images[i]), "file": str(extra_images[i + 1])})
 
     if len(extra_images) % 2 != 0:
-        print(
-            "Warning: FLASH_EXTRA_IMAGES had an odd number of entries; last item ignored"
-        )
+        print("Warning: FLASH_EXTRA_IMAGES had an odd number of entries; last item ignored")
 
     # Add the main firmware image
     flash_images.append(app_image)
@@ -96,9 +90,7 @@ def _print_flash_images(env: EnvironmentLike, flash_images: List[FlashImage]) ->
         print(f" @ {address_text}: {file_name}")
 
 
-def _build_merge_command(
-    env: EnvironmentLike, flash_images: List[FlashImage], output_path: str
-) -> List[str]:
+def _build_merge_command(env: EnvironmentLike, flash_images: List[FlashImage], output_path: str) -> List[str]:
     merge_cmd: List[str] = [
         "$PYTHONEXE",
         "$OBJCOPY",
@@ -131,22 +123,14 @@ def _merge_bin_action(
     output_path: str,
 ) -> None:
     del target  # Custom target does not use this argument.
-    flash_images = _collect_flash_images(
-        source, env, include_bootloader=include_bootloader
-    )
+    flash_images = _collect_flash_images(source, env, include_bootloader=include_bootloader)
     _print_flash_images(env, flash_images)
 
     merge_cmd = _build_merge_command(env, flash_images, output_path)
-    env.Execute(
-        env.VerboseAction(
-            " ".join(['"' + arg + '"' for arg in merge_cmd]), "Merging firmware..."
-        )
-    )
+    env.Execute(env.VerboseAction(" ".join(['"' + arg + '"' for arg in merge_cmd]), "Merging firmware..."))
 
 
-def _copy_app_image(
-    source: List[FileLike], output_path: str, env: EnvironmentLike
-) -> None:
+def _copy_app_image(source: List[FileLike], output_path: str, env: EnvironmentLike) -> None:
     app_image = _collect_flash_images(source, env, include_bootloader=False)[0]
     source_path = env.subst(app_image["file"])
     output_path_resolved = env.subst(output_path)
@@ -162,9 +146,7 @@ def _copy_app_image(
     )
 
 
-def merge_bin_action(
-    source: List[FileLike], target: List[FileLike], env: EnvironmentLike
-) -> None:
+def merge_bin_action(source: List[FileLike], target: List[FileLike], env: EnvironmentLike) -> None:
     _merge_bin_action(
         source,
         target,
@@ -174,16 +156,12 @@ def merge_bin_action(
     )
 
 
-def merge_bin_app0_action(
-    source: List[FileLike], target: List[FileLike], env: EnvironmentLike
-) -> None:
+def merge_bin_app0_action(source: List[FileLike], target: List[FileLike], env: EnvironmentLike) -> None:
     del target
     _copy_app_image(source, app0_bin, env)
 
 
-def merge_bin_seperate_bootloader(
-    source: List[FileLike], target: List[FileLike], env: EnvironmentLike
-) -> None:
+def merge_bin_seperate_bootloader(source: List[FileLike], target: List[FileLike], env: EnvironmentLike) -> None:
     # Backward-compatible alias for the previous custom target name.
     merge_bin_app0_action(source, target, env)
 

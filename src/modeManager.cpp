@@ -10,8 +10,8 @@
 ModeManager modeManager;
 
 namespace {
-constexpr int NoModeRequest = -1;
 constexpr int NextModeRequest = -2;
+constexpr UBaseType_t ModeRequestQueueLength = 32;
 }
 
 const char* ModeManager::getModeName(Mode mode) {
@@ -29,6 +29,11 @@ const char* ModeManager::getModeName(Mode mode) {
 }
 
 void ModeManager::begin() {
+	loopTask = xTaskGetCurrentTaskHandle();
+	modeRequests = xQueueCreate(ModeRequestQueueLength, sizeof(int));
+	if (modeRequests == nullptr) {
+		Serial.println("Error creating mode request queue");
+	}
 	modeStartTime = millis();
 }
 
@@ -52,12 +57,26 @@ void ModeManager::setMode(Mode targetMode) {
 
 void ModeManager::requestMode(Mode targetMode) {
 	if (targetMode >= REALTIME_MODE && targetMode < NUM_MODES) {
-		pendingModeRequest.store(targetMode);
+		queueRequest(targetMode);
 	}
 }
 
 void ModeManager::requestNextMode() {
-	pendingModeRequest.store(NextModeRequest);
+	queueRequest(NextModeRequest);
+}
+
+void ModeManager::queueRequest(int request) {
+	if (modeRequests == nullptr) {
+		Serial.println("Mode request queue unavailable");
+		return;
+	}
+	if (xTaskGetCurrentTaskHandle() == loopTask) {
+		while (xQueueSend(modeRequests, &request, 0) != pdTRUE) {
+			processPendingModeRequest();
+		}
+	} else if (xQueueSend(modeRequests, &request, portMAX_DELAY) != pdTRUE) {
+		Serial.println("Failed to queue mode request");
+	}
 }
 
 void ModeManager::requestTimerReset() {
@@ -65,17 +84,40 @@ void ModeManager::requestTimerReset() {
 }
 
 void ModeManager::processPendingModeRequest() {
-	const int requestedMode = pendingModeRequest.exchange(NoModeRequest);
-	if (requestedMode == NextModeRequest) {
-		nextMode();
-	} else if (requestedMode >= REALTIME_MODE && requestedMode < NUM_MODES) {
-		setMode(static_cast<Mode>(requestedMode));
+	int requestedMode;
+	while (modeRequests != nullptr && xQueueReceive(modeRequests, &requestedMode, 0) == pdTRUE) {
+		if (requestedMode == NextModeRequest) {
+			nextMode();
+		} else {
+			setMode(static_cast<Mode>(requestedMode));
+		}
 	}
 
 	if (timerResetRequested.exchange(false)) {
 		resetTimer();
 	}
 }
+
+#if defined(MODULE_TX) && defined(TIMETABLE_SPEED)
+void ModeManager::getFastForwardBounds(uint32_t& first, uint32_t& period) {
+	first = 0;
+	period = 0;
+	if (currentMode == HIGH_SPEED_TIMETABLE_MODE) {
+		renderer.fastForwardBounds(getAllRoutes(), first, period);
+	}
+}
+
+void ModeManager::followFastForward(uint32_t elapsedMs, uint32_t first, uint32_t period, uint32_t receivedMs) {
+	followingFastForward = true;
+	parentModeStartTime = receivedMs - elapsedMs;
+	parentTimetableFirst = first;
+	parentTimetablePeriod = period;
+}
+
+void ModeManager::stopFollowingFastForward() {
+	followingFastForward = false;
+}
+#endif
 
 NetworkMode ModeManager::getTargetNetworkMode() const {
 	NetworkMode targetNetMode = NetworkMode::REALTIME;
@@ -118,7 +160,21 @@ void ModeManager::drawCurrentMode(time_t epoch) {
 
 		case HIGH_SPEED_TIMETABLE_MODE:
 			{
-				renderer.drawFastForwardTimetable(getAllRoutes(), modeStartTime, MapRenderer::FastForwardSpeedScale);
+				const auto& routes = getAllRoutes();
+				uint32_t first;
+				uint32_t period;
+				uint32_t start = modeStartTime;
+#if defined(MODULE_TX)
+				if (followingFastForward) {
+					first = parentTimetableFirst;
+					period = parentTimetablePeriod;
+					start = parentModeStartTime;
+				} else
+#endif
+				{
+					renderer.fastForwardBounds(routes, first, period);
+				}
+				renderer.drawFastForwardTimetable(routes, millis() - start, first, period);
 			}
 			break;
 #endif

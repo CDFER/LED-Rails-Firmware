@@ -1,6 +1,7 @@
 #include "mapLeds.h"
 #include "ioPins.h"
 #include "ledStorageSync.h"
+#include "modeManager.h"
 
 // Define the LED arrays
 // Pins and pixel counts defined in the board file (./boards/)
@@ -136,9 +137,18 @@ uint8_t fadeChannel(uint8_t current, uint8_t target) {
 }
 
 void LedManager::updateFade() {
+#if defined(TIMETABLE_SPEED)
+	const bool immediate = modeManager.getCurrentMode() == HIGH_SPEED_TIMETABLE_MODE;
+#else
+	const bool immediate = false;
+#endif
 	for (const auto& strip : ledStrips) {
 		for (int pixelIndex = 0; pixelIndex < strip.pixelCount; pixelIndex++) {
 			CRGB target = brightnessManager.isOn() ? strip.targetLeds[pixelIndex] : CRGB::Black;
+			if (immediate) {
+				strip.currentLeds[pixelIndex] = target;
+				continue;
+			}
 			strip.currentLeds[pixelIndex].r = fadeChannel(strip.currentLeds[pixelIndex].r, target.r);
 			strip.currentLeds[pixelIndex].g = fadeChannel(strip.currentLeds[pixelIndex].g, target.g);
 			strip.currentLeds[pixelIndex].b = fadeChannel(strip.currentLeds[pixelIndex].b, target.b);
@@ -148,11 +158,14 @@ void LedManager::updateFade() {
 
 void LedManager::processFrames() {
 	std::vector<LedCommand>* pendingFrame;
+	static uint32_t lastOutOfRangeLogMs = 0;
+	constexpr uint32_t OUT_OF_RANGE_LOG_MS = 10000;
 	// Process all complete frames in queue without blocking
 	while (xQueueReceive(frameQueue, &pendingFrame, 0) == pdTRUE) {
 		if (pendingFrame == nullptr)
 			continue;
 
+		int outOfRange = 0;
 		for (const auto& command : *pendingFrame) {
 			switch (command.type) {
 				case CMD_SET_BLOCK:
@@ -180,7 +193,7 @@ void LedManager::processFrames() {
 							}
 						}
 						if (!found) {
-							Serial.printf("Block %d is out of range.\n", command.block);
+							outOfRange++;
 						}
 					}
 					break;
@@ -197,6 +210,10 @@ void LedManager::processFrames() {
 			}
 		}
 
+		if (outOfRange > 0 && millis() - lastOutOfRangeLogMs >= OUT_OF_RANGE_LOG_MS) {
+			Serial.printf("%d blocks out of range in last frame\n", outOfRange);
+			lastOutOfRangeLogMs = millis();
+		}
 		delete pendingFrame;  // Clean up the dynamically allocated frame
 	}
 }
@@ -346,15 +363,12 @@ void LedManager::begin() {
 
 	brightnessManager.begin();
 
-	xTaskCreate(
-	    [](void* pvParameters) {
-		    static_cast<LedManager*>(pvParameters)->task();
-	    },
-	    "LedManager Task",
-	    4096,
-	    this,
-	    5,
-	    &ledTaskHandle);
+	xTaskCreate([](void* pvParameters) { static_cast<LedManager*>(pvParameters)->task(); },
+	            "LedManager Task",
+	            4096,
+	            this,
+	            5,
+	            &ledTaskHandle);
 }
 
 void LedManager::beginFrame() {

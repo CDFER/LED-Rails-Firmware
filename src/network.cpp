@@ -6,6 +6,7 @@
 #include "deviceWebAssets.h"
 #include "ledStorageSync.h"
 #include "modeManager.h"
+#include "moduleProtocol.h"
 #include "statusLeds.h"
 
 NetworkManager network;
@@ -71,6 +72,53 @@ bool parseFloatParameter(AsyncWebServerRequest* request, const String& name, flo
 bool isTickDeadlineReached(TickType_t currentTick, TickType_t deadline) {
 	return static_cast<int32_t>(currentTick - deadline) >= 0;
 }
+
+std::vector<String> mapUrls(const String& city, const String& version) {
+	const String path = city + "-ltm/" + version + ".json";
+	return {
+		"http://api.keastudios.co.nz/" + path,
+#if defined(BETA_BUILD)
+		"http://192.168.86.31:3000/" + path,  // For testing with a local server
+#endif
+		"http://keastudios.co.nz/" + path,
+		"http://dirksonline.net/" + path,
+	};
+}
+
+bool isOwnMap(const String& city, const String& version) {
+	return city == CITY_CODE && version == BACKEND_VERSION;
+}
+
+String fetchJson(const String& url) {
+	HTTPClient httpClient;
+
+	// Avoid stale keep-alive sockets and bound both connection and response reads.
+	httpClient.setReuse(false);
+	httpClient.setConnectTimeout(5000);
+	httpClient.setTimeout(5000);
+	httpClient.setFollowRedirects(HTTPC_FORCE_FOLLOW_REDIRECTS);
+	if (!httpClient.begin(url)) {
+		Serial.printf("Fetch from %s: unable to begin request\n", url.c_str());
+		return "";
+	}
+
+	String responseBody;
+	const int httpCode = httpClient.GET();
+	if (httpCode == HTTP_CODE_OK) {
+		responseBody = httpClient.getString();
+		if (responseBody.length() == 0) {
+			Serial.printf("Fetch from %s: empty payload\n", url.c_str());
+		}
+	} else {
+		Serial.printf("Fetch from %s error: %i\n", url.c_str(), httpCode);
+	}
+	httpClient.end();
+	return responseBody;
+}
+
+constexpr uint32_t RELAY_IDLE_MS = 60000;
+constexpr uint32_t RELAY_REFRESH_MS = 10000;
+constexpr uint32_t RELAY_RETRY_MS = 10000;
 }
 
 static void onNtpTimeSyncCallback(struct timeval* timeValue) {
@@ -88,15 +136,7 @@ NetworkManager::NetworkManager() : improvSerial(&Serial), server(80) {
 
 	currentMapData = std::make_shared<MapData>();
 
-	serverUrls = {
-		String("http://api.keastudios.co.nz/") + CITY_CODE + "-ltm/" + BACKEND_VERSION + ".json",
-#if defined(BETA_BUILD)
-		String("http://192.168.86.31:3000/") + CITY_CODE + "-ltm/" + BACKEND_VERSION
-		    + ".json",  // For testing with a local server
-#endif
-		String("http://keastudios.co.nz/") + CITY_CODE + "-ltm/" + BACKEND_VERSION + ".json",
-		String("http://dirksonline.net/") + CITY_CODE + "-ltm/" + BACKEND_VERSION + ".json",
-	};
+	serverUrls = mapUrls(CITY_CODE, BACKEND_VERSION);
 }
 
 void NetworkManager::exportWiFi() {
@@ -224,9 +264,7 @@ void NetworkManager::onImprovWiFiConnectedCallback(const char* ssid, const char*
 }
 
 void NetworkManager::setupWebServer() {
-	server.on("/", HTTP_GET, [](AsyncWebServerRequest* request) {
-		serveDeviceWebAsset(request, "/");
-	});
+	server.on("/", HTTP_GET, [](AsyncWebServerRequest* request) { serveDeviceWebAsset(request, "/"); });
 
 	server.on("/api/status", HTTP_GET, [](AsyncWebServerRequest* request) {
 		JsonDocument document;
@@ -385,22 +423,13 @@ void NetworkManager::setupWebServer() {
 	});
 #else
 	server.on("/api/led/brightness", HTTP_POST, [](AsyncWebServerRequest* request) {
-		const AsyncWebParameter* directionParameter = request->getParam("direction", true);
-		if (directionParameter == nullptr) {
-			request->send(400, "application/json", "{\"error\":\"Missing brightness direction\"}");
+		float percent = 0.0f;
+		if (!parseFloatParameter(request, "percent", percent) || percent < 0.0f || percent > 100.0f) {
+			request->send(400, "application/json", "{\"error\":\"Brightness must be between 0 and 100\"}");
 			return;
 		}
 
-		const String direction = directionParameter->value();
-		if (direction == "up") {
-			brightnessManager.increase();
-		} else if (direction == "down") {
-			brightnessManager.decrease();
-		} else {
-			request->send(400, "application/json", "{\"error\":\"Invalid brightness direction\"}");
-			return;
-		}
-
+		brightnessManager.requestBrightnessPercent(static_cast<uint8_t>(roundf(percent)));
 		request->send(202, "application/json", "{\"ok\":true}");
 	});
 #endif
@@ -451,6 +480,13 @@ void NetworkManager::requestWiFiReconnect() {
 	wifiReconnectRequested.store(true);
 }
 
+void NetworkManager::setStandby(bool enabled) {
+	const bool wasEnabled = standby.exchange(enabled);
+	if (!enabled && wasEnabled) {
+		wifiReconnectRequested.store(true);
+	}
+}
+
 void NetworkManager::begin() {
 	WiFi.setHostname(CITY_CODE "-train-map");
 
@@ -474,12 +510,9 @@ void NetworkManager::begin() {
 #endif
 
 	improvSerial.setDeviceInfo(chip, FIRMWARE, FIRMWARE_VERSION, ARDUINO_BOARD, "http://{LOCAL_IPV4}/");
-	improvSerial.onImprovError([](ImprovTypes::Error err) {
-		network.onImprovWiFiErrorCallback(err);
-	});
-	improvSerial.onImprovConnected([](const char* ssid, const char* password) {
-		network.onImprovWiFiConnectedCallback(ssid, password);
-	});
+	improvSerial.onImprovError([](ImprovTypes::Error err) { network.onImprovWiFiErrorCallback(err); });
+	improvSerial.onImprovConnected(
+	    [](const char* ssid, const char* password) { network.onImprovWiFiConnectedCallback(ssid, password); });
 
 	setupWebServer();
 
@@ -517,30 +550,10 @@ void NetworkManager::improvSerialTask(void* pvParameters) {
 }
 
 String NetworkManager::fetchMapUpdateJson() {
-	HTTPClient httpClient;
-	const String& url = serverUrls[currentServerIndex];
-
-	// Avoid stale keep-alive sockets and bound both connection and response reads.
-	httpClient.setReuse(false);
-	httpClient.setConnectTimeout(5000);
-	httpClient.setTimeout(5000);
-	httpClient.setFollowRedirects(HTTPC_FORCE_FOLLOW_REDIRECTS);
-	if (!httpClient.begin(url)) {
-		Serial.printf("Fetch from %s: unable to begin request\n", url.c_str());
-	} else {
-		int httpCode = httpClient.GET();
-		if (httpCode == HTTP_CODE_OK) {
-			String responseBody = httpClient.getString();
-			httpClient.end();
-			if (responseBody.length() > 0) {
-				failedFetchCount = 0;
-				return responseBody;
-			}
-			Serial.printf("Fetch from %s: empty payload\n", url.c_str());
-		} else {
-			Serial.printf("Fetch from %s error: %i\n", url.c_str(), httpCode);
-		}
-		httpClient.end();
+	String responseBody = fetchJson(serverUrls[currentServerIndex]);
+	if (responseBody.length() > 0) {
+		failedFetchCount = 0;
+		return responseBody;
 	}
 
 	if (++failedFetchCount > 3) {
@@ -549,7 +562,16 @@ String NetworkManager::fetchMapUpdateJson() {
 	return "";
 }
 
+/** Advance a map revision, wrapping from 255 to 1 so that 0 stays reserved for "no data". */
+static uint8_t nextRevision(uint8_t revision) {
+	return revision == 255 ? 1 : revision + 1;
+}
+
 time_t NetworkManager::parseLedMapUpdateJson(const String& downloadedJson) {
+	return parseLedMapUpdateJson(downloadedJson, false, 0);
+}
+
+time_t NetworkManager::parseLedMapUpdateJson(const String& downloadedJson, bool fromNetwork, uint32_t generation) {
 	JsonDocument doc;
 	if (DeserializationError error = deserializeJson(doc, downloadedJson)) {
 		Serial.printf("JSON parse error: %s\n", error.c_str());
@@ -557,14 +579,7 @@ time_t NetworkManager::parseLedMapUpdateJson(const String& downloadedJson) {
 	}
 
 	time_t baseTimestamp = doc["timestamp"] | 0;
-	updateInterval = doc["update"] | updateInterval;
-
-	if (baseTimestamp + updateInterval <= nextFetchTime) {
-		Serial.println("Fetched the same data twice");
-		lastFetchTime = time(nullptr);
-		return baseTimestamp;
-	}
-	nextFetchTime = baseTimestamp + updateInterval;
+	const uint8_t receivedInterval = doc["update"] | updateInterval.load();
 
 	const char* version = doc["version"] | "";
 	if (strcmp(BACKEND_VERSION, version) != 0) {
@@ -600,7 +615,19 @@ time_t NetworkManager::parseLedMapUpdateJson(const String& downloadedJson) {
 
 	{
 		std::lock_guard<std::mutex> lock(mapDataMutex);
+		if (fromNetwork && (standby.load() || generation != mapGeneration.load())) {
+			return 0;
+		}
+		updateInterval = receivedInterval;
+		if (baseTimestamp + receivedInterval <= nextFetchTime.load()) {
+			Serial.println("Fetched the same data twice");
+			lastFetchTime = time(nullptr);
+			return baseTimestamp;
+		}
+		nextFetchTime = baseTimestamp + receivedInterval;
 		currentMapData = newMapData;
+		rawMapJson = downloadedJson;
+		mapRevision = nextRevision(mapRevision);
 	}
 
 	lastFetchTime = time(nullptr);
@@ -618,18 +645,147 @@ std::shared_ptr<MapData> NetworkManager::getMapData() {
 	return currentMapData;
 }
 
-const char* NetworkManager::formatEpoch(time_t epoch) const {
-	struct tm localTime;
-	static char formattedTimeBuffer[64];
+void NetworkManager::clearMapData() {
+	std::lock_guard<std::mutex> lock(mapDataMutex);
+	currentMapData = std::make_shared<MapData>();
+	rawMapJson = String();
+	nextFetchTime = 0;
+	++mapGeneration;
+}
 
-	// Convert epoch to local time
-	if (!localtime_r(&epoch, &localTime)) {
-		return "No time available";
+bool NetworkManager::requestRelayMap(const String& city, const String& version, bool haveMap) {
+	const uint16_t key = ModuleMap::mapKey(city, version);
+	std::lock_guard<std::mutex> lock(relayMutex);
+	const uint32_t nowMs = millis();
+
+	RelayMap* freeSlot = nullptr;
+	for (RelayMap& entry : relayMaps) {
+		if (!entry.used) {
+			if (freeSlot == nullptr) {
+				freeSlot = &entry;
+			}
+			continue;
+		}
+		if (entry.key != key) {
+			continue;
+		}
+		if (entry.city != city || entry.version != version) {
+			Serial.printf("Map key collision: %s/%s vs %s/%s\n",
+			              entry.city.c_str(),
+			              entry.version.c_str(),
+			              city.c_str(),
+			              version.c_str());
+			return false;
+		}
+		entry.requestedMs = nowMs;
+		entry.wanted = entry.wanted || !haveMap;
+		return true;
 	}
-	if (strftime(formattedTimeBuffer, sizeof(formattedTimeBuffer), "%H:%M:%S", &localTime)) {
-		return formattedTimeBuffer;
+
+	if (freeSlot == nullptr) {
+		Serial.printf("Relay table full, ignoring %s/%s\n", city.c_str(), version.c_str());
+		return false;
 	}
-	return "Format error";
+
+	freeSlot->used = true;
+	freeSlot->wanted = !haveMap;
+	freeSlot->key = key;
+	freeSlot->city = city;
+	freeSlot->version = version;
+	freeSlot->urlIndex = 0;
+	freeSlot->requestedMs = nowMs;
+	freeSlot->nextFetchMs = nowMs;
+	Serial.printf("Relaying map %s/%s\n", city.c_str(), version.c_str());
+	return true;
+}
+
+bool NetworkManager::nextRelayMap(uint8_t& cursor, uint16_t& key, uint8_t& revision, String& json) {
+	std::lock_guard<std::mutex> lock(relayMutex);
+	// First pass serves maps a child is waiting for. Second pass cycles through all of them.
+	for (const bool wantedOnly : { true, false }) {
+		for (size_t step = 0; step < RELAY_MAP_SLOTS; step++) {
+			const size_t index = (cursor + step) % RELAY_MAP_SLOTS;
+			RelayMap& entry = relayMaps[index];
+			if (!entry.used || (wantedOnly && !entry.wanted)) {
+				continue;
+			}
+
+			if (isOwnMap(entry.city, entry.version)) {
+				std::lock_guard<std::mutex> dataLock(mapDataMutex);
+				if (rawMapJson.length() == 0) {
+					continue;
+				}
+				json = rawMapJson;
+				revision = mapRevision;
+			} else {
+				if (entry.json.length() == 0) {
+					continue;
+				}
+				json = entry.json;
+				revision = entry.revision;
+			}
+
+			entry.wanted = false;
+			key = entry.key;
+			cursor = static_cast<uint8_t>((index + 1) % RELAY_MAP_SLOTS);
+			return true;
+		}
+	}
+	return false;
+}
+
+void NetworkManager::manageRelayMaps() {
+	size_t dueSlot = RELAY_MAP_SLOTS;
+	uint16_t key = 0;
+	String url;
+	size_t urlCount = 0;
+	{
+		std::lock_guard<std::mutex> lock(relayMutex);
+		const uint32_t nowMs = millis();
+		for (size_t index = 0; index < RELAY_MAP_SLOTS; index++) {
+			RelayMap& entry = relayMaps[index];
+			if (!entry.used) {
+				continue;
+			}
+			if (nowMs - entry.requestedMs > RELAY_IDLE_MS) {
+				Serial.printf("Relay map %s/%s expired\n", entry.city.c_str(), entry.version.c_str());
+				entry.used = false;
+				entry.json = "";
+				continue;
+			}
+
+			const bool due = static_cast<int32_t>(nowMs - entry.nextFetchMs) >= 0;
+			if (dueSlot == RELAY_MAP_SLOTS && due && !isOwnMap(entry.city, entry.version)) {
+				const std::vector<String> urls = mapUrls(entry.city, entry.version);
+				dueSlot = index;
+				key = entry.key;
+				url = urls[entry.urlIndex];
+				urlCount = urls.size();
+			}
+		}
+	}
+	if (dueSlot == RELAY_MAP_SLOTS) {
+		return;
+	}
+
+	const String json = fetchJson(url);
+	const uint32_t doneMs = millis();
+
+	std::lock_guard<std::mutex> lock(relayMutex);
+	RelayMap& entry = relayMaps[dueSlot];
+	if (!entry.used || entry.key != key) {
+		return;
+	}
+	if (json.length() == 0) {
+		entry.urlIndex = static_cast<uint8_t>((entry.urlIndex + 1) % urlCount);
+		entry.nextFetchMs = doneMs + RELAY_RETRY_MS;
+		return;
+	}
+	if (json != entry.json) {
+		entry.json = json;
+		entry.revision = nextRevision(entry.revision);
+	}
+	entry.nextFetchMs = doneMs + RELAY_REFRESH_MS;
 }
 
 const char* NetworkManager::getFormattedTimeWithMs() const {
@@ -666,9 +822,18 @@ void NetworkManager::networkTask(void* pvParameters) {
 
 		manager->updateStatusLeds();
 
+		if (manager->standby.load()) {
+			if (WiFi.getMode() != WIFI_OFF) {
+				WiFi.disconnect(true);
+			}
+			vTaskDelay(pdMS_TO_TICKS(100));
+			continue;
+		}
+
 		if (WiFi.status() == WL_CONNECTED) {
 			if (manager->currentMode == NetworkMode::REALTIME) {
 				manager->manageLedMapApi();
+				manager->manageRelayMaps();
 			}
 		} else {
 			manager->manageWiFiConnection();
@@ -719,7 +884,7 @@ void NetworkManager::manageLedMapApi() {
 	const time_t epoch = time(nullptr);
 	const TickType_t currentTick = xTaskGetTickCount();
 	const time_t minimumFetchInterval = 2;
-	const time_t maximumFetchTime = epoch + max<time_t>(updateInterval, minimumFetchInterval);
+	const time_t maximumFetchTime = epoch + max<time_t>(updateInterval.load(), minimumFetchInterval);
 	if (nextFetchTime > maximumFetchTime) {
 		nextFetchTime = maximumFetchTime;
 	}
@@ -740,26 +905,35 @@ void NetworkManager::manageLedMapApi() {
 	}
 
 	time_t timeOffset = 0;
+	const uint32_t generation = mapGeneration.load();
 	String downloadedJson = fetchMapUpdateJson();
-	const time_t mapTimestamp = downloadedJson.length() > 0 ? parseLedMapUpdateJson(downloadedJson) : 0;
-	if (mapTimestamp != 0) {
-		timeOffset = epoch - mapTimestamp;
-		const time_t earliestNextFetch = time(nullptr) + 2;
-		if (nextFetchTime < earliestNextFetch) {
-			nextFetchTime = earliestNextFetch;
+	const time_t mapTimestamp =
+	    downloadedJson.length() > 0 ? parseLedMapUpdateJson(downloadedJson, true, generation) : 0;
+	{
+		std::lock_guard<std::mutex> lock(mapDataMutex);
+		if (standby.load() || generation != mapGeneration.load()) {
+			fetchScheduled = false;
+			return;
 		}
-		fetchScheduled = false;
-	} else {
-		if (downloadedJson.length() > 0) {
-			++failedFetchCount;
+		if (mapTimestamp != 0) {
+			timeOffset = epoch - mapTimestamp;
+			const time_t earliestNextFetch = time(nullptr) + 2;
+			if (nextFetchTime < earliestNextFetch) {
+				nextFetchTime = earliestNextFetch;
+			}
+			fetchScheduled = false;
+		} else {
+			if (downloadedJson.length() > 0) {
+				++failedFetchCount;
+			}
+			if (failedFetchCount > 3 + serverUrls.size()) {
+				Serial.println("All servers failed to provide data.");
+			}
+			nextFetchTime = time(nullptr);
+			const TickType_t retryDelay = static_cast<TickType_t>(xPortGetTickRateHz()) + fetchOffset;
+			fetchDueTick = xTaskGetTickCount() + retryDelay;
+			fetchScheduled = true;
 		}
-		if (failedFetchCount > 3 + serverUrls.size()) {
-			Serial.println("All servers failed to provide data.");
-		}
-		nextFetchTime = time(nullptr);
-		const TickType_t retryDelay = static_cast<TickType_t>(xPortGetTickRateHz()) + fetchOffset;
-		fetchDueTick = xTaskGetTickCount() + retryDelay;
-		fetchScheduled = true;
 	}
 
 	// Get current time incl ms HH:MM:SS.mmm

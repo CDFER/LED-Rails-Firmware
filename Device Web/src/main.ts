@@ -1,11 +1,11 @@
-import { mount } from 'svelte';
-import App from './App.svelte';
-import './app.css';
+import { mount } from "svelte";
+import App from "./App.svelte";
+import "./app.css";
 
-const target = document.getElementById('app');
+const target = document.getElementById("app");
 
 if (!target) {
-	throw new Error('The device console mount element was not found.');
+  throw new Error("The device console mount element was not found.");
 }
 
 mount(App, { target });

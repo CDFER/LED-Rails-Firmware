@@ -9,6 +9,7 @@
 #include <FastLED.h>
 #include <Preferences.h>
 #include <atomic>
+#include <freertos/queue.h>
 #include <mutex>
 
 /**
@@ -43,11 +44,9 @@ extern LTR303 lightSensor;
 /**
  * @brief Task-notification bits used to request brightnessManager changes.
  *
- * The public control methods set these bits and return immediately. The LED
- * task consumes them from BrightnessManager::update().
+ * The LED task consumes these notifications from BrightnessManager::update().
+ * Brightness button adjustments use a separate ordered queue.
  */
-#define EVT_INCREASE (1 << 0)
-#define EVT_DECREASE (1 << 1)
 #define EVT_UPDATE_BRIGHTNESS (1 << 2)
 #define EVT_UPDATE_CURVE (1 << 3)
 
@@ -125,6 +124,17 @@ class BrightnessManager {
 	bool requestBrightnessCurve(const BrightnessCurve& curve);
 #endif
 
+	/** @brief Set brightness from a 0-100 percentage, the scale used for module sync. The LED task applies it. */
+	void setBrightnessPercent(uint8_t percent);
+
+#if !defined(LIGHT_SENSOR)
+	/** @brief Request an absolute 0-100 brightness from the web UI. The LED task applies and saves it. */
+	void requestBrightnessPercent(uint8_t percent);
+#endif
+
+	/** @brief While following a parent, keep its brightness instead of the local ambient reading. */
+	void setFollowingParent(bool following);
+
 	/**
 	 * @brief Apply the current brightness target to FastLED.
 	 *
@@ -158,15 +168,21 @@ class BrightnessManager {
 	void update();
 
   private:
+	void beginAdjustments();
+	void queueAdjustment(int8_t direction);
+	QueueHandle_t adjustments = nullptr;
 	TickType_t lastUpdateTick = xTaskGetTickCount();  ///< Last time the brightness was updated.
 	float brightnessValue;           ///< Current brightness level (0.0-1.0 for sensor builds, 0-255 otherwise).
 	std::atomic<bool> powerEnabled;  ///< Logical LED power state requested by the user.
 	bool savePending = false;        ///< True when a changed setting still needs to be written to NVS.
 	bool buttonPressed = false;      ///< True when a manual change should bypass ambient-brightness smoothing.
+	std::atomic<bool> followingParent{ false };  ///< True when brightness is synced from a parent module.
+#if !defined(LIGHT_SENSOR)
+	std::atomic<int8_t> requestedPercent{ -1 };  ///< Pending web-UI brightness (0-100), or -1 when idle.
+#endif
 #if defined(LIGHT_SENSOR)
-	float ambientLux;                     ///< Smoothed ambient light level in lux.
-	int bucketIndex;                      ///< Index of the bucket containing the current ambient lux value.
-	mutable std::mutex lightSensorMutex;  ///< Protects LTR303 I2C access across tasks.
+	float ambientLux;  ///< Smoothed ambient light level in lux.
+	int bucketIndex;   ///< Index of the bucket containing the current ambient lux value.
 	BrightnessBucket buckets[BRIGHTNESS_BUCKET_COUNT];  ///< Ordered light-to-brightness curve used for interpolation.
 	static constexpr int numBuckets = BRIGHTNESS_BUCKET_COUNT;
 	mutable std::mutex curveMutex;               ///< Protects current and pending curve snapshots.

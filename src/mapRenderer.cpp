@@ -68,24 +68,26 @@ void MapRenderer::drawTimetableMap(uint32_t secondsSinceMidnight, RouteSpan<cons
 	mapLeds.show();
 }
 
-void MapRenderer::drawFastForwardTimetable(
-    RouteSpan<const TrainRoute*> routes, uint32_t startTime, float speedMultiplier) {
+void MapRenderer::fastForwardBounds(RouteSpan<const TrainRoute*> routes, uint32_t& first, uint32_t& period) {
 	if (!timetableSetup) {
-		for (const auto& route : routes) {
-			for (uint32_t startTime : route->getStartTimes()) {
-				if (startTime < firstRouteStart) {
-					firstRouteStart = startTime;
-				} else if (startTime > lastRouteStart) {
-					lastRouteStart = startTime;
-				}
-			}
-		}
+		timetableCycle = calculateFastForwardCycle(routes);
 		timetableSetup = true;
+		if (timetableCycle.period == 0) {
+			Serial.println("Cannot run fast-forward timetable: no visible departures");
+		}
 	}
+	first = timetableCycle.first;
+	period = timetableCycle.period;
+}
 
-	uint32_t simulatedSeconds = ((millis() - startTime) / 1000.0f * speedMultiplier);
-	simulatedSeconds = simulatedSeconds % ((lastRouteStart - firstRouteStart) + SecondsPerHour);  // Wrap around
-	simulatedSeconds += firstRouteStart;  // Offset to start from the first train
-	drawTimetableMap(simulatedSeconds, routes);
+void MapRenderer::drawFastForwardTimetable(
+    RouteSpan<const TrainRoute*> routes, uint32_t elapsedMs, uint32_t first, uint32_t period) {
+	if (period == 0) {
+		mapLeds.beginFrame();
+		mapLeds.clear();
+		mapLeds.show();
+		return;
+	}
+	drawTimetableMap(fastForwardSeconds(elapsedMs, first, period), routes);
 }
 #endif

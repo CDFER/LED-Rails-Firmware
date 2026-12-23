@@ -7,6 +7,9 @@
 
 #include <Arduino.h>
 #include <FastLED.h>
+#include <bitset>
+
+constexpr uint32_t TimetableSecondsPerDay = 24U * 60U * 60U;
 
 /**
  * @brief One position change in a train's route timetable.
@@ -109,7 +112,7 @@ class TrainRoute {
 
 	/**
 	 * @brief Return scheduled departure times for this route.
-	 * @return Non-owning view of seconds-since-midnight start times.
+	 * @return Non-owning view of service-day start times in seconds; values may exceed 24 hours.
 	 */
 	virtual RouteSpan<uint32_t> getStartTimes() const = 0;
 
@@ -156,13 +159,26 @@ class TrainRoute {
 class TrainInstance {
   private:
 	const TrainRoute* route;    ///< Route this train follows; not owned.
-	uint32_t startTimeSeconds;  ///< Scheduled start time in seconds since midnight.
+	uint32_t startTimeSeconds;  ///< Scheduled start time in seconds from the service-day midnight.
+
+	/** @brief Find the relevant daily occurrence, including entries before the start time. */
+	int32_t elapsedSince(uint32_t currentSeconds) const {
+		int32_t elapsed = static_cast<int32_t>(
+		    (currentSeconds % TimetableSecondsPerDay + TimetableSecondsPerDay -
+		     startTimeSeconds % TimetableSecondsPerDay) % TimetableSecondsPerDay);
+		const auto entries = route->getEntries();
+		if (!entries.empty() && entries.front().offsetSeconds < 0 &&
+		    elapsed >= static_cast<int32_t>(TimetableSecondsPerDay) + entries.front().offsetSeconds) {
+			elapsed -= static_cast<int32_t>(TimetableSecondsPerDay);
+		}
+		return elapsed;
+	}
 
   public:
 	/**
 	 * @brief Construct a train instance for one route departure.
 	 * @param route Pointer to the route this train follows; must remain valid.
-	 * @param startTime Start time in seconds since midnight.
+	 * @param startTime Start time in seconds from the service-day midnight.
 	 */
 	TrainInstance(const TrainRoute* route, uint32_t startTime) : route(route), startTimeSeconds(startTime) {}
 
@@ -172,16 +188,8 @@ class TrainInstance {
 	 * @return Current block number from the referenced route.
 	 */
 	uint16_t getCurrentBlock(uint32_t currentSecondsSinceMidnight) const {
-		// Calculate elapsed time since train start as signed seconds.
-		// This allows timetable offsets to be negative (entries before start)
-		int32_t elapsedSeconds;
-
-		if (currentSecondsSinceMidnight >= startTimeSeconds) {
-			elapsedSeconds = static_cast<int32_t>(currentSecondsSinceMidnight - startTimeSeconds);
-		} else {
-			// Handle midnight crossing (24 hours = 86400 seconds)
-			elapsedSeconds = static_cast<int32_t>((86400 - startTimeSeconds) + currentSecondsSinceMidnight);
-		}
+		// Signed elapsed time allows timetable offsets to be negative (entries before start)
+		const int32_t elapsedSeconds = elapsedSince(currentSecondsSinceMidnight);
 
 		// Use elapsed seconds to find current block
 		return route->getCurrentBlock(elapsedSeconds);
@@ -204,13 +212,8 @@ class TrainInstance {
 		int32_t firstOffset = entries.front().offsetSeconds;
 		int32_t lastOffset = entries.back().offsetSeconds;
 
-		// Compute elapsed seconds as signed value (wrap across midnight)
-		int32_t elapsedSeconds;
-		if (currentSecondsSinceMidnight >= startTimeSeconds) {
-			elapsedSeconds = static_cast<int32_t>(currentSecondsSinceMidnight - startTimeSeconds);
-		} else {
-			elapsedSeconds = static_cast<int32_t>((86400 - startTimeSeconds) + currentSecondsSinceMidnight);
-		}
+		// Compute elapsed seconds as signed value
+		const int32_t elapsedSeconds = elapsedSince(currentSecondsSinceMidnight);
 
 		// Visible if elapsedSeconds is between firstOffset and lastOffset (exclusive endpoints)
 		return (elapsedSeconds > firstOffset && elapsedSeconds < lastOffset);
@@ -241,6 +244,62 @@ class TrainInstance {
 	}
 };
 
+struct FastForwardCycle {
+	uint32_t first;
+	uint32_t period;
+};
+
+/** @brief Skip the longest whole-minute interval with no scheduled trains. */
+inline FastForwardCycle calculateFastForwardCycle(RouteSpan<const TrainRoute*> routes) {
+	constexpr uint32_t secondsPerMinute = 60;
+	constexpr uint32_t minutesPerDay = TimetableSecondsPerDay / secondsPerMinute;
+	if (routes.empty())
+		return { 0, 0 };
+	std::bitset<minutesPerDay> occupied;
+	uint32_t firstDeparture = UINT32_MAX;
+
+	for (const TrainRoute* route : routes) {
+		const auto entries = route->getEntries();
+		if (entries.size() < 2)
+			continue;
+		const int32_t duration = static_cast<int32_t>(entries.back().offsetSeconds) - entries.front().offsetSeconds;
+		if (duration <= 1)
+			continue;
+
+		for (uint32_t start : route->getStartTimes()) {
+			const uint32_t departure = start % TimetableSecondsPerDay;
+			if (departure < firstDeparture)
+				firstDeparture = departure;
+			const uint32_t beginning = (static_cast<int32_t>(departure) +
+			                            entries.front().offsetSeconds +
+			                            static_cast<int32_t>(TimetableSecondsPerDay)) %
+			                           static_cast<int32_t>(TimetableSecondsPerDay);
+			for (uint32_t minute = beginning / secondsPerMinute;
+			     minute <= (beginning + duration) / secondsPerMinute; ++minute) {
+				occupied[minute % minutesPerDay] = true;
+			}
+		}
+	}
+
+	if (firstDeparture == UINT32_MAX)
+		return { 0, 0 };
+
+	uint32_t longest = 0;
+	uint32_t run = 0;
+	uint32_t end = 0;
+	for (uint32_t minute = 0; minute < 2 * minutesPerDay; ++minute) {
+		if (occupied[minute % minutesPerDay]) {
+			run = 0;
+		} else if (++run > longest) {
+			longest = run;
+			end = minute + 1;
+		}
+	}
+	if (longest == 0)
+		return { firstDeparture, TimetableSecondsPerDay };
+	return { (end % minutesPerDay) * secondsPerMinute, TimetableSecondsPerDay - longest * secondsPerMinute };
+}
+
 /**
  * @brief Print the number of loaded routes and an approximate memory total.
  * @param routes Non-owning collection of route pointers.
@@ -254,16 +313,14 @@ inline void printTimetableSize(RouteSpan<const TrainRoute*> routes) {
 	Serial.printf("Loaded %d routes, ~%0.2f KiB\n", routes.size(), bytes / 1024.0);
 }
 
-#if defined(MEL_V1_0_0)
-// Generated route data for the Melbourne V1 board.
+#if defined(SYD_V1_0_0) || defined(SYD_V1_0_1)
+#include "timetables/SYD_V1_0_0_Timetable.h"
+#elif defined(MEL_V1_0_0)
 #include "timetables/MEL_V1_0_0_Timetable.h"
 #elif defined(WLG_V1_0_0)
-// Generated route data for the Wellington V1 board.
 #include "timetables/WLG_V1_0_0_Timetable.h"
 #elif defined(AKL_V1_0_0)
-// Generated route data for the Auckland V1 board.
 #include "timetables/AKL_V1_0_0_Timetable.h"
 #elif defined(AKL_V1_1_0)
-// Generated route data for the Auckland V1.1 board.
 #include "timetables/AKL_V1_1_0_Timetable.h"
 #endif

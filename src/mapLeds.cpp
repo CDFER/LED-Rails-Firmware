@@ -1,5 +1,7 @@
 #include "mapLeds.h"
+#include "ioPins.h"
 #include "ledStorageSync.h"
+#include "modeManager.h"
 
 // Define the LED arrays
 // Pins and pixel counts defined in the board file (./boards/)
@@ -58,11 +60,11 @@ void setupPowerPins() {
 #endif
 
 #if defined(LED_POWER_CH1_EN)
-	pinMode(LED_POWER_CH1_EN, OUTPUT);
+	ioPinMode(LED_POWER_CH1_EN, OUTPUT);
 #endif
 
 #if defined(LED_POWER_CH2_EN)
-	pinMode(LED_POWER_CH2_EN, OUTPUT);
+	ioPinMode(LED_POWER_CH2_EN, OUTPUT);
 #endif
 
 #if defined(LVL_Shifter_EN)
@@ -80,12 +82,12 @@ void enablePower() {
 #endif
 
 #if defined(LED_POWER_CH1_EN)
-	digitalWrite(LED_POWER_CH1_EN, HIGH);  //Enable Power to LED Channel 1
+	ioDigitalWrite(LED_POWER_CH1_EN, HIGH);  //Enable Power to LED Channel 1
 #endif
 
 #if defined(LED_POWER_CH2_EN)
-	vTaskDelay(pdMS_TO_TICKS(25));         // Short delay to ensure stable power before enabling the second channel
-	digitalWrite(LED_POWER_CH2_EN, HIGH);  //Enable Power to LED Channel 2
+	vTaskDelay(pdMS_TO_TICKS(25));           // Short delay to ensure stable power before enabling the second channel
+	ioDigitalWrite(LED_POWER_CH2_EN, HIGH);  //Enable Power to LED Channel 2
 #endif
 	FastLED.clear(true);
 	Serial.println("LED power rail/s turned on.");
@@ -99,11 +101,11 @@ void disablePower() {
 #endif
 
 #if defined(LED_POWER_CH1_EN)
-	digitalWrite(LED_POWER_CH1_EN, LOW);  // Disable Power to LED Channel 1
+	ioDigitalWrite(LED_POWER_CH1_EN, LOW);  // Disable Power to LED Channel 1
 #endif
 
 #if defined(LED_POWER_CH2_EN)
-	digitalWrite(LED_POWER_CH2_EN, LOW);  // Disable Power to LED Channel 2
+	ioDigitalWrite(LED_POWER_CH2_EN, LOW);  // Disable Power to LED Channel 2
 #endif
 
 #if defined(LVL_Shifter_EN)
@@ -124,7 +126,7 @@ bool anyLedsOn() {
 }
 
 uint8_t fadeChannel(uint8_t current, uint8_t target) {
-	const uint8_t minFadeThreshold = 6;  // Threshold for faster fade when brightness is low
+	const uint8_t minFadeThreshold = 10;  // Threshold for faster fade when brightness is low
 	if (current == target) {
 		return current;
 	} else if (current < minFadeThreshold) {
@@ -135,9 +137,18 @@ uint8_t fadeChannel(uint8_t current, uint8_t target) {
 }
 
 void LedManager::updateFade() {
+#if defined(TIMETABLE_SPEED)
+	const bool immediate = modeManager.getCurrentMode() == HIGH_SPEED_TIMETABLE_MODE;
+#else
+	const bool immediate = false;
+#endif
 	for (const auto& strip : ledStrips) {
 		for (int pixelIndex = 0; pixelIndex < strip.pixelCount; pixelIndex++) {
 			CRGB target = brightnessManager.isOn() ? strip.targetLeds[pixelIndex] : CRGB::Black;
+			if (immediate) {
+				strip.currentLeds[pixelIndex] = target;
+				continue;
+			}
 			strip.currentLeds[pixelIndex].r = fadeChannel(strip.currentLeds[pixelIndex].r, target.r);
 			strip.currentLeds[pixelIndex].g = fadeChannel(strip.currentLeds[pixelIndex].g, target.g);
 			strip.currentLeds[pixelIndex].b = fadeChannel(strip.currentLeds[pixelIndex].b, target.b);
@@ -147,11 +158,14 @@ void LedManager::updateFade() {
 
 void LedManager::processFrames() {
 	std::vector<LedCommand>* pendingFrame;
+	static uint32_t lastOutOfRangeLogMs = 0;
+	constexpr uint32_t OUT_OF_RANGE_LOG_MS = 10000;
 	// Process all complete frames in queue without blocking
 	while (xQueueReceive(frameQueue, &pendingFrame, 0) == pdTRUE) {
 		if (pendingFrame == nullptr)
 			continue;
 
+		int outOfRange = 0;
 		for (const auto& command : *pendingFrame) {
 			switch (command.type) {
 				case CMD_SET_BLOCK:
@@ -179,7 +193,7 @@ void LedManager::processFrames() {
 							}
 						}
 						if (!found) {
-							Serial.printf("Block %d is out of range.\n", command.block);
+							outOfRange++;
 						}
 					}
 					break;
@@ -196,12 +210,16 @@ void LedManager::processFrames() {
 			}
 		}
 
+		if (outOfRange > 0 && millis() - lastOutOfRangeLogMs >= OUT_OF_RANGE_LOG_MS) {
+			Serial.printf("%d blocks out of range in last frame\n", outOfRange);
+			lastOutOfRangeLogMs = millis();
+		}
 		delete pendingFrame;  // Clean up the dynamically allocated frame
 	}
 }
 
 void LedManager::task() {
-	const TickType_t frameInterval = pdMS_TO_TICKS(1000 / 60);  // ~60fps
+	const TickType_t frameInterval = pdMS_TO_TICKS(1000 / 30);  // ~60fps
 	enum class ledState { OFF, TURNING_ON, ON, TURNING_OFF };
 	ledState currentState = ledState::OFF;
 
@@ -345,15 +363,12 @@ void LedManager::begin() {
 
 	brightnessManager.begin();
 
-	xTaskCreate(
-	    [](void* pvParameters) {
-		    static_cast<LedManager*>(pvParameters)->task();
-	    },
-	    "LedManager Task",
-	    4096,
-	    this,
-	    5,
-	    &ledTaskHandle);
+	xTaskCreate([](void* pvParameters) { static_cast<LedManager*>(pvParameters)->task(); },
+	            "LedManager Task",
+	            4096,
+	            this,
+	            5,
+	            &ledTaskHandle);
 }
 
 void LedManager::beginFrame() {

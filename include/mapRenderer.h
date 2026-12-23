@@ -21,9 +21,7 @@
 class MapRenderer {
   public:
 	static constexpr size_t MaxRealtimeBlocks = 2000;  ///< Number of block-color slots used by realtime rendering.
-	static constexpr uint32_t SecondsPerDay = 24U * 60U * 60U;  ///< Number of seconds in a 24-hour day.
-	static constexpr float FastForwardSpeedScale = 1000.0f;     ///< Default accelerated timetable multiplier.
-	static constexpr uint32_t SecondsPerHour = 3600U;           ///< Number of seconds in one hour.
+	static constexpr uint32_t FastForwardSpeedScale = 1000U;  ///< Default accelerated timetable multiplier.
 
 	/**
 	 * @brief Render the current realtime map snapshot to an LED frame.
@@ -33,6 +31,14 @@ class MapRenderer {
 	void drawRealtimeMap(time_t epoch, bool skipColorId0 = false);
 
 #if defined(TIMETABLE_SPEED)
+	static constexpr uint32_t SecondsPerDay = TimetableSecondsPerDay;
+
+	/** @brief Calculate the accelerated time of day for a nonzero cycle length. */
+	static uint32_t fastForwardSeconds(uint32_t elapsedMs, uint32_t first, uint32_t period) {
+		const uint64_t elapsedSeconds = static_cast<uint64_t>(elapsedMs) * FastForwardSpeedScale / 1000;
+		return first + elapsedSeconds % period;
+	}
+
 	/**
 	 * @brief Render timetable train positions for a time of day.
 	 * @param secondsSinceMidnight Seconds since midnight.
@@ -43,11 +49,15 @@ class MapRenderer {
 	/**
 	 * @brief Render an accelerated, looping timetable simulation.
 	 * @param routes Non-owning collection of routes to evaluate.
-	 * @param startTime millis() timestamp at which the simulation started.
-	 * @param speedMultiplier Simulation speed multiplier.
+	 * @param elapsedMs Milliseconds since the simulation started.
+	 * @param first Start of the controller's simulation cycle.
+	 * @param period Length of the controller's simulation cycle in seconds.
 	 */
-	void drawFastForwardTimetable(
-	    RouteSpan<const TrainRoute*> routes, uint32_t startTime, float speedMultiplier = FastForwardSpeedScale);
+	void
+	drawFastForwardTimetable(RouteSpan<const TrainRoute*> routes, uint32_t elapsedMs, uint32_t first, uint32_t period);
+
+	/** @brief Get this map's accelerated timetable start and cycle length. */
+	void fastForwardBounds(RouteSpan<const TrainRoute*> routes, uint32_t& first, uint32_t& period);
 #endif
 
   private:
@@ -67,9 +77,8 @@ class MapRenderer {
 	                     const std::vector<CRGB>& colorTable);
 
 #if defined(TIMETABLE_SPEED)
-	bool timetableSetup = false;               ///< True if timetable bounds have been calculated
-	uint32_t firstRouteStart = SecondsPerDay;  ///< Time of the first departure in the timetable
-	uint32_t lastRouteStart = 0;               ///< Time of the last departure in the timetable
+	bool timetableSetup = false;        ///< True if timetable bounds have been calculated
+	FastForwardCycle timetableCycle{};  ///< Cached controller timetable cycle
 #endif
 };
 

@@ -69,7 +69,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_1 : public TrainRoute {
 		{ 3754, 110 },
 		{ 3761, 108 },
 		{ 3803, 106 }, // 106 +107
-		{ 3840, 102 }, // Wellington 5/6
+		{ 3840, 102 }, // Wellington 4/5
 		{ 4110, 0 },
 	};
 };
@@ -94,7 +94,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_2 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 288, 106 }, // 106 +107
 		{ 313, 108 },
 		{ 356, 110 },
@@ -166,7 +166,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_3 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 288, 107 }, // 106 +107
 		{ 313, 108 },
 		{ 356, 110 },
@@ -238,7 +238,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_4 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 287, 106 }, // 106 +107
 		{ 311, 108 },
 		{ 353, 110 },
@@ -310,7 +310,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_5 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 288, 106 }, // 106 +107
 		{ 313, 108 },
 		{ 356, 110 },
@@ -403,7 +403,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_6 : public TrainRoute {
 		{ 3572, 110 },
 		{ 3580, 108 },
 		{ 3623, 106 }, // 106 +107
-		{ 3660, 102 }, // Wellington 5/6
+		{ 3660, 102 }, // Wellington 4/5
 		{ 3930, 0 },
 	};
 };
@@ -457,7 +457,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_7 : public TrainRoute {
 		{ 1954, 110 },
 		{ 1961, 108 },
 		{ 2003, 106 }, // 106 +107
-		{ 2040, 102 }, // Wellington 5/6
+		{ 2040, 102 }, // Wellington 4/5
 		{ 2310, 0 },
 	};
 };
@@ -503,7 +503,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_8 : public TrainRoute {
 		{ 1474, 110 },
 		{ 1481, 108 },
 		{ 1523, 106 }, // 106 +107
-		{ 1560, 102 }, // Wellington 5/6
+		{ 1560, 102 }, // Wellington 4/5
 		{ 1830, 0 },
 	};
 };
@@ -549,7 +549,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_9 : public TrainRoute {
 		{ 1474, 110 },
 		{ 1481, 108 },
 		{ 1523, 107 }, // 106 +107
-		{ 1560, 102 }, // Wellington 5/6
+		{ 1560, 102 }, // Wellington 4/5
 		{ 1830, 0 },
 	};
 };
@@ -621,7 +621,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_10 : public TrainRoute {
 		{ 3572, 110 },
 		{ 3580, 108 },
 		{ 3623, 106 }, // 106 +107
-		{ 3660, 102 }, // Wellington 5/6
+		{ 3660, 102 }, // Wellington 4/5
 		{ 3930, 0 },
 	};
 };
@@ -646,7 +646,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_11 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 288, 107 }, // 106 +107
 		{ 313, 108 },
 		{ 356, 110 },
@@ -692,7 +692,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_12 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 288, 107 }, // 106 +107
 		{ 313, 108 },
 		{ 356, 110 },
@@ -759,7 +759,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_13 : public TrainRoute {
 		{ 1414, 110 },
 		{ 1421, 108 },
 		{ 1463, 106 }, // 106 +107
-		{ 1500, 102 }, // Wellington 5/6
+		{ 1500, 102 }, // Wellington 4/5
 		{ 1770, 0 },
 	};
 };
@@ -813,7 +813,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_14 : public TrainRoute {
 		{ 2074, 110 },
 		{ 2081, 108 },
 		{ 2123, 106 }, // 106 +107
-		{ 2160, 102 }, // Wellington 5/6
+		{ 2160, 102 }, // Wellington 4/5
 		{ 2430, 0 },
 	};
 };
@@ -838,7 +838,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_15 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 288, 106 }, // 106 +107
 		{ 313, 108 },
 		{ 356, 110 },
@@ -884,7 +884,7 @@ class K_piti_Line__Waikanae___Wellington__Stop_Pattern_16 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 102 }, // Wellington 5/6
+		{ 0, 102 }, // Wellington 4/5
 		{ 287, 107 }, // 106 +107
 		{ 311, 108 },
 		{ 353, 110 },
@@ -976,7 +976,7 @@ class Melling_Line__Melling___Wellington__Stop_Pattern_1 : public TrainRoute {
 		{ 1073, 110 },
 		{ 1086, 109 },
 		{ 1147, 106 }, // 106 +107
-		{ 1200, 101 }, // Wellington 7/8
+		{ 1200, 101 }, // Wellington 2/3
 		{ 1470, 0 },
 	};
 };
@@ -1001,7 +1001,7 @@ class Melling_Line__Melling___Wellington__Stop_Pattern_2 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 101 }, // Wellington 7/8
+		{ 0, 101 }, // Wellington 2/3
 		{ 292, 106 }, // 106 +107
 		{ 322, 109 },
 		{ 375, 110 },
@@ -1047,7 +1047,7 @@ class Melling_Line__Melling___Wellington__Stop_Pattern_3 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 101 }, // Wellington 7/8
+		{ 0, 101 }, // Wellington 2/3
 		{ 292, 107 }, // 106 +107
 		{ 322, 109 },
 		{ 375, 110 },
@@ -1093,7 +1093,7 @@ class Melling_Line__Melling___Wellington__Stop_Pattern_4 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 101 }, // Wellington 7/8
+		{ 0, 101 }, // Wellington 2/3
 		{ 289, 106 }, // 106 +107
 		{ 314, 109 },
 		{ 359, 110 },
@@ -1159,7 +1159,7 @@ class Melling_Line__Melling___Wellington__Stop_Pattern_5 : public TrainRoute {
 		{ 1073, 110 },
 		{ 1086, 109 },
 		{ 1147, 107 }, // 106 +107
-		{ 1200, 101 }, // Wellington 7/8
+		{ 1200, 101 }, // Wellington 2/3
 		{ 1470, 0 },
 	};
 };
@@ -1184,7 +1184,7 @@ class Melling_Line__Melling___Wellington__Stop_Pattern_6 : public TrainRoute {
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 101 }, // Wellington 7/8
+		{ 0, 101 }, // Wellington 2/3
 		{ 289, 107 }, // 106 +107
 		{ 314, 109 },
 		{ 359, 110 },
@@ -1297,7 +1297,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_1 : public TrainRoute
 		{ 6380, 110 },
 		{ 6390, 109 },
 		{ 6438, 106 }, // 106 +107
-		{ 6480, 104 }, // Wellington 1/2
+		{ 6480, 104 }, // Wellington 8/9
 		{ 6750, 0 },
 	};
 };
@@ -1322,7 +1322,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_2 : public TrainRoute
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 104 }, // Wellington 1/2
+		{ 0, 104 }, // Wellington 8/9
 		{ 292, 106 }, // 106 +107
 		{ 323, 109 },
 		{ 376, 110 },
@@ -1481,7 +1481,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_3 : public TrainRoute
 		{ 6131, 110 },
 		{ 6142, 109 },
 		{ 6195, 106 }, // 106 +107
-		{ 6240, 104 }, // Wellington 1/2
+		{ 6240, 104 }, // Wellington 8/9
 		{ 6510, 0 },
 	};
 };
@@ -1573,7 +1573,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_4 : public TrainRoute
 		{ 6740, 110 },
 		{ 6750, 109 },
 		{ 6798, 106 }, // 106 +107
-		{ 6840, 104 }, // Wellington 1/2
+		{ 6840, 104 }, // Wellington 8/9
 		{ 7110, 0 },
 	};
 };
@@ -1598,7 +1598,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_5 : public TrainRoute
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 104 }, // Wellington 1/2
+		{ 0, 104 }, // Wellington 8/9
 		{ 292, 107 }, // 106 +107
 		{ 323, 109 },
 		{ 376, 110 },
@@ -1690,7 +1690,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_6 : public TrainRoute
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 104 }, // Wellington 1/2
+		{ 0, 104 }, // Wellington 8/9
 		{ 292, 106 }, // 106 +107
 		{ 323, 109 },
 		{ 376, 110 },
@@ -1782,7 +1782,7 @@ class Wairarapa_Line__Masterton___Wellington__Stop_Pattern_7 : public TrainRoute
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 104 }, // Wellington 1/2
+		{ 0, 104 }, // Wellington 8/9
 		{ 292, 107 }, // 106 +107
 		{ 323, 109 },
 		{ 376, 110 },
@@ -1874,7 +1874,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_1 : public TrainRo
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 292, 106 }, // 106 +107
 		{ 322, 109 },
 		{ 375, 110 },
@@ -2001,7 +2001,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_2 : public TrainRo
 		{ 2832, 110 },
 		{ 2844, 109 },
 		{ 2895, 106 }, // 106 +107
-		{ 2940, 103 }, // Wellington 3/4
+		{ 2940, 103 }, // Wellington 6/7
 		{ 3210, 0 },
 	};
 };
@@ -2026,7 +2026,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_3 : public TrainRo
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 290, 106 }, // 106 +107
 		{ 317, 109 },
 		{ 365, 110 },
@@ -2102,7 +2102,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_4 : public TrainRo
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 289, 106 }, // 106 +107
 		{ 314, 109 },
 		{ 359, 110 },
@@ -2213,7 +2213,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_5 : public TrainRo
 		{ 2832, 110 },
 		{ 2844, 109 },
 		{ 2895, 106 }, // 106 +107
-		{ 2940, 103 }, // Wellington 3/4
+		{ 2940, 103 }, // Wellington 6/7
 		{ 3210, 0 },
 	};
 };
@@ -2273,7 +2273,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_6 : public TrainRo
 		{ 1768, 110 },
 		{ 1778, 109 },
 		{ 1822, 106 }, // 106 +107
-		{ 1860, 103 }, // Wellington 3/4
+		{ 1860, 103 }, // Wellington 6/7
 		{ 2130, 0 },
 	};
 };
@@ -2298,7 +2298,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_7 : public TrainRo
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 292, 106 }, // 106 +107
 		{ 322, 109 },
 		{ 375, 110 },
@@ -2425,7 +2425,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_8 : public TrainRo
 		{ 2429, 110 },
 		{ 2438, 109 },
 		{ 2482, 106 }, // 106 +107
-		{ 2520, 103 }, // Wellington 3/4
+		{ 2520, 103 }, // Wellington 6/7
 		{ 2790, 0 },
 	};
 };
@@ -2501,7 +2501,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_9 : public TrainRo
 		{ 2832, 110 },
 		{ 2844, 109 },
 		{ 2895, 107 }, // 106 +107
-		{ 2940, 103 }, // Wellington 3/4
+		{ 2940, 103 }, // Wellington 6/7
 		{ 3210, 0 },
 	};
 };
@@ -2577,7 +2577,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_10 : public TrainR
 		{ 2429, 110 },
 		{ 2438, 109 },
 		{ 2482, 106 }, // 106 +107
-		{ 2520, 103 }, // Wellington 3/4
+		{ 2520, 103 }, // Wellington 6/7
 		{ 2790, 0 },
 	};
 };
@@ -2653,7 +2653,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_11 : public TrainR
 		{ 2429, 110 },
 		{ 2438, 109 },
 		{ 2482, 106 }, // 106 +107
-		{ 2520, 103 }, // Wellington 3/4
+		{ 2520, 103 }, // Wellington 6/7
 		{ 2790, 0 },
 	};
 };
@@ -2678,7 +2678,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_12 : public TrainR
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 292, 107 }, // 106 +107
 		{ 322, 109 },
 		{ 375, 110 },
@@ -2754,7 +2754,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_13 : public TrainR
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 290, 107 }, // 106 +107
 		{ 317, 109 },
 		{ 365, 110 },
@@ -2881,7 +2881,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_14 : public TrainR
 		{ 2429, 110 },
 		{ 2438, 109 },
 		{ 2482, 106 }, // 106 +107
-		{ 2520, 103 }, // Wellington 3/4
+		{ 2520, 103 }, // Wellington 6/7
 		{ 2790, 0 },
 	};
 };
@@ -2906,7 +2906,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_15 : public TrainR
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 103 }, // Wellington 3/4
+		{ 0, 103 }, // Wellington 6/7
 		{ 289, 107 }, // 106 +107
 		{ 314, 109 },
 		{ 359, 110 },
@@ -3001,7 +3001,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_16 : public TrainR
 		{ 1820, 110 },
 		{ 1830, 109 },
 		{ 1878, 106 }, // 106 +107
-		{ 1920, 103 }, // Wellington 3/4
+		{ 1920, 103 }, // Wellington 6/7
 		{ 2190, 0 },
 	};
 };
@@ -3061,7 +3061,7 @@ class Hutt_Valley_Line__Upper_Hutt___Wellington__Stop_Pattern_17 : public TrainR
 		{ 1871, 110 },
 		{ 1882, 109 },
 		{ 1935, 106 }, // 106 +107
-		{ 1980, 103 }, // Wellington 3/4
+		{ 1980, 103 }, // Wellington 6/7
 		{ 2250, 0 },
 	};
 };
@@ -3086,7 +3086,7 @@ class Johnsonville_Line__Johnsonville___Wellington__Stop_Pattern_1 : public Trai
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 100 }, // Wellington 9
+		{ 0, 100 }, // Wellington 1
 		{ 300, 105 },
 		{ 341, 108 },
 		{ 413, 183 },
@@ -3135,7 +3135,7 @@ class Johnsonville_Line__Johnsonville___Wellington__Stop_Pattern_2 : public Trai
 		{ 1317, 183 },
 		{ 1471, 108 },
 		{ 1551, 105 },
-		{ 1620, 100 }, // Wellington 9
+		{ 1620, 100 }, // Wellington 1
 		{ 1890, 0 },
 	};
 };
@@ -3172,7 +3172,7 @@ class Johnsonville_Line__Johnsonville___Wellington__Stop_Pattern_3 : public Trai
 		{ 1439, 183 },
 		{ 1683, 108 },
 		{ 1810, 105 },
-		{ 1920, 100 }, // Wellington 9
+		{ 1920, 100 }, // Wellington 1
 		{ 2190, 0 },
 	};
 };
@@ -3197,7 +3197,7 @@ class Johnsonville_Line__Johnsonville___Wellington__Stop_Pattern_4 : public Trai
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 100 }, // Wellington 9
+		{ 0, 100 }, // Wellington 1
 		{ 300, 105 },
 		{ 341, 108 },
 		{ 413, 183 },
@@ -3234,7 +3234,7 @@ class Johnsonville_Line__Johnsonville___Wellington__Stop_Pattern_5 : public Trai
 
   private:
 	static inline constexpr TimetableEntry timetable[] = {
-		{ 0, 100 }, // Wellington 9
+		{ 0, 100 }, // Wellington 1
 		{ 300, 105 },
 		{ 341, 108 },
 		{ 413, 183 },

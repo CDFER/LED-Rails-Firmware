@@ -19,7 +19,7 @@ AllowShortCaseLabelsOnASingleLine: true # Kept as true - often acceptable
 AllowShortEnumsOnASingleLine: true # Kept as true - often acceptable
 AllowShortFunctionsOnASingleLine: Empty # Kept as Empty - reasonable
 AllowShortIfStatementsOnASingleLine: Never # Changed from AllIfsAndElse
-AllowShortLambdasOnASingleLine: Empty # Kept as Empty - reasonable
+AllowShortLambdasOnASingleLine: All # Changed from Empty so short callbacks like buttons.add(...) stay on one line
 AllowShortLoopsOnASingleLine: false # Changed from true
 AlwaysBreakAfterDefinitionReturnType: None
 AlwaysBreakAfterReturnType: None

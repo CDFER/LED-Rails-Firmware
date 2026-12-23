@@ -35,9 +35,7 @@ def content_type_for(path: Path) -> str:
 
 def variable_name_for(path: Path) -> str:
     """Return a C++ identifier for an asset path."""
-    return "device_web_" + "".join(
-        character if character.isalnum() else "_" for character in path.as_posix()
-    )
+    return "device_web_" + "".join(character if character.isalnum() else "_" for character in path.as_posix())
 
 
 def url_path_for(path: Path) -> str:
@@ -57,9 +55,7 @@ def format_bytes(data: bytes) -> str:
 def source_digest() -> str:
     """Return a stable digest for source files that affect generated assets."""
     digest = hashlib.sha256()
-    for path in sorted(
-        path for path in (PROJECT_ROOT / "Device Web").rglob("*") if path.is_file()
-    ):
+    for path in sorted(path for path in (PROJECT_ROOT / "Device Web").rglob("*") if path.is_file()):
         relative_path = path.relative_to(PROJECT_ROOT / "Device Web")
         if relative_path.parts[0] in {"dist", "node_modules"}:
             continue
@@ -92,9 +88,7 @@ def generate() -> None:
         relative_path = asset.relative_to(DIST_DIRECTORY)
         variable_name = variable_name_for(relative_path)
         compressed_data = gzip.compress(asset.read_bytes(), compresslevel=9, mtime=0)
-        declarations.append(
-            f"const uint8_t {variable_name}[] PROGMEM = {{\n{format_bytes(compressed_data)}\n}};"
-        )
+        declarations.append(f"const uint8_t {variable_name}[] PROGMEM = {{\n{format_bytes(compressed_data)}\n}};")
         entries.append(
             "    {"
             f"{json.dumps(url_path_for(relative_path))}, "
@@ -127,10 +121,7 @@ namespace deviceWebAssets {
 
     OUTPUT_HEADER.write_text(header, encoding="ascii", newline="\n")
     total_size = sum(asset.stat().st_size for asset in assets)
-    compressed_size = sum(
-        len(gzip.compress(asset.read_bytes(), compresslevel=9, mtime=0))
-        for asset in assets
-    )
+    compressed_size = sum(len(gzip.compress(asset.read_bytes(), compresslevel=9, mtime=0)) for asset in assets)
     print(
         f"Generated {OUTPUT_HEADER.relative_to(PROJECT_ROOT)} from {len(assets)} assets ({total_size} bytes -> {compressed_size} bytes gzip)."
     )
